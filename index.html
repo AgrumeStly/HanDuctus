@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漢跡譜 · 永字顯墨</title>
+<style>
+body{margin:auto;width:min(92%,1000px);background:#f5f1e7;color:#272921;font:16px/1.8 Georgia,"KaiTi",serif}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid #cbc4b4}footer{border-top:1px solid #cbc4b4;border-bottom:none;font-size:14px}
+a,small{color:#983924}header b{font-size:22px;letter-spacing:2px}
+main{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center;padding:6% 0}
+h1{font-size:clamp(38px,5vw,62px);margin:0;letter-spacing:.08em}
+svg{display:block;width:100%;background:#fffcf4;box-shadow:0 8px 32px #51442512}
+button,select{font:inherit;padding:6px 14px;border:1px solid #ccc3af;background:transparent;cursor:pointer}
+#play{background:#973d2c;color:white}input{width:100%;accent-color:#973d2c;margin:24px 0}
+@media(max-width:700px){main{display:flex;flex-direction:column-reverse;gap:20px}svg{max-width:42vh}article{width:100%}p{margin:6px 0}}
+</style>
+<header><b>漢跡譜　HanDuctus</b><a href="https://github.com/AgrumeStly/HanDuctus">GitHub ↗</a></header>
+<main><article><small>筆畫回放　／　原創示意</small><h1>永字顯墨</h1>
+<p>從一點起筆，循序看橫折、提、撇與捺。拖動時間軸，停在筆畫相接的瞬間。</p>
+<section><button id="play">播放</button><button id="reset">重播</button><select id="speed" aria-label="速度"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option></select><output></output></section>
+<input aria-label="進度" type="range" min="0" max="8000" value="8000">
+<p>本頁用手繪向量線條演示顯墨順序，未使用古帖圖版。<a href="experiments/lanting/ink/index.html">查看交叉墨層試驗</a></p></article>
+<svg viewBox="0 0 400 400" role="img" aria-label="永字筆畫回放">
+<path d="M20 20H380V380H20Z M20 200H380M200 20V380M20 20L380 380M20 380L380 20" fill="none" stroke="#dbcdb9" stroke-dasharray="4 5"/>
+<g fill="none" stroke="#211f1a" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="19" d="M165 48Q200 57 212 78"/>
+<path stroke-width="18" d="M128 125Q171 120 204 110Q198 146 202 312Q203 353 161 314"/>
+<path stroke-width="15" d="M58 195L152 172Q124 260 42 303"/>
+<path stroke-width="16" d="M303 121Q275 162 224 189"/>
+<path stroke-width="19" d="M204 156Q262 274 353 299"/>
+</g></svg></main>
+<footer><span>《蘭亭序》神龍本 · 本機校樣　28 行 ／ 324 字次 ／ 1 處塗墨，筆序待核</span><a href="https://www.dpm.org.cn/collection/handwriting/228279.html">故宮著錄 ↗</a></footer>
+<script>
+const q=s=>document.querySelector(s),slider=q('input'),btn=q('#play'),paths=[...document.querySelectorAll('g path')]
+const times=[0,850,3550,5100,6150,8000]
+let t=8000,last,id
+function draw(){
+ slider.value=t
+ paths.forEach((p,i)=>{
+  const length=p.getTotalLength(),f=Math.min(1,Math.max(0,(t-times[i])/(times[i+1]-times[i]-100)))
+  p.style.visibility=f?'visible':'hidden'
+  p.style.strokeDasharray=length
+  p.style.strokeDashoffset=length*(1-f)
+ })
+ q('output').value=(t/1000).toFixed(1)+' / 8.0 s'
+}
+function stop(){cancelAnimationFrame(id);id=0;btn.textContent='播放'}
+function tick(now){
+ t=Math.min(8000,t+Math.max(0,now-last)*Number(q('select').value));last=now;draw()
+ if(t>=8000)stop();else id=requestAnimationFrame(tick)
+}
+function start(){stop();if(t>=8000)t=0;last=performance.now();btn.textContent='暫停';id=requestAnimationFrame(tick)}
+btn.onclick=()=>id?stop():start()
+q('#reset').onclick=()=>{t=0;start()}
+slider.oninput=()=>{stop();t=Number(slider.value);draw()}
+draw()
+</script></html>

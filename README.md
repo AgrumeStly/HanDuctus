@@ -1,5 +1,10 @@
-HanDuctus · 漢跡譜
+# HanDuctus · 漢跡譜
 
+[永字互動 Demo](https://agrumestly.github.io/HanDuctus/) · [交叉顯墨試驗](https://agrumestly.github.io/HanDuctus/experiments/lanting/ink/)
+
+下載後可直接開啟根目錄 index.html。永字為原創向量示意，使用獨立 SVG 播放邏輯。交叉試驗可檢視專案墨層渲染器。
+
+《蘭亭序》神龍本本機校樣涵蓋 28 行、324 字次、1 處塗墨及 2513 個推定筆段，逐筆複核尚未完成。公開版提供[播放器原始碼](examples/lanting/)、索引、製作與驗證工具。圖版、校樣圖、正式索引和墨層等衍生資料尚未核定再分發，未隨附。全卷播放器及部分內部文件連結依賴上述本機檔案。
 An Open-Source Database for the Dynamic Digitization of Historical Chinese Calligraphy
 
 中國歷代書法真跡動態數字化開源資料庫
@@ -66,3 +71,4 @@ The licensing and provenance of historical source images, annotations, and deriv
 ⸻
 
 HanDuctus · 漢跡譜
+
