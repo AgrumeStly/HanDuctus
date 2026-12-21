@@ -1,79 +1,69 @@
 # HanDuctus · 漢跡譜
 
-[播放《蘭亭序》神龍本](https://agrumestly.github.io/HanDuctus/examples/lanting/) · [永字示範](https://agrumestly.github.io/HanDuctus/yong.html) · [播放器與 JavaScript API](examples/lanting/README.md)
+中國歷代書法墨跡與推定筆順資料庫<br>
+A database of historical Chinese calligraphy, ink traces and inferred stroke sequences.
 
-## 1.0.0 · 蘭亭序
+[線上播放](https://agrumestly.github.io/HanDuctus/) · [下載 v1.1.0](https://github.com/AgrumeStly/HanDuctus/archive/refs/tags/v1.1.0.zip) · [資料目錄](works/catalog.json) · [引用](#引用)
 
-對照圖版觀看 28 行正文、324 個字次及 1 處未釋塗墨。可按行、選段或指定字次播放，也可慢放與回拖。筆順與節奏屬推定，印下、覆寫與連筆存疑處見[末輪逐筆記錄](works/lanting/shenlong/final-review.tsv)。
+## 收錄作品
 
-下載並解壓後，在根目錄執行 `node examples/lanting/serve.mjs`，再開啟 [本機播放器](http://127.0.0.1:8128/examples/lanting/)。使用支援 DecompressionStream 的瀏覽器。
+| 作品 | 底本 | 正文 | 資料 |
+| --- | --- | --- | --- |
+| 王羲之《蘭亭序》 | [神龍本，傳唐馮承素摹](https://www.dpm.org.cn/collection/handwriting/228279.html) | 28 行，324 字次，另有 1 處未釋塗墨 | [瀏覽](works/lanting/shenlong/) · [播放](https://agrumestly.github.io/HanDuctus/examples/lanting/) |
 
-圖版取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)，館藏著錄見[北京故宮博物院](https://www.dpm.org.cn/collection/handwriting/228279.html)。[來源及使用說明](works/lanting/shenlong/README.md)分列程式碼、圖版與標註資料。
+同一字在卷中每次出現均有獨立編號。**純黑版**提供整理後的單字輪廓，可匯出 SVG 或透明 PNG。**原墨版**保留圖版提取的墨色與連帶。筆順、節奏與連筆切分均屬推定，不能據此判定書家的實際運筆。參見[存疑筆段](works/lanting/shenlong/notes.tsv)。
 
-An Open-Source Database for the Dynamic Digitization of Historical Chinese Calligraphy
+## 讀取資料
 
-中國歷代書法真跡動態數字化開源資料庫
+從 [`works/catalog.json`](works/catalog.json) 選取作品與版本。`directory` 相對於 `works/`，檔案路徑相對於版本目錄。清單列出各檔的位元組數和 SHA-256。
 
-⸻
+| 檔案 | 內容 |
+| --- | --- |
+| `source.json` · `LantingXu.jpg` | 館藏著錄、圖版來源與座標底圖 |
+| `index.json` | 行、字次、筆段、共用筆路與原墨切分方式 |
+| `clean/glyphs.json` | 單字及整行 SVG 路徑，使用 `fill-rule="evenodd"` |
+| `ink.bin` | gzip 壓縮的 JSON。每行包含 RGBA 與筆段取樣，每四個值依次為行內像素索引、開始毫秒、結束毫秒、透明度增量 |
+| `notes.tsv` | 原筆段 ID、判讀依據及尚存疑點 |
 
-Overview
+座標以原圖左上角為原點，向右、向下為正。`box` 依次為 x、y、寬、高，單位為像素。時間從全卷起點算起。行由右至左，字由上至下。純黑版「哉」「由」的筆序調整見 [order.mjs](player/order.mjs)。
 
-HanDuctus is an open-source initiative dedicated to the digital preservation, stroke sequence representation, and animated visualization of historical Chinese calligraphy.
+在解壓後的根目錄用 Python 讀取第三個「之」：
 
-Rather than relying on modern typefaces or standardized character outlines, HanDuctus takes historical calligraphic works as its primary source, aiming to preserve their distinctive visual characteristics while representing their writing sequences through programmable rendering.
+```python
+import json
+from pathlib import Path
 
-The project seeks to establish a structured, extensible, and reusable digital resource for developers, researchers, educators, and calligraphy enthusiasts.
+work = Path("works/lanting/shenlong")
+index = json.loads((work / "index.json").read_text(encoding="utf-8"))
+glyphs = json.loads((work / "clean/glyphs.json").read_text(encoding="utf-8"))
+for line in index["lines"]:
+    for item in line["occurrences"]:
+        if item["text"] == "之" and item["repeatIndex"] == 3:
+            print(item["id"], glyphs["glyphs"][item["id"]]["box"])  # L06G11
+```
 
-Objectives
+## 網頁調用
 
-* Digitize historical Chinese calligraphic works while preserving their original visual characteristics.
-* Establish structured representations of calligraphic glyphs and stroke sequences.
-* Enable animated visualization of historical ink traces.
-* Provide standardized and accessible programmatic interfaces.
-* Preserve source provenance and relevant historical metadata.
-* Support open collaboration in digital humanities and cultural heritage preservation.
+在根目錄執行 `node examples/lanting/serve.mjs`，開啟[本機播放器](http://127.0.0.1:8128/examples/lanting/)。自建網站時，將 `player/` 和 `works/` 放在同一層，以 HTTP 提供檔案。以下頁面放在兩個目錄旁：
 
-Scope
+```html
+<han-ductus artist="王羲之" work="蘭亭序" glyph="之" nth="3"></han-ductus>
+<script type="module">
+  import "./player/player.mjs"
+  const p = document.querySelector("han-ductus")
+  await p.ready
+  await p.play()
+</script>
+```
 
-HanDuctus focuses on the following areas:
+省略 `glyph`、`nth` 可播放全卷。用 `p.select("L06G11")` 指定字次，`p.select("L01G01", "L01G04")` 選取「永和九年」。`await p.setMode("ink")` 切換原墨，`await p.setMode("clean")` 切回純黑。單字模式下以 `await p.exportGlyph("svg")` 或 `await p.exportGlyph("png")` 取得純黑終稿 Blob。
 
-* Historical calligraphy digitization
-* Glyph representation
-* Stroke sequence annotation
-* Dynamic ink visualization
-* Programmable rendering
-* Historical and bibliographic metadata
+## 引用
 
-The project does not claim to reconstruct the exact physical movements, brush pressure, or writing speed of historical calligraphers. Stroke sequences are interpretative representations informed by available historical evidence and established calligraphic conventions.
+> AgrumeStly (2026). *HanDuctus · 漢跡譜* (Version 1.1.0) [Data set]. GitHub. https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.1.0
 
-Applications
+引用局部時，請附底本、字次 ID 及顯示模式。例如「《蘭亭序》神龍本（`dpm-228279`），第 6 行第 11 字『之』（`L06G11`），純黑版」。若引用圖版，請另註館藏與圖版來源。機讀引文見 [CITATION.cff](CITATION.cff)。
 
-* Digital humanities research
-* Cultural heritage preservation
-* Chinese calligraphy education
-* Interactive digital exhibitions
-* Web-based visualization
-* Creative coding and digital art
+## 來源與授權
 
-Project Status
-
-HanDuctus is currently in its early development stage.
-
-The data specification, rendering architecture, and contribution workflow are under development.
-
-Contributing
-
-Contributions from developers, researchers, calligraphers, and cultural heritage enthusiasts are welcome.
-
-Potential areas of contribution include data annotation, historical source verification, rendering development, documentation, and dataset expansion.
-
-License
-
-The software source code is licensed under the MIT License.
-
-The MIT terms apply to the software only. See [source metadata](works/lanting/shenlong/source.json) for the reference image and annotation status.
-
-⸻
-
-HanDuctus · 漢跡譜
-
+[MIT](LICENSE) 適用於程式碼。底圖取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)，該頁標示 PD-Art，並註明各地規定可能不同。標註、整理輪廓與衍生資料未另行授權。引用不等於取得再分發許可。詳見[來源記錄](works/lanting/shenlong/source.json)。

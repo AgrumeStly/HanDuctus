@@ -1,0 +1,51 @@
+{
+  "name": "HanDuctus",
+  "version": "1.1.0",
+  "works": [
+    {
+      "workId": "lanting",
+      "versionId": "dpm-228279",
+      "title": "蘭亭序",
+      "edition": "神龍本",
+      "author": "王羲之",
+      "directory": "lanting/shenlong/",
+      "lines": 28,
+      "occurrences": 324,
+      "cancellations": 1,
+      "segments": 2513,
+      "durationMs": 451338,
+      "files": [
+        {
+          "path": "source.json",
+          "bytes": 1287,
+          "sha256": "4c6036eaad01baace67a74156b77c643547bf6d942f112dde4721c3c467d6956"
+        },
+        {
+          "path": "LantingXu.jpg",
+          "bytes": 940534,
+          "sha256": "b2cb481ea097d5fc8188389f787eb9b45369d8ad0489e02b17a80d9697a2eb54"
+        },
+        {
+          "path": "index.json",
+          "bytes": 538214,
+          "sha256": "0764a6290b2cf9a629b2b351a201701faef953e34e86eb058a856df9c9ebe808"
+        },
+        {
+          "path": "ink.bin",
+          "bytes": 10995535,
+          "sha256": "94192d63a67a9ef855a9b1d22ed8ba129500a10d981103a4aa06bac4bd42ba4d"
+        },
+        {
+          "path": "clean/glyphs.json",
+          "bytes": 6225576,
+          "sha256": "c51cb5cccb8c05c693e676e7ab1e186e4f149a935bb3d1cd5017c5a0bf1bb7f9"
+        },
+        {
+          "path": "notes.tsv",
+          "bytes": 2826,
+          "sha256": "bbc3d0fa080ec6eaa4435d51aecf897b4683dc741d49507f2467f556fa71ef2a"
+        }
+      ]
+    }
+  ]
+}

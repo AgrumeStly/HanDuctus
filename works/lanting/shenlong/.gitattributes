@@ -1,3 +1,0 @@
-# A trailing tab in a review row represents an empty final field.
-order/records.tsv whitespace=-blank-at-eol
-ink.bin binary

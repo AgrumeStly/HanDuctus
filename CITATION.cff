@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the dataset and specify the edition, occurrence ID and rendering mode for individual glyphs."
+type: dataset
+title: "HanDuctus · 漢跡譜"
+authors:
+  - name: "AgrumeStly"
+version: "1.1.0"
+date-released: 2026-12-21
+repository-code: "https://github.com/AgrumeStly/HanDuctus"
+url: "https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.1.0"
+keywords:
+  - Chinese calligraphy
+  - digital humanities
+  - stroke order

@@ -1,0 +1,3 @@
+works/** -text
+works/**/*.jpg binary
+works/**/*.bin binary
