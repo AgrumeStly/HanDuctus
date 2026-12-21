@@ -14,6 +14,15 @@ async function json(url, optional = false) {
   try { return await res.json() } catch { throw Error(path(url) + ' 不是有效 JSON') }
 }
 
+async function loadInk() {
+  // Production ships a gzip stream as .bin so hosts never decode it twice.
+  const res = await fetch(new URL('ink.bin', work))
+  if (res.status === 404) return json(new URL('ink.json', work))
+  if (!res.ok) throw Error('墨層下載失敗（' + res.status + '）')
+  if (!globalThis.DecompressionStream) throw Error('請使用支援 gzip 解壓縮的新版瀏覽器')
+  return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json()
+}
+
 let engine
 function loadEngine() {
   return engine ??= new Promise((resolve, reject) => {
@@ -123,7 +132,7 @@ export class HanDuctus extends HTMLElement {
       this.engine = await loadEngine()
       if (!whole.steps.length) issues.push('尚無推定筆段，待接入原墨與時序遮罩 ink.json。')
       else {
-        const ink = await json(new URL('ink.json', work))
+        const ink = await loadInk()
         assertSource(ink.source, source)
         this.prepare = await connect(whole, ink, this.engine)
       }

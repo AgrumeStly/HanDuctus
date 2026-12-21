@@ -13,7 +13,7 @@ createServer(async (req, res) => {
   if (path === '/') return res.writeHead(302, {Location:'/examples/lanting/'}).end()
   const file = path === '/examples/lanting/' ? path+'index.html' : path
   const type = types[extname(file)]
-  if (!type || !/^\/(examples\/lanting|experiments\/lanting\/(index|ink)|works\/lanting\/shenlong)\/(?:[\w-]+\/)*[\w.-]+$/.test(file))
+  if (!type || (file !== '/yong.html' && !/^\/(examples\/lanting|experiments\/lanting\/(index|ink)|works\/lanting\/shenlong)\/(?:[\w-]+\/)*[\w.-]+$/.test(file)))
     return res.writeHead(404).end()
   const url = new URL(file.slice(1), root)
   try {

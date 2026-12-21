@@ -1,8 +1,10 @@
-# 神龍本正文資料 · 本機校勘稿
+# 神龍本正文資料 · 1.0.0
 
 [故宮館藏](https://www.dpm.org.cn/collection/handwriting/228279.html)著錄故00002597，前紙 13 行、後紙 15 行。摹者沿館藏定名，歸屬存疑。對照[館方預覽](https://img.dpm.org.cn/Uploads/Picture/2017/04/21/s58f9aaae8d392.jpg)與 [Commons 正文圖](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)，右起行序、第四行旁補、中央朱印分布、第二十五行大片塗墨及末行重墨相合，據此判為同一本幅。未做館方原檔像素配準。A 組來源說明在本次檢查時尚未出現，待交叉核對。
 
-實際輸入僅為 LantingXu.jpg，指紋及使用條件見 source.json。Commons 的 PD-Art 標示附地區限制提示。館方預覽僅供比對，未用於抽墨。未核定圖檔、校樣與衍生資料的再分發，勿隨程式碼直接套用 MIT。
+實際輸入為 [Wikimedia Commons 的 LantingXu.jpg](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)，由 A-cai 上傳，原檔 SHA-256 見 [source.json](source.json)。該頁標示 PD-Art 與 Public Domain Mark 1.0，並提示不同地區對翻拍圖的規定可能不同。故宮館方圖版僅供比對，未收錄。程式碼的 MIT 授權不涵蓋圖版、標註或衍生資料，後兩者未另行指定授權。
+
+播放器直接讀取 `ink.bin`。要執行驗證腳本，請先在本目錄執行 `node pack.mjs --unpack` 還原 `ink.json`，已有檔案時會拒絕覆蓋。重建資料後執行 `node pack.mjs` 以更新播放檔。[末輪逐筆記錄](final-review.tsv)列出保留疑點和依據。
 
 ## 交接
 

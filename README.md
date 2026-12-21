@@ -1,10 +1,15 @@
 # HanDuctus · 漢跡譜
 
-[永字互動 Demo](https://agrumestly.github.io/HanDuctus/) · [交叉顯墨試驗](https://agrumestly.github.io/HanDuctus/experiments/lanting/ink/)
+[播放《蘭亭序》神龍本](https://agrumestly.github.io/HanDuctus/examples/lanting/) · [永字示範](https://agrumestly.github.io/HanDuctus/yong.html) · [播放器與 JavaScript API](examples/lanting/README.md)
 
-下載後可直接開啟根目錄 index.html。永字為原創向量示意，使用獨立 SVG 播放邏輯。交叉試驗可檢視專案墨層渲染器。
+## 1.0.0 · 蘭亭序
 
-《蘭亭序》神龍本本機校樣涵蓋 28 行、324 字次、1 處塗墨及 2513 個推定筆段，逐筆複核尚未完成。公開版提供[播放器原始碼](examples/lanting/)、索引、製作與驗證工具。圖版、校樣圖、正式索引和墨層等衍生資料尚未核定再分發，未隨附。全卷播放器及部分內部文件連結依賴上述本機檔案。
+對照圖版觀看 28 行正文、324 個字次及 1 處未釋塗墨。可按行、選段或指定字次播放，也可慢放與回拖。筆順與節奏屬推定，印下、覆寫與連筆存疑處見[末輪逐筆記錄](works/lanting/shenlong/final-review.tsv)。
+
+下載並解壓後，在根目錄執行 `node examples/lanting/serve.mjs`，再開啟 [本機播放器](http://127.0.0.1:8128/examples/lanting/)。使用支援 DecompressionStream 的瀏覽器。
+
+圖版取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)，館藏著錄見[北京故宮博物院](https://www.dpm.org.cn/collection/handwriting/228279.html)。[來源及使用說明](works/lanting/shenlong/README.md)分列程式碼、圖版與標註資料。
+
 An Open-Source Database for the Dynamic Digitization of Historical Chinese Calligraphy
 
 中國歷代書法真跡動態數字化開源資料庫
@@ -66,7 +71,7 @@ License
 
 The software source code is licensed under the MIT License.
 
-The licensing and provenance of historical source images, annotations, and derived datasets will be documented separately.
+The MIT terms apply to the software only. See [source metadata](works/lanting/shenlong/source.json) for the reference image and annotation status.
 
 ⸻
 
