@@ -1,37 +1,31 @@
 # HanDuctus · 漢跡譜
 
-**看同一個字在原帖裡的不同寫法，逐筆播放，取出其中一個字。**
+[繁體中文](#繁體中文) · [Viewer](https://agrumestly.github.io/HanDuctus/examples/lanting/) · [Catalogue](works/catalog.json) · [Citation](CITATION.cff)
 
-A database of historical Chinese calligraphy with source images, glyph outlines and inferred stroke sequences.
+HanDuctus is a digital corpus of historical Chinese calligraphy. It indexes each occurrence of a character by its position in a specific manuscript or reproduction. The twenty forms of 之 in the *Preface to the Orchid Pavilion Gathering* (蘭亭序), for example, can be compared individually or studied in the passages in which they occur.
 
-[線上播放《蘭亭序》](https://agrumestly.github.io/HanDuctus/examples/lanting/) · [下載 v1.1.0](https://github.com/AgrumeStly/HanDuctus/archive/refs/tags/v1.1.0.zip) · [資料目錄](works/catalog.json) · [引用方式](docs/citation.md)
+![Twenty occurrences of 之 in the Shenlong copy, in reading order](assets/zhi.svg)
 
-## 同一篇《蘭亭序》，二十個「之」
+## The Shenlong copy
 
-![神龍本按正文順序排列的二十個之，每個字下方為出現次序與字次編號](docs/zhi.svg)
+The first dataset covers the main text of the Shenlong copy of Wang Xizhi’s preface. The [Palace Museum, Beijing](https://www.dpm.org.cn/collection/handwriting/228279.html) (故00002597) questions the traditional attribution of the copy to Feng Chengsu. The [digital image](https://commons.wikimedia.org/wiki/File:LantingXu.jpg) used for annotation was uploaded to Wikimedia Commons by A-cai.
 
-圖中每個「之」都來自神龍本的不同位置。按正文讀序排列，從左至右、從上至下。為方便比較，各字等比例縮放到相近大小。圖中顯示的是整理後的輪廓，原帖的字距、大小與墨色可在播放器中並排查看。
+The [edition](works/lanting/shenlong/) records 324 character occurrences and one cancellation across 28 columns. The [player](player/) displays the surviving ink in an inferred sequence of 2,513 segments. Where a stroke connects adjacent characters, the sequence preserves the connection. Stroke order and timing are editorial interpretations. The image alone cannot establish brush pressure or speed. [Editorial notes](works/lanting/shenlong/notes.tsv) identify uncertain readings.
 
-我們把一個字在作品中出現的一次稱為**字次**。例如第三個「之」位於第六行第十一字，編號為 `L06G11`。在播放器點「選擇字次」，找到這個編號，按「重播」即可單獨觀看。
+## Citation and rights
 
-## 從哪裡開始？
+Cite the [dataset version](CITATION.cff), edition and, for individual forms, the occurrence identifier and display mode. The [MIT licence](LICENSE) covers the software. Commons marks the image PD-Art. The [source record](works/lanting/shenlong/source.json) documents image provenance and use conditions. No separate licence has been granted for annotations, outlines or other derived data.
 
-| 我想…… | 閱讀 |
-| --- | --- |
-| 看全卷、慢放一筆，或下載透明單字 | [播放器入門](docs/viewer.md) |
-| 了解一張圖如何變成動畫，連筆又怎麼拆 | [從圖版到動畫](docs/method.md) |
-| 讀懂 JSON，取得字形、筆路和落墨時間 | [資料格式與 Python 範例](docs/data.md) |
-| 在網頁嵌入動畫，用程式指定某個「之」 | [HTML 與 JavaScript](docs/web.md) |
-| 在文章、展覽或研究中標明出處 | [引用、圖版來源與授權](docs/citation.md) |
+## 繁體中文
 
-## 收錄範圍
+漢跡譜是中國歷代書法的數位資料庫。每一字次均依所據版本及其在原卷中的位置編目。以《蘭亭序》為例，卷中二十個「之」字可逐一比對，也可置於原有文句中考察其寫法與連帶。
 
-目前收錄王羲之《蘭亭序》**神龍本**，北京故宮博物院藏，傳唐馮承素摹，摹者歸屬存疑。[館藏著錄](https://www.dpm.org.cn/collection/handwriting/228279.html) · [作品資料](works/lanting/shenlong/)
+### 《蘭亭序》神龍本
 
-| 正文行數 | 字次 | 未釋塗墨 | 推定筆段 | 全卷播放時長 |
-| ---: | ---: | ---: | ---: | ---: |
-| 28 | 324 | 1 處 | 2,513 | 7 分 31.338 秒 |
+首批資料收錄王羲之《蘭亭序》神龍本正文。[北京故宮博物院](https://www.dpm.org.cn/collection/handwriting/228279.html)藏此卷（故00002597），對舊傳唐代馮承素所摹之說存疑。標註所據[數位圖版](https://commons.wikimedia.org/wiki/File:LantingXu.jpg)由 A-cai 上傳至維基共享資源。
 
-圖版記錄了留在紙上的墨跡。動畫中的先後、速度和回鋒是依圖推定的演示，無法據此確定書家當時的實際動作。仍有疑問的筆段附有[逐筆說明](works/lanting/shenlong/notes.tsv)。
+[本卷](works/lanting/shenlong/)正文共 28 行，計 324 字次，另有塗墨一處，底字未釋。[播放器](https://agrumestly.github.io/HanDuctus/examples/lanting/)依推定次序呈現 2,513 個筆段，保留跨字連筆。筆順與節奏出自編者判讀，僅憑圖版無從確知運筆的力度與速度。存疑之處見[校勘記錄](works/lanting/shenlong/notes.tsv)。
 
-`works/` 存放作品資料，`player/` 提供播放器，`examples/` 是可執行的示例。[MIT](LICENSE) 適用於程式碼，圖版與衍生資料的使用條件請見[來源說明](docs/citation.md)。
+### 引用與授權
+
+引用時請註明[資料集版本](CITATION.cff)及所據底本，引用單字另列字次識別碼與顯示模式。[MIT 授權](LICENSE)僅適用於程式碼。維基共享資源將圖版標為 PD-Art，出處及使用條件見[來源記錄](works/lanting/shenlong/source.json)。標註、整理輪廓及其他衍生資料未另行授權。

@@ -1,0 +1,6 @@
+# Local build and verification output
+__pycache__/
+*.py[cod]
+node_modules/
+.roll-check/
+*-check.png

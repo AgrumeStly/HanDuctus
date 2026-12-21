@@ -73,7 +73,7 @@ function donors(rgba,w,total,excluded,arrival) {
         }
       }
     }
-    if(src[p]<0) throw Error('輪廓找不到對應筆段')
+    if(src[p]<0) throw Error('No segment matches the outline')
   }
   return src
 }
@@ -217,12 +217,12 @@ function tile(row, input, selected, d, single, offset, occupied, stride) {
     }
     if(values.length) segments.push({id,samples:Uint32Array.from(values)})
   }
-  if(!segments.length) throw Error(row.id+' 無對應的純黑墨跡')
+  if(!segments.length) throw Error(row.id+' no matching outline')
   return {id:row.id,rgba,segments,solid:true}
 }
 
 export async function createClean(whole,ink,engine,atlas) {
-  if(atlas?.version!==1 || !engine?.timeline) throw Error('純黑輪廓或引擎版本不符')
+  if(atlas?.version!==1 || !engine?.timeline) throw Error('Incompatible outline or engine version')
   const [width,height]=whole.source.imageSize
   const inputs=new Map(ink.lines.map(({id,box,segments})=>[id,{box:[...box],segments:segments.map(s=>({
     id:s.id,samples:Uint32Array.from(s.samples)
@@ -235,7 +235,7 @@ export async function createClean(whole,ink,engine,atlas) {
   const cancellation=new Set(whole.shown.filter(g=>g.role==='cancellation').map(g=>g.id))
   function prepareClean(plan,singleId) {
     const single=singleId!=null, full=!single && plan.status==='whole'
-    if(single && (!atlas.glyphs[singleId] || cancellation.has(singleId))) throw Error('無獨立字形 '+singleId)
+    if(single && (!atlas.glyphs[singleId] || cancellation.has(singleId))) throw Error('No independent glyph for '+singleId)
     const selected=new Map(), groups=new Map()
     for(const s of plan.steps.map(adjusted).sort((a,b)=>start(a)-start(b))) {
       if(single && !s.owners.includes(singleId)) continue
@@ -247,13 +247,13 @@ export async function createClean(whole,ink,engine,atlas) {
       if(!groups.has(id)) groups.set(id,[])
       groups.get(id).push(step)
     }
-    if(!selected.size) throw Error('無可播放的純黑筆段')
+    if(!selected.size) throw Error('No outline segments to play')
     const offset=full?0:start(selected.values().next().value)
     const paths=new Map()
     const lines=whole.lines.filter(l=>groups.has(l.id)).map(l=>{
       const steps=groups.get(l.id)
       const shape=single?atlas.glyphs[singleId]:atlas.lines[l.id]
-      if(!shape?.d || !inputs.has(l.id)) throw Error(l.id+' 缺少輪廓或時序')
+      if(!shape?.d || !inputs.has(l.id)) throw Error(l.id+' missing outline or timing')
       paths.set(l.id,shape.d)
       const [x,y,w,h]=l.box
       const left=Math.max(0,x-2), top=Math.max(0,y-2)

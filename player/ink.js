@@ -8,18 +8,18 @@ const InkPlayback = (() => {
   function validate({source, lines}) {
     const [w, h] = source?.imageSize ?? [];
     const positive = x => Number.isSafeInteger(x) && x > 0;
-    check(positive(w) && positive(h) && source.versionId && lines.length, "缺少圖版或行次");
+    check(positive(w) && positive(h) && source.versionId && lines.length, "Missing image or columns");
     const ids = new Set();
     let last = 0;
     for (const {id, box, startMs, endMs, gap} of lines) {
       const [x, y, width, height] = box ?? [];
-      check(id && !ids.has(id), "行號缺失或重複");
-      check(!gap, id + " 行資料有缺口");
+      check(id && !ids.has(id), "Missing or duplicate column ID");
+      check(!gap, id + " incomplete column data");
       ids.add(id);
       check(box?.length === 4 && box.every(Number.isInteger) && positive(width) && positive(height) &&
-        x >= 0 && y >= 0 && x + width <= w && y + height <= h, id + " 原圖範圍無效");
+        x >= 0 && y >= 0 && x + width <= w && y + height <= h, id + " invalid image bounds");
       check(Number.isInteger(startMs) && startMs >= last && positive(endMs) &&
-        endMs > startMs, id + " 時間未定或重疊");
+        endMs > startMs, id + " missing or overlapping times");
       last = endMs;
     }
     return last;
@@ -30,27 +30,27 @@ const InkPlayback = (() => {
   function prepare(line, data) {
     const {id, box: [,,w,h], startMs, endMs} = line;
     check(data && data.id === id && data.rgba instanceof Uint8ClampedArray &&
-      data.rgba.length === w*h*4 && data.segments?.length, id + " 缺少原墨或筆段");
+      data.rgba.length === w*h*4 && data.segments?.length, id + " missing ink or segments");
     const segments = new Map();
     const sum = new Uint8Array(w*h);
     for (const segment of data.segments) {
       const {id: key, samples} = segment;
       check(key && samples instanceof Uint32Array && samples.length && samples.length % 4 === 0,
-        id + " 缺少有效遮罩");
+        id + " missing valid mask");
       if (segments.has(key)) {
-        check(segments.get(key) === samples, key + " 同一筆段有多份遮罩");
+        check(segments.get(key) === samples, key + " multiple masks for one segment");
         continue;
       }
       segments.set(key, samples);
       for (let i = 0; i < samples.length; i += 4) {
         const p = samples[i], a = samples[i+1], b = samples[i+2], delta = samples[i+3];
         check(p < w*h && a >= startMs && a < b && b <= endMs && (delta > 0 || data.solid === true) &&
-          sum[p] + delta <= data.rgba[4*p+3], key + " 時序或墨量超界");
+          sum[p] + delta <= data.rgba[4*p+3], key + " timing or opacity out of bounds");
         sum[p] += delta;
       }
     }
     for (let p = 0; p < sum.length; p++) {
-      check(sum[p] === data.rgba[p*4+3], id + " 原墨未完全分配，行內像素 " + p);
+      check(sum[p] === data.rgba[p*4+3], id + " incomplete ink allocation at column pixel " + p);
     }
     return {rgba: data.rgba, segments, alpha: sum, solid: data.solid === true};
   }
@@ -101,9 +101,9 @@ const InkPlayback = (() => {
           const tile = prepare(line, data);
           const [x,y,width] = line.box;
           const offset = p => (y + Math.floor(p/width))*w + x + p%width;
-          for (const key of tile.segments.keys()) check(!known.has(key), key + " 跨行重複");
+          for (const key of tile.segments.keys()) check(!known.has(key), key + " duplicate across columns");
           for (let p = 0; p < tile.alpha.length; p++) {
-            if (tile.alpha[p]) check(!occupied[offset(p)], line.id + " 跨行墨跡重疊，須指定唯一歸屬");
+            if (tile.alpha[p]) check(!occupied[offset(p)], line.id + " overlapping ink requires a unique column");
           }
           for (const key of tile.segments.keys()) known.add(key);
           for (let p = 0; p < tile.alpha.length; p++) {
@@ -120,7 +120,7 @@ const InkPlayback = (() => {
     }
 
     async function seek(ms) {
-      check(Number.isFinite(ms), "時間無效");
+      check(Number.isFinite(ms), "Invalid time");
       const token = ++serial;
       const t = Math.max(0, Math.min(durationMs, ms));
       const updates = [];
@@ -189,7 +189,7 @@ const InkPlayback = (() => {
     return {
       play, pause,
       seek(ms) { pause(); return roll.seek(ms); },
-      setRate(value) { check(Number.isFinite(value) && value > 0, "倍率無效"); rate = value; },
+      setRate(value) { check(Number.isFinite(value) && value > 0, "Invalid rate"); rate = value; },
       get playing() { return playing; },
       get timeMs() { return roll.timeMs; },
       durationMs: roll.durationMs

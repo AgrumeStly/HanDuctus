@@ -1,4 +1,4 @@
-// 只在本機提供範例與其資料，不列出目錄或提供工作區的其他檔案。
+// Serve the example and its resources on the loopback interface.
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'

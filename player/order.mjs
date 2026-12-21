@@ -1,7 +1,7 @@
 // Only private clean samples may change. Keys are original segment IDs.
 const swaps = [
-  ['L21G03S05','L21G03S06'], // 哉：左下回挑後再折下
-  ['L21G11S03','L21G11S04'], // 由：中橫先行，中豎帶向封底
+  ['L21G03S05','L21G03S06'], // 哉 — Upturn at lower left before the downward turn
+  ['L21G11S03','L21G11S04'], // 由 — Middle horizontal first, then central vertical into the closing stroke
 ]
 export function adjustCleanSamples(whole, inputs) {
   const ranges = new Map()

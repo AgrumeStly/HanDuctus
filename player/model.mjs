@@ -1,4 +1,4 @@
-// 實驗用。一次只讀一個版本，所有時間均沿用整篇的推定毫秒。
+// Read one edition at a time. Times are inferred milliseconds from the start of the work.
 function check(ok, reason) {
   if (!ok) throw new Error(reason);
 }
@@ -25,16 +25,16 @@ function derive(step, cut) {
 export function buildIndex(data) {
   const { source, lines, strokes, derivatives = [] } = structuredClone(data);
   check(source.workId && source.versionId && source.scope === 'body' && source.timing === 'inferred',
-    '須指定作品、版本、正文範圍及推定時間');
-  check(lines.length > 0, '缺少正文行，未知行請保留缺口');
+    'Work, edition, body scope and inferred timing required');
+  check(lines.length > 0, 'Missing columns. Record unknown columns as gaps');
   if (source.linesPerSheet) {
     const sheets = source.linesPerSheet.flatMap((count, i) => Array(count).fill(i + 1));
     check(lines.length === sheets.length && lines.every((line, i) => line.sheet === sheets[i]),
-      '正文行位與分紙著錄不符');
+      'Column positions differ from the sheet record');
   }
   const [w, h] = source.imageSize ?? [];
   check(source.imageSize == null || (source.imageSize.length === 2 &&
-    [w, h].every(n => Number.isSafeInteger(n) && n > 0)), '原圖尺寸無效');
+    [w, h].every(n => Number.isSafeInteger(n) && n > 0)), 'Invalid image dimensions');
   const inside = (x, y) => Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y >= 0 && x < w && y < h;
   function validBox(box) {
     const [x, y, width, height] = box ?? [];
@@ -43,7 +43,7 @@ export function buildIndex(data) {
   }
   const ids = new Set();
   function register(id) {
-    check(typeof id === 'string' && id && !ids.has(id), '識別碼缺失或重複 ' + id);
+    check(typeof id === 'string' && id && !ids.has(id), 'Missing or duplicate ID ' + id);
     ids.add(id);
   }
 
@@ -52,54 +52,54 @@ export function buildIndex(data) {
   const gaps = [];
   for (const [i, line] of lines.entries()) {
     register(line.id);
-    check((line.role ?? 'body') === 'body', '非正文行 ' + line.id);
-    check(typeof line.verified === 'boolean', '須註明是否已核 ' + line.id);
+    check((line.role ?? 'body') === 'body', 'Column outside main text ' + line.id);
+    check(typeof line.verified === 'boolean', 'Missing review status for ' + line.id);
     check((!line.box && line.occurrences.every(g => g.gap)) || validBox(line.box),
-      '缺少有效的原圖行框 ' + line.id);
-    const gap = line.gap || (!line.occurrences.length && '整行未標註');
+      'Invalid column bounds for ' + line.id);
+    const gap = line.gap || (!line.occurrences.length && 'Unannotated column');
     if (gap) gaps.push({ lineId: line.id, reason: gap });
     for (const [j, g] of line.occurrences.entries()) {
       register(g.id);
-      check(g.gap || (typeof g.text === 'string' && g.text.length > 0), '字次缺少釋文 ' + g.id);
+      check(g.gap || (typeof g.text === 'string' && g.text.length > 0), 'Missing transcription for ' + g.id);
       const entry = { ...g, lineId: line.id, line: i + 1, position: j + 1, order: occurrences.length };
       occurrences.push(entry);
       byId.set(g.id, { entry, steps: [], cuts: new Map() });
       if (g.gap) {
-        check(g.status == null, '未標註字次不能宣稱可提取 ' + g.id);
+        check(g.status == null, 'Extraction status on unannotated occurrence ' + g.id);
         gaps.push({ lineId: line.id, occurrenceId: g.id, reason: g.gap });
         if (!g.box) continue;
       }
-      check(validBox(g.box), '字框超出原圖或缺少尺寸 ' + g.id);
+      check(validBox(g.box), 'Invalid occurrence bounds for ' + g.id);
     }
-    check(!line.verified || !gaps.some(g => g.lineId === line.id), '有缺口的行不可標為已核 ' + line.id);
+    check(!line.verified || !gaps.some(g => g.lineId === line.id), 'Incomplete column marked as reviewed ' + line.id);
   }
 
-  // 只從落筆建立一次播放序列。字次、行只保留指向原筆段的關聯。
+  // Build the sequence once from strokes. Columns and occurrences reference the same segments.
   const timeline = [];
   const bySegment = new Map();
   const renderRows = new Map(lines.map(line => [line.id, { ...line, steps: [] }]));
   for (const stroke of strokes) {
     register(stroke.id);
-    check(stroke.segments.length, '空落筆 ' + stroke.id);
+    check(stroke.segments.length, 'Empty stroke ' + stroke.id);
     for (const [i, segment] of stroke.segments.entries()) {
       const { id, owners, points } = segment;
       register(id);
       check(owners.length && new Set(owners).size === owners.length &&
-        owners.every(o => byId.has(o) && !byId.get(o).entry.gap), '字次關聯無效 ' + id);
+        owners.every(o => byId.has(o) && !byId.get(o).entry.gap), 'Invalid occurrence reference for ' + id);
       const lineIds = [...new Set(owners.map(o => byId.get(o).entry.lineId))];
       const renderLineId = segment.renderLineId ?? (lineIds.length === 1 ? lineIds[0] : null);
-      check(lineIds.includes(renderLineId), '跨行筆段須指定唯一所屬行 ' + id);
+      check(lineIds.includes(renderLineId), 'Missing unique column for ' + id);
       const row = renderRows.get(renderLineId);
       const step = { strokeId: stroke.id, segmentId: id, owners, lineIds, renderLineId, points };
       check(points.length >= 2 && points.every(([x, y, t], k) =>
         points[k].length === 3 && inside(x, y) && Number.isSafeInteger(t) && (k ? t > points[k - 1][2] : t >= 0)),
-        '筆段座標或時間無效 ' + id);
+        'Invalid coordinates or timing for ' + id);
       const [left, top, width, height] = row.box;
       check(points.every(([x, y]) => left <= x && x < left + width && top <= y && y < top + height),
-        '筆段超出所屬行框 ' + id);
+        'Segment outside column bounds ' + id);
       const prev = timeline.at(-1);
-      check(!prev || start(step) >= end(prev), '整篇時間倒退或重疊 ' + id);
-      check(!i || points[0].every((v, k) => v === prev.points.at(-1)[k]), '同次落筆不連續 ' + id);
+      check(!prev || start(step) >= end(prev), 'Reversed or overlapping times at ' + id);
+      check(!i || points[0].every((v, k) => v === prev.points.at(-1)[k]), 'Discontinuity within stroke ' + id);
       timeline.push(step);
       row.steps.push(step);
       bySegment.set(id, step);
@@ -114,7 +114,7 @@ export function buildIndex(data) {
       !target.cuts.has(cut.segment) && cut.method === 'time-cut' &&
       Number.isSafeInteger(a) && Number.isSafeInteger(b) &&
       start(step) <= a && a < b && b <= end(step) && (a > start(step) || b < end(step)),
-      '衍生切點無效 ' + cut.segment);
+      'Invalid derived cut for ' + cut.segment);
     target.cuts.set(cut.segment, cut);
   }
   for (const { entry, steps, cuts } of byId.values()) {
@@ -123,18 +123,18 @@ export function buildIndex(data) {
     const valid = (entry.status === 'independent' && !shared.length) ||
       (entry.status === 'approximate' && cuts.size && shared.every(s => cuts.has(s.segmentId))) ||
       (entry.status === 'connected-only' && shared.length);
-    check(steps.length && valid, '提取狀態與筆段不符，缺標請填 gap ' + entry.id);
+    check(steps.length && valid, 'Extraction status inconsistent with segments for ' + entry.id);
   }
 
   function plan(first, last = first) {
     const whole = first === undefined && last === undefined;
     let a = whole ? 0 : byId.get(first)?.entry.order;
     let b = whole ? occurrences.length - 1 : byId.get(last)?.entry.order;
-    check(whole || a <= b, '未知或逆序的字次範圍');
+    check(whole || a <= b, 'Unknown or reversed occurrence range');
     const single = !whole && first === last;
     const status = single ? occurrences[a].status ?? 'unannotated' : whole ? 'whole' : 'range';
     const cuts = status === 'approximate' ? byId.get(first).cuts : null;
-    // 原段展示取最小連續區間。新增的字次也可能透過另一筆與鄰字相連。
+    // Extend the passage until all connected occurrences are included.
     if (!whole && !cuts) {
       let before;
       do {
@@ -169,13 +169,13 @@ export function buildIndex(data) {
     gaps: gaps.filter(g => g.lineId === line.id)
   }));
 
-  // 唯一顯墨歸屬決定行時段，字次關聯仍可跨行。空行見 gaps，不虛構時間。
+  // Column timing follows rendering ownership. References may cross columns. Gaps have no inferred times.
   function handoff() {
     const playable = [];
     for (const { id, box, steps } of renderRows.values()) {
       if (!steps.length) continue;
       const startMs = start(steps[0]);
-      check(!playable.length || startMs >= playable.at(-1).endMs, '行時段交錯，無法按行交接 ' + id);
+      check(!playable.length || startMs >= playable.at(-1).endMs, 'Overlapping column intervals at ' + id);
       playable.push({ id, box, startMs, endMs: end(steps.at(-1)), segmentIds: steps.map(s => s.segmentId) });
     }
     return { ...plan(), lines: structuredClone(playable), review: structuredClone(review) };
