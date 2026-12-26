@@ -1,0 +1,40 @@
+:host{--red:#963727;color:#302e28;font:14px/1.6 system-ui,sans-serif}
+:host([hidden]),[hidden]{display:none!important}
+.reader{--rule:1px solid #d5d1c7}
+.tools,.samples,.options,.info,.lookup,.playback>*{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools,.lookup{padding:12px 0;border-top:var(--rule);gap:12px}
+.tools{justify-content:space-between}
+.reader button,.reader select,#query{font:inherit;color:inherit;background:#fffefa;border:var(--rule);padding:6px 11px;border-radius:3px;cursor:pointer}
+.reader button:enabled:hover,.reader button[aria-pressed=true],.reader #toggle{background:var(--red);color:white;border-color:var(--red)}
+.reader input{accent-color:var(--red)}
+#query{width:10em;cursor:text}
+.reader #stage,.plates section{gap:16px}
+.plates figcaption{font:14px/1.6 system-ui;margin:0;padding:8px 0;color:#635e55;border-top:var(--rule)}
+.plates .pane,.plates canvas#ink{background:#fffefa}
+.plates .pane{max-height:48vh}
+.playback>*{padding:14px 0!important;border-bottom:var(--rule)!important;min-width:0}
+.playback input{flex:1;min-width:90px}
+#toggle{min-width:74px}
+.info{color:#705349;padding:8px 0;justify-content:space-between;font-size:13px}
+#exports{margin:0}
+#note,#error{margin:0}
+.info :empty{display:none}
+#study{border:0}
+#strip button[aria-pressed=true],#strip button:hover{background:#fffefa;color:var(--red)}
+#text{max-height:265px;overflow:auto;padding:10px 0;border-top:var(--rule)}
+#text div{display:flex;align-items:center;flex-wrap:wrap}
+#text span{font:12px system-ui;color:#706b63;padding-right:14px}
+#text button{font:22px/1.6 var(--song);padding:1px 6px;background:transparent;border:0}
+#text button[aria-pressed=true],#text button:enabled:hover{background:var(--red)}
+@media(max-width:680px){
+.reader button,.reader select{font-size:13px;padding:6px}
+.reader #stage.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.samples,.options,.playback>*{gap:5px}
+.plates figcaption{font-size:12px}
+.playback input{order:-1;flex-basis:100%}
+#clock{font-size:12px}
+#exports{width:100%}
+#exports span{flex-basis:100%}
+#first,#last{max-width:46%}
+}
+@media(max-width:680px){.plates .pane{max-height:32vh}}

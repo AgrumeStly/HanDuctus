@@ -5,6 +5,7 @@ async function run(){
   try{
     const page=await browser.newPage({viewport:{width:1300,height:960}})
     await page.goto('http://127.0.0.1:8132/examples/luoshen/')
+    await page.waitForSelector('luoshen-player:not([hidden])')
     await page.evaluate(async()=>{window.p=document.querySelector('luoshen-player');await p.ready})
     await page.screenshot({path:__dirname+'/comparison.png',fullPage:true})
     for(const [id,rate] of [['L02G01',1],['L08G17',.25]]){

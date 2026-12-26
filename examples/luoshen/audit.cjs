@@ -7,6 +7,7 @@ async function run(){
   try {
     const page=await browser.newPage()
     await page.goto('http://127.0.0.1:8132/examples/luoshen/')
+    await page.waitForSelector('luoshen-player:not([hidden])')
     const result=await page.evaluate(async()=>{
       const p=document.querySelector('luoshen-player')
       await p.ready

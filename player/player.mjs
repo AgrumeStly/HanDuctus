@@ -1,10 +1,10 @@
-import { assertSource, work, renderer, connect } from './bridge.mjs'
+import { assertSource, work as defaultWork, renderer, connect } from './bridge.mjs'
 import { view } from './view.mjs'
 
-const labels = {independent:'Independent', approximate:'Approximate extraction', 'connected-only':'Connected passage only',
-  unannotated:'Unannotated', whole:'Full text', range:'Passage'}
-const describe = g => g.role === 'cancellation' ? `${g.id} Cancellation (unread)`
-  : `${g.id}「${g.text}」${g.repeatIndex ? ' · occurrence ' + g.repeatIndex : ''}`
+const labels = {independent:'可獨立提取', approximate:'近似提取', 'connected-only':'僅可連段展示',
+  unannotated:'未標註', whole:'全篇', range:'選段'}
+const describe = g => g.role === 'cancellation' ? `${g.id} 塗墨（未釋）`
+  : `${g.id}「${g.text}」${g.repeatIndex ? ' · 第 ' + g.repeatIndex + ' 次' : ''}`
 const stamp = ms => new Date(ms).toISOString().slice(ms >= 3600000 ? 11 : 14, 22)
 const path = url => decodeURIComponent(url.pathname).split('/').slice(-4).join('/')
 async function json(url, optional = false) {
@@ -14,7 +14,7 @@ async function json(url, optional = false) {
   try { return await res.json() } catch { throw Error(path(url) + ' contains invalid JSON') }
 }
 
-async function loadInk() {
+async function loadInk(work) {
   // Production ships a gzip stream as .bin so hosts never decode it twice.
   const res = await fetch(new URL('ink.bin', work))
   if (res.status === 404) return json(new URL('ink.json', work))
@@ -81,11 +81,14 @@ export class HanDuctus extends HTMLElement {
 
   async init() {
     const u = this.ui
-    if (this.getAttribute('artist') !== '王羲之' || this.getAttribute('work') !== '蘭亭序')
+    const edition = this.edition
+    if (this.getAttribute('artist') !== (edition?.author ?? '王羲之') || this.getAttribute('work') !== (edition?.title ?? '蘭亭序'))
       throw Error('This viewer supports only the Shenlong copy of the Lanting Xu')
+    const work = this.dataset.source || defaultWork
     const issues = []
     const source = await json(new URL('source.json', work))
-    assertSource(source)
+    assertSource(source, undefined, edition)
+    this.image.alt = source.title
     u.credits.hidden = false
     u.rights.textContent = ['The attribution to Feng Chengsu is disputed. Image uploaded by A-cai to Wikimedia Commons (PD-Art). Local restrictions may apply. Annotations and derived data carry no separate licence.', source.attribution, source.imageCredit, source.imageRights, source.annotationRights].join(' ')
     u.credit.href = source.imagePage
@@ -104,7 +107,7 @@ export class HanDuctus extends HTMLElement {
 
     const {buildIndex} = await import('./model.mjs')
     const record = await json(new URL('index.json', work))
-    assertSource(record.source, source)
+    assertSource(record.source, source, edition)
     this.index = buildIndex(record)
     const whole = this.index.handoff()
     this.whole = whole
@@ -133,8 +136,8 @@ export class HanDuctus extends HTMLElement {
       this.engine = await loadEngine()
       if (!whole.steps.length) issues.push('No inferred segments. The ink and timing masks are unavailable.')
       else {
-        const ink = await loadInk()
-        assertSource(ink.source, source)
+        const ink = await loadInk(work)
+        assertSource(ink.source, source, edition)
         this.prepare = await connect(whole, ink, this.engine)
         this.mode = 'ink'
         try {
@@ -146,7 +149,7 @@ export class HanDuctus extends HTMLElement {
           if (typeof this.prepareClean !== 'function') throw Error('Outline timing unavailable')
           if (this.getAttribute('mode') !== 'ink' && !location.pathname.endsWith('/check.html')) this.mode = 'clean'
           u.clean.disabled = false
-        } catch (e) { u.availability.textContent = 'Source ink · '+e.message }
+        } catch (e) { u.availability.textContent = '原墨 · '+e.message }
         u.ink.disabled = false
       }
     } catch (e) { issues.push(e.message) }
@@ -182,7 +185,7 @@ export class HanDuctus extends HTMLElement {
     this.compare(false)
   }
   select(first, last = first) {
-    if (first === 'L25G07' || last === 'L25G07') throw Error('An unread cancellation cannot serve as a glyph')
+    if (this.whole.shown.some(g => g.role === 'cancellation' && (first === g.id || last === g.id))) throw Error('An unread cancellation cannot serve as a glyph')
     const plan = first === undefined && last === undefined ? this.whole : this.index.plan(first, last)
     const u = this.ui
     this.requested = [first,last]
@@ -195,16 +198,16 @@ export class HanDuctus extends HTMLElement {
         prepared = this.prepareClean(plan,this.singleId)
       } catch (e) {
         this.mode = 'ink'
-        u.availability.textContent = 'Source ink restored · '+e.message
+        u.availability.textContent = '已切回原墨 · '+e.message
       }
     }
     const black = this.mode === 'clean'
     for (const m of ['ink','clean']) u[m].setAttribute('aria-pressed',String(m===this.mode))
     u.animation.classList.toggle('black',black)
-    u.animation.querySelector('figcaption').textContent = 'Inferred sequence · '+(black?'Black outlines':'Source ink')
+    u.animation.querySelector('figcaption').textContent = '推定筆路 · '+(black?'純黑整理':'原墨')
     u.svg.disabled = u.png.disabled = !glyph?.d
-    u.exportHint.textContent = !this.singleId ? 'Export requires a single occurrence.'
-      : !glyph?.d ? 'No outline available.' : ['Export glyph',this.singleId,glyph.inferred?'Inferred outline':'',glyph.note].filter(Boolean).join(' · ')
+    u.exportHint.textContent = !this.singleId ? '選取單字後可匯出整理輪廓。'
+      : !glyph?.d ? '無單字輪廓' : ['匯出字例',this.singleId,glyph.inferred?'推定輪廓':'',glyph.note].filter(Boolean).join(' · ')
     this.pause()
     this.roll = null
     this.selection = plan
@@ -221,14 +224,14 @@ export class HanDuctus extends HTMLElement {
     const a = shown[0], b = shown.at(-1)
     const notes = [first && first === last && a.role === 'cancellation' ? 'Surface ink only' : labels[plan.status]]
     if (black && this.singleId) {
-      notes.splice(0,1,'Isolated glyph',describe(shown.find(g=>g.id===first)),'Source ink · '+labels[plan.status])
+      notes.splice(0,1,'單字整理',describe(shown.find(g=>g.id===first)),'原墨 · '+labels[plan.status])
     } else if (first) {
-      if (a.id !== first || b.id !== last) notes.push('Selection extended to include connected strokes')
-      notes.push(a === b ? describe(a) : describe(a) + ' to ' + describe(b))
-      if (plan.status === 'approximate') notes.push('Approximate timing cut. The source image retains the full passage.')
+      if (a.id !== first || b.id !== last) notes.push('已擴展至完整連筆範圍')
+      notes.push(a === b ? describe(a) : describe(a) + ' 至 ' + describe(b))
+      if (plan.status === 'approximate') notes.push('依時間近似切分，原圖保留完整連段。')
     }
     if (gaps.length) notes.push(gaps.length + (gaps.length === 1 ? ' gap' : ' gaps') + ' in the annotation')
-    if (pendingLines.length) notes.push(pendingLines.length + (pendingLines.length === 1 ? ' column' : ' columns') + ' pending review')
+    if (pendingLines.length) notes.push(pendingLines.length + ' 行待核')
     u.note.textContent = notes.join(' · ')
     this.area = first ? shown.map(g => g.box).filter(Boolean) : []
     if (black && glyph) this.area = [glyph.box]
@@ -242,7 +245,7 @@ export class HanDuctus extends HTMLElement {
       this.offset = offset
       this.roll = this.engine.mount(this.canvas, manifest, load, (t, playing) => {
         const ms = offset+t
-        u.toggle.textContent = playing ? 'Pause' : 'Play'
+        u.toggle.textContent = playing ? '暫停' : '播放'
         u.seek.value = ms
         u.clock.textContent = stamp(ms) + ' / ' + stamp(Number(u.seek.max))
         // Keep the last active column highlighted during pauses and at completion.
@@ -257,6 +260,7 @@ export class HanDuctus extends HTMLElement {
       this.seek(offset).catch(this.fail)
     }
     this.compare(Boolean(this.roll && this.hasImage))
+    this.dispatchEvent(new Event('selectionchange'))
     return plan
   }
 
@@ -308,7 +312,7 @@ export class HanDuctus extends HTMLElement {
 
   async exportGlyph(format='svg', id=this.singleId) {
     const g = this.atlas?.glyphs?.[id]
-    if (!g?.d || id==='L25G07') throw Error('Select a single glyph with an outline')
+    if (!g?.d || this.whole.shown.some(g=>g.id===id && g.role==='cancellation')) throw Error('Select a single glyph with an outline')
     const [x,y,w,h] = g.box
     const pad = Math.ceil(Math.max(w,h)*0.08)+1
     const width = w+2*pad, height = h+2*pad
@@ -339,7 +343,7 @@ export class HanDuctus extends HTMLElement {
     const blob = await this.exportGlyph(format,id)
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = '神龍本-'+this.whole.shown.find(g=>g.id===id).text+'-'+id+'.'+format
+    a.download = (this.edition?.edition ?? '神龍本')+'-'+this.whole.shown.find(g=>g.id===id).text+'-'+id+'.'+format
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   }

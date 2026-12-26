@@ -6,9 +6,9 @@ function check(ok, message) {
   if (!ok) throw Error(message)
 }
 
-export function assertSource(source, reference) {
-  check(source?.fictional === false && source.workId === 'lanting' &&
-    source.versionId === 'dpm-228279' && source.scope === 'body' && source.timing === 'inferred',
+export function assertSource(source, reference, edition = {workId:'lanting', versionId:'dpm-228279'}) {
+  check(source?.fictional === false && source.workId === edition.workId &&
+    source.versionId === edition.versionId && source.scope === 'body' && source.timing === 'inferred',
     'Unexpected edition or test data')
   if (reference) {
     check(source.imageSize?.length === 2 && source.imageSize.every((v, i) => v === reference.imageSize[i]) &&

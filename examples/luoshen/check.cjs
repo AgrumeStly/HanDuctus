@@ -26,6 +26,7 @@ async function test(){
       await page.route('**/yuban/index.json',route=>route.fulfill({json:{glyphs,image:png,alpha:png}}))
     }
     await page.goto('http://127.0.0.1:8132/examples/luoshen/')
+    await page.waitForSelector('luoshen-player:not([hidden])')
     const report=await page.evaluate(async()=>{
       window.p=document.querySelector('luoshen-player')
       await p.ready

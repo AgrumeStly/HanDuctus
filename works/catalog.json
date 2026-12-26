@@ -45,6 +45,25 @@
           "bytes": 2826,
           "sha256": "bbc3d0fa080ec6eaa4435d51aecf897b4683dc741d49507f2467f556fa71ef2a"
         }
+      ],
+      "status": "筆序待核",
+      "script": "行書",
+      "cover": "LantingXu.jpg",
+      "focus": "88% 18%",
+      "format": "scroll",
+      "samples": [
+        [
+          "L01G01",
+          "永"
+        ],
+        [
+          "L01G11",
+          "之 · 其一"
+        ],
+        [
+          "L02G06",
+          "之 · 其二"
+        ]
       ]
     },
     {
@@ -97,7 +116,29 @@
           "bytes": 124211,
           "sha256": "6dfa544ddaff6271a73ca8885cd1130c8ccfe06b6f2fcf00169a43d45f88232c"
         }
-      ]
+      ],
+      "script": "小楷",
+      "cover": "plate.jpg",
+      "focus": "center 20%",
+      "format": "rubbing",
+      "samples": [
+        [
+          "L08G17",
+          "未",
+          "豎鉤"
+        ],
+        [
+          "L07G11",
+          "感",
+          "斜鉤"
+        ],
+        [
+          "L06G05",
+          "棄",
+          "右點"
+        ]
+      ],
+      "repeatMark": "L05G09"
     }
   ]
 }

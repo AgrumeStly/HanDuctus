@@ -1,6 +1,6 @@
 import {measure,schedule,render} from './strokes.mjs'
 import {studyStrip} from './study.mjs'
-const base = new URL('../../works/luoshen/yuban/', import.meta.url)
+const defaultBase = new URL('../../works/luoshen/yuban/', import.meta.url)
 const template=`
 <style>
 :host{display:block;--line:1px solid #c6c3b9;--red:#913823}
@@ -66,6 +66,8 @@ class LuoshenPlayer extends HTMLElement{
   }
   disconnectedCallback(){this.pause()}
   async init(){
+    const base=this.dataset.source || defaultBase
+    this.repeatMark=this.edition ? this.edition.repeatMark : 'L05G09'
     const res=await fetch(new URL('index.json',base))
     if(!res.ok) throw Error('index.json '+res.status)
     const data=await res.json()
@@ -77,6 +79,7 @@ class LuoshenPlayer extends HTMLElement{
       return img
     }))
     this.toOriginal=data.toOriginal
+    this.markLabel='重文號（'+(data.glyphs.find(g=>g.id===this.repeatMark)?.char??'')+'）'
     const counts=new Map()
     this.glyphs=data.glyphs.map((g,i)=>{
       counts.set(g.char,(counts.get(g.char)||0)+1)
@@ -84,7 +87,9 @@ class LuoshenPlayer extends HTMLElement{
     })
     this.shadowRoot.innerHTML=template
     const $=this.$
-    $('original').href=new URL('source/A006078.jpg',base)
+    const source=this.edition?.source
+    if(source)$('original').textContent='館藏原圖 '+source.accession+' ↗'
+    $('original').href=new URL(source?.imageRef || 'source/A006078.jpg',base)
     this.ctx=$('ink').getContext('2d',{willReadFrequently:true})
     $('toggle').onclick=()=>this.frame?this.pause():this.play()
     $('time').oninput=()=>{this.pause();this.seek(+$('time').value)}
@@ -125,8 +130,8 @@ class LuoshenPlayer extends HTMLElement{
         $('text').append(row)
       }
       const b=document.createElement('button')
-      b.textContent=g.id==='L05G09'?'〻':g.char
-      b.title=g.id+' · 第 '+g.occurrence+' 次 · '+g.status+(g.id==='L05G09'?' · 重文號（拳）':'')
+      b.textContent=g.id===this.repeatMark?'〻':g.char
+      b.title=g.id+' · 第 '+g.occurrence+' 次 · '+g.status+(g.id===this.repeatMark?' · '+this.markLabel:'')
       b.dataset.i=g.i
       b.onclick=()=>this.choose(g)
       row.append(b)
@@ -142,14 +147,14 @@ class LuoshenPlayer extends HTMLElement{
   describe(){
     const a=this.selected[0],b=this.selected.at(-1)
     this.$('state').textContent=this.anchor?'起點 '+this.anchor.id+' · 請選終點':
-      (a===b?a.id+'「'+(a.id==='L05G09'?'〻':a.char)+'」第 '+a.occurrence+' 次':a.id+' – '+b.id+' · '+this.selected.length+' 個位置')+
+      (a===b?a.id+'「'+(a.id===this.repeatMark?'〻':a.char)+'」第 '+a.occurrence+' 次':a.id+' – '+b.id+' · '+this.selected.length+' 個位置')+
       ' · '+[...new Set(this.selected.map(g=>g.status))].join('／')
     const state=this.$('state')
 
     if(this.gap)state.textContent=this.gap.id+' 缺位，連同鄰字展示 · '+state.textContent
     if(!this.anchor&&a===b&&a.review)state.textContent+=' · '+a.review+('　'+(a.strokeNote||a.note||''))
     if(this.selected.some(g=>g.char==='□'))state.textContent+=' · □ 缺位不可單獨提取'
-    if(this.selected.some(g=>g.id==='L05G09'))state.textContent+=' · 〻 重文號（拳）'
+    if(this.selected.some(g=>g.id===this.repeatMark))state.textContent+=' · 〻 '+this.markLabel
     if(this.selected.some(g=>!g.edges.length&&g.char!=='□'))state.textContent+=' · 部分字僅顯示輪廓，筆路待核'
     for(const button of this.$('text').querySelectorAll('button')){
       const i=+button.dataset.i
@@ -188,7 +193,7 @@ class LuoshenPlayer extends HTMLElement{
     this.studyPlan=studyStrip(this,single)
     this.focusStroke=-1
     this.lastButton=null
-    if(single)this.$('studyTitle').textContent=(single.id==='L05G09'?'〻':single.char)+' · '+single.strokes.length+' 筆（推定）'
+    if(single)this.$('studyTitle').textContent=(single.id===this.repeatMark?'〻':single.char)+' · '+single.strokes.length+' 筆（推定）'
     this.active=-1
     this.describe()
     this.seek(this.duration)
@@ -237,7 +242,7 @@ class LuoshenPlayer extends HTMLElement{
     }
     const local=g?t-g.start:0
     const pass=g?.strokes.findLast(s=>s.start<=local+1e-9)
-    const digit=g?.id==='L05G09'?'〻':g?.char
+    const digit=g?.id===this.repeatMark?'〻':g?.char
     this.$('current').textContent=g?g.id+'　'+(g.char==='□'?'□ 缺位':digit+(pass?' · '+pass.number+'/'+g.strokes.length+' '+pass.name:'')):'終幀'
     if(this.studyPlan){
       const button=pass?this.$('strip').children[pass.number-1]:null
@@ -293,7 +298,7 @@ class LuoshenPlayer extends HTMLElement{
     canvas.getContext('2d').drawImage(this.alpha,-x,-y)
     const a=document.createElement('a')
     a.href=canvas.toDataURL()
-    a.download=['王獻之','洛神賦十三行','東京大学総合図書館所蔵-A006078-改変',g.id,g.char,g.status].join('-')+'.png'
+    a.download=[this.edition?.author??'王獻之',this.edition?.title??'洛神賦十三行',this.edition?[this.edition.source.collection,this.edition.source.identifier??this.edition.source.accession,'改変'].join('-'):'東京大学総合図書館所蔵-A006078-改変',g.id,g.char,g.status].join('-')+'.png'
     a.click()
   }
 }

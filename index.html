@@ -2,44 +2,9 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>漢跡譜 · HanDuctus ｜ 書法對讀</title>
-<style>
-body{margin:auto;max-width:1440px;padding:clamp(14px,3vw,40px);color:#292820;background:#f6f5ef;font:16px/1.65 "Songti TC",SimSun,serif}
-header,nav,footer,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,footer{justify-content:space-between;font:14px/1.65 system-ui,sans-serif}
-header{border-bottom:1px solid #bab8ab;padding-bottom:12px}
-strong{letter-spacing:.12em}strong,a,small{color:#913823}
-a{text-underline-offset:5px}nav a{text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
-nav a:hover,[aria-current]{border-color:currentColor}
-h1{font:500 clamp(30px,4vw,52px)/1.35 "Songti TC",SimSun,serif;letter-spacing:.08em;margin:18px 0 4px}
-small{display:inline-block;font:15px/2 system-ui;letter-spacing:.1em}
-aside{margin:12px 0 18px;gap:7px;color:#605c50;font-size:15px}
-button{font:inherit;background:#fffefa;border:1px solid #c6c3b9;padding:4px 12px;cursor:pointer;color:#773522}
-button:hover,button:focus-visible{background:#913823;color:white}
-footer{margin-top:22px;color:#605c50}
-@media(max-width:650px){nav{width:100%;justify-content:space-between}small,aside span{width:100%}}
-</style>
-<header><strong>漢跡譜　HanDuctus</strong><nav aria-label="作品"><a aria-current="page" href="./">洛神賦十三行</a><a href="examples/lanting/">蘭亭序</a><a href="https://github.com/AgrumeStly/HanDuctus/releases/latest">v1.2.0 ↗</a></nav></header>
-<main>
-<h1>洛神賦十三行 <small>王獻之　／　小楷　·　東京大學藏拓本</small></h1>
-<aside><button data-id="">全篇</button><button data-id="L08G17">未 · 豎鉤</button><button data-id="L07G11">感 · 斜鉤</button><button data-id="L06G05">棄 · 右點</button><span>選字看筆順，點下方縮圖可重播任一筆。</span></aside>
-<luoshen-player artist="王獻之" work="洛神賦十三行" from="L08G17">正在載入圖版與筆路…</luoshen-player>
-</main>
-<footer><span>『洛神賦十三行』（東京大学総合図書館所蔵）を改変。筆順與節奏依拓痕推定，□ 表示缺位。</span><a href="works/luoshen/yuban/source.json">圖版出處與使用條件 ↗</a></footer>
-<script type="module">
-import './examples/luoshen/player.mjs'
-const player=document.querySelector('luoshen-player')
-for(const button of document.querySelectorAll('button[data-id]')){
-  button.onclick=async()=>{
-    await player.ready
-    const id=button.dataset.id
-    if(!id){player.$('all').click();return}
-    player.select(id)
-    const name=button.textContent.split(' · ')[1]
-    const stroke=player.lookup(id).strokes.find(s=>s.name===name)
-    if(stroke)player.playStroke(stroke.number)
-    else player.play()
-  }
-}
-</script>
+<title>漢跡譜 · HanDuctus</title>
+<link rel="icon" href="assets/seal.svg">
+<link rel="stylesheet" href="assets/site.css">
+<main>正在讀取作品目錄…</main>
+<script type="module" src="assets/site.mjs"></script>
 </html>
