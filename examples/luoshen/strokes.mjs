@@ -2,6 +2,7 @@
 // dots, entries, turns and exits. A lift is never interpolated as a stroke.
 const clamp=x=>Math.min(1,Math.max(0,x))
 export function measure(g){
+  if(g.layers)return {...g,strokes:g.layers,edges:[]}
   const edges=[],strokes=[]
   let t=0,oldLength=0
   for(const [stroke,path] of g.paths.entries()){

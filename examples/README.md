@@ -8,6 +8,10 @@
 | [字例](http://127.0.0.1:8130/?work=luoshen&version=yuban&from=L08G17) | `from` 指定字碼。選字後按播放，或點逐筆縮圖。 |
 | [舊入口一](lanting/index.html) · [舊入口二](luoshen/index.html) | 保留原網址，載入相同的展示模組。 |
 
+兩件作品共用 player/view.mjs 與 assets/reader.mjs。預設「純黑整理」，「原墨」按所據圖版顯示原墨或原拓校訂墨層。「對讀」控制來源圖版是否並排。使用 mode=ink 或 mode=clean 直接選版，舊 mode=rubbing 仍有效。from 與 to 可指定首尾字碼。切換作品沿用目前顯示模式。
+
+拓本獨立筆層與手卷連筆的資料結構不同，assets/rubbing.mjs 負責拓本資料與共用介面的銜接。逐筆縮圖只在有逐筆資料的單字顯示。可用 node examples/reader-check.cjs http://127.0.0.1:8130/ 檢查兩作品的切換與選段（需要 Playwright 和 Chrome）。
+
 ## 嵌入網頁 · Embed
 
 將下列頁面網址換成自己的部署位置。改動查詢參數即可換作品。For a different edition, change the URL parameters. Use the [catalogue](../works/catalog.json) to look up IDs.

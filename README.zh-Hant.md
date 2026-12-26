@@ -8,6 +8,8 @@
 
 **同一個「之」，在不同文句中怎麼寫？** 對照[第一個「之」](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L01G11)和[第二個「之」](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L02G06)，或在「釋文索引」輸入「之」，查看上圖全部二十個字例。
 
+**v1.3.0** · 兩件作品共用「原墨」與「純黑整理」對讀頁。可切換《洛神賦十三行》的[原拓墨層](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=ink)與[純黑輪廓](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=clean)，並查閱[114 筆顯墨校訂分鏡](works/luoshen/yuban/timing-review/)。
+
 ## 作品目錄
 
 兩個版本共 41 行、567 個可辨字次。塗墨與缺位另計。

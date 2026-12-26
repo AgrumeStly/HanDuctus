@@ -1,16 +1,24 @@
-:host{--red:#963727;color:#302e28;font:14px/1.6 system-ui,sans-serif}
+:host{--red:#8b3021;color:#302e28;font:14px/1.6 system-ui,sans-serif}
 :host([hidden]),[hidden]{display:none!important}
-.reader{--rule:1px solid #d5d1c7}
+.reader{--rule:1px solid #d4cdbf;--book:Georgia,var(--song)}
 .tools,.samples,.options,.info,.lookup,.playback>*{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools,.lookup{padding:12px 0;border-top:var(--rule);gap:12px}
 .tools{justify-content:space-between}
-.reader button,.reader select,#query{font:inherit;color:inherit;background:#fffefa;border:var(--rule);padding:6px 11px;border-radius:3px;cursor:pointer}
+.tools,.reader .playback>*,.lookup{font:15px/1.55 var(--book)}
+.reader #clock{font:13px/1.6 system-ui;font-variant-numeric:tabular-nums}
+.reader button,.reader select,#query{font:inherit;color:inherit;background:#fffefa;border:var(--rule);padding:6px 11px;border-radius:0;cursor:pointer}
+.reader :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.reader .lookup strong{font:600 20px var(--song);letter-spacing:.08em}
+.reader .plates figure{background:#fffefa}
+.reader .plates figcaption{background:var(--paper);min-height:24px;border-top:1px solid #9c907b;color:#463d32;font:600 16px/1.5 var(--book);letter-spacing:.06em}
+.plates figcaption span{font:14px/1.6 var(--book);color:#685e4d}
 .reader button:enabled:hover,.reader button[aria-pressed=true],.reader #toggle{background:var(--red);color:white;border-color:var(--red)}
+.tools button[aria-pressed=true]:not(:hover){color:var(--red);border-color:#ad8272;background:#f4eadd}
 .reader input{accent-color:var(--red)}
 #query{width:10em;cursor:text}
-.reader #stage,.plates section{gap:16px}
+.reader #stage{gap:16px}
 .plates figcaption{font:14px/1.6 system-ui;margin:0;padding:8px 0;color:#635e55;border-top:var(--rule)}
-.plates .pane,.plates canvas#ink{background:#fffefa}
+.plates .pane{background:#fffefa}
 .plates .pane{max-height:48vh}
 .playback>*{padding:14px 0!important;border-bottom:var(--rule)!important;min-width:0}
 .playback input{flex:1;min-width:90px}
@@ -22,7 +30,7 @@
 #study{border:0}
 #strip button[aria-pressed=true],#strip button:hover{background:#fffefa;color:var(--red)}
 #text{max-height:265px;overflow:auto;padding:10px 0;border-top:var(--rule)}
-#text div{display:flex;align-items:center;flex-wrap:wrap}
+#text div{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e7dfd0;padding-block:3px}
 #text span{font:12px system-ui;color:#706b63;padding-right:14px}
 #text button{font:22px/1.6 var(--song);padding:1px 6px;background:transparent;border:0}
 #text button[aria-pressed=true],#text button:enabled:hover{background:var(--red)}
@@ -30,11 +38,24 @@
 .reader button,.reader select{font-size:13px;padding:6px}
 .reader #stage.split{grid-template-columns:repeat(2,minmax(0,1fr))}
 .samples,.options,.playback>*{gap:5px}
-.plates figcaption{font-size:12px}
+.reader .plates figcaption,.plates figcaption span{font-size:12px;letter-spacing:0}
 .playback input{order:-1;flex-basis:100%}
-#clock{font-size:12px}
+#clock{font-size:12px;width:auto}
+.playback #toggle{min-width:54px}
+.playback #clock{order:2;flex-basis:100%;text-align:center}
 #exports{width:100%}
 #exports span{flex-basis:100%}
 #first,#last{max-width:46%}
 }
 @media(max-width:680px){.plates .pane{max-height:32vh}}
+
+/* Both renderers use the manuscript stage and transport. */
+.reader #stage.fit canvas{
+  max-height:48vh;object-fit:contain
+}
+.reader #source{cursor:zoom-in}
+.reader #current{font-size:13px;letter-spacing:0}
+.reader #strip canvas{width:74px;height:74px}
+@media(max-width:680px){
+  .reader #stage.fit canvas{max-height:32vh}
+}

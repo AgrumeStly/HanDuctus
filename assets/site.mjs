@@ -15,23 +15,63 @@ async function read(path){
   return response.json()
 }
 
+// The plate contains two rows of ten forms, each labelled with its occurrence ID.
+async function linkForms(work){
+  const plate=main.querySelector('.forms')
+  const response=await fetch(url('assets/zhi.svg'))
+  if(!response.ok)return
+  const ids=(await response.text()).match(/L\d+G\d+/g)
+  if(ids?.length!==20)return
+  plate.innerHTML=ids.map((id,i)=>`<a href="${href(work)}&from=${id}"
+    aria-label="第 ${i+1} 個之，${id}" title="${id}"
+    style="background-position:${i%10*100/9}% ${i<10?0:100}%"></a>`).join('')
+}
+
 function catalogue(works){
   const total = works.reduce((n,w)=>n+w.occurrences,0)
+  const featured=works.find(w=>w.workId==='lanting' && w.versionId==='dpm-228279')
   main.innerHTML = `
-    <div class="intro"><div><small>COLLECTION</small><h1>作品目錄</h1>
-    <p>從原圖讀全篇，循筆路看一字。選取同一字的不同位置，比對寫法與連帶。</p></div>
-    <div class="count">${works.length} 個版本　／　${total} 字次</div></div>
-    <div class="filter"><div id="filters"></div><input type="search" placeholder="搜尋作品、書家或館藏" aria-label="搜尋作品、書家或館藏"></div>
+    <section class="hero">
+      ${featured?`<div class="scroll"><img src="${data(featured,featured.cover)}" alt="蘭亭序神龍本局部" fetchpriority="high"></div>
+      <a class="legend" href="${href(featured)}">王羲之　蘭亭序<span>神龍本局部</span></a>`:''}
+      <div class="lead">
+        <small>中國歷代書法動態資料庫</small>
+        <h1>漢跡譜</h1>
+        <p>據館藏圖版，按作品、版本與字次編目。<br>展卷觀其全貌，循筆細讀一字。</p>
+        <div class="actions"><a class="enter" href="#collection">瀏覽作品　↓</a><a href="#about">編纂凡例</a></div>
+      </div>
+    </section>
+    <section id="collection">
+    <div class="filter"><div class="heading"><h2>作品目錄</h2><div id="filters" role="group" aria-label="按書體篩選"></div></div>
+    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜尋作品、書家或館藏" aria-label="搜尋作品、書家或館藏"></label></div>
     <div class="grid">${works.map((w,i)=>`
       <article>
         <a href="${href(w)}"><div class="cover"><img src="${data(w,w.cover)}" style="object-position:${w.focus}" alt="${w.title}局部"></div>
-        <div class="caption"><small>NO. ${number(i)}　/　${w.script}　·　${w.source.type}</small><span>${w.status}</span></div>
-        <h2>${w.title}<b>↗</b></h2>
+        <div class="caption"><small>圖版 ${number(i)}　／　${w.script}　·　${w.source.type}</small><span>${w.status}</span></div>
+        <h3>${w.title}<b>↗</b></h3>
         <p>${w.author}　·　${w.edition}</p></a>
+        <p class="holding"><a href="${w.source.url}">${w.source.collection}　${w.source.accession} ↗</a></p>
         <div class="facts">${w.lines} 行　${w.occurrences} 字次　${w.gaps?w.gaps+' 缺位':w.cancellations?w.cancellations+' 處塗墨':''}
         <a href="${href(w)}&from=${w.samples[0][0]}">試讀「${w.samples[0][1]}」 →</a></div>
-        <div class="credit">${credit(w)}　<a href="${w.source.url}">館藏著錄 ↗</a></div>
-      </article>`).join('')}</div><p id="empty" hidden>查無作品，請更換關鍵字或書體。</p>`
+        <div class="credit">${credit(w)}</div>
+      </article>`).join('')}</div><p id="empty" role="status" hidden>查無作品，請更換關鍵字或書體。</p></section>
+    ${featured?`<section id="study">
+      <small>字例對讀　／　王羲之《蘭亭序》神龍本</small>
+      <h2>一卷二十「之」</h2>
+      <p>依釋文次序排列。點選字形，對照原卷中的位置與前後筆勢。</p>
+      <div class="forms"><a href="${href(featured)}&from=L01G11"><img src="${url('assets/zhi.svg')}" alt="神龍本中依序出現的二十個之字"></a></div>
+    </section>`:''}
+    <section id="about">
+      <div><small>關於漢跡譜</small><h2>編纂凡例</h2>
+      <p>漢跡譜是中國歷代書法數位化開源計畫，現收錄 ${works.length} 個版本，共 ${works.reduce((n,w)=>n+w.lines,0)} 行、${total} 個可辨字次。塗墨、缺位另計。</p>
+      <a href="${repo}/blob/main/examples/README.md">開發者指南 ↗</a>　<a href="${repo}/blob/main/CITATION.cff">引用資料 ↗</a></div>
+      <dl>
+        <dt>底本</dt><dd>依收藏機構著錄，分記書家、版本、館藏號及圖版來源。摹者歸屬或刻拓年代有疑義時，於作品頁附記。</dd>
+        <dt>字次</dt><dd>同字重出，分別編號。字碼 L01G11 指第一行第十一個位置。於「釋文索引」查字，或勾選「選段」後依次點選首尾兩字。</dd>
+        <dt>筆序</dt><dd>依圖版所見的筆畫、牽絲及交疊推定顯墨次序。播放節奏供對讀參考，書寫時的速度與力度無從確知。</dd>
+      </dl>
+    </section>`
+  if(featured)linkForms(featured).catch(console.warn)
   const search = main.querySelector('input')
   const filters = main.querySelector('#filters')
   let script = '全部'
@@ -40,7 +80,7 @@ function catalogue(works){
     for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===script)
     main.querySelectorAll('article').forEach((card,i)=>{
       const w=works[i]
-      const match=[w.author,w.title,w.edition,w.source.collection,w.source.accession,w.source.identifier,w.script,w.workId]
+      const match=[w.author,w.title,w.edition,w.source.collection,w.source.accession,w.source.identifier,w.script,w.source.type,w.workId]
       card.hidden=(script!=='全部' && script!==w.script)||!match.join(' ').toLowerCase().includes(q)
     })
     document.querySelector('#empty').hidden=!!main.querySelector('article:not([hidden])')
@@ -53,48 +93,72 @@ function catalogue(works){
   }
   search.oninput=update
   update()
+  document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 
 function credit(w){
   const s=w.source
-  return s.derivativeCredit || s.collection+' '+s.accession+' · '+s.imageCredit
+  return s.derivativeCredit || s.imageCredit
 }
 
-async function viewer(w,works){
+async function viewer(w,works,version){
   if(!w)throw Error('找不到此作品版本')
+  const mode=['ink','rubbing'].includes(params.get('mode'))?'ink':'clean'
   document.title=w.title+' · 漢跡譜'
   main.innerHTML=`
-    <div class="intro reader"><div><small>NO. ${number(works.indexOf(w))}　/　${w.script}　·　${w.source.type}</small>
-    <h1>${w.title}</h1><p>${w.author}　·　${w.edition}　／　${w.lines} 行　${w.occurrences} 字次　·　${w.status}</p></div>
-    <select aria-label="切換作品">${works.map(v=>`<option value="${href(v)}" ${v===w?'selected':''}>${v.title} · ${v.edition}</option>`).join('')}</select></div>
+    <div class="intro reader"><div><small><a href="${url('index.html#collection')}">作品目錄</a>　／　圖版 ${number(works.indexOf(w))}　·　${w.script}　·　${w.source.type}</small>
+    <h1>${w.title}</h1><p>${w.author}　·　${w.edition}　<span>${w.lines} 行　${w.occurrences} 字次　·　${w.status}</span></p></div>
+    <select aria-label="切換作品">${works.map(v=>`<option value="${href(v)}" ${v===w?'selected':''}>${v.author} · ${v.title}${works.some(other=>other!==v&&other.title===v.title)?' · '+v.edition:''}</option>`).join('')}</select></div>
+    <div class="edition"><a href="#record">${w.source.collection}　${w.source.accession}　↓</a>
+    <a href="${w.source.imagePage}">圖版來源 ↗</a></div>
     <div id="mount"></div>
-    <div class="credit">${credit(w)}　<a href="${w.source.url}">館藏著錄 ↗</a></div>
-    <details><summary>版本與圖版使用條件</summary><p>${w.source.attribution}</p>
-    <p>${w.source.imageRights} ${w.source.annotationRights}</p>
-    <a href="${data(w,'source.json')}">來源記錄</a>　<a href="${data(w,'index.json')}">字次索引</a></details>`
-  main.querySelector('select').onchange=e=>location.assign(e.target.value)
+    <section id="record"><h2>版本著錄</h2>
+      <dl>
+        <dt>館藏</dt><dd><a href="${w.source.url}">${w.source.collection}　${w.source.accession}　↗</a></dd>
+        <dt>題名</dt><dd>${w.source.title}</dd>
+        <dt>考證</dt><dd>${w.source.attribution}</dd>
+        <dt>圖版</dt><dd>${credit(w)}　<a href="${w.source.imagePage}">圖版來源 ↗</a></dd>
+        <dt>引用</dt><dd>AgrumeStly，《漢跡譜》v${version}，${w.author}《${w.title}》，${w.edition}（${w.workId} / ${w.versionId}）。引用個別字例時，請另註字碼及顯示模式。</dd>
+      </dl>
+      <details><summary>圖版與衍生資料使用條件</summary><p>${w.source.imageRights} ${w.source.annotationRights}</p></details>
+      <a href="${data(w,'source.json')}">來源記錄 ↗</a>　<a href="${data(w,'index.json')}">字次索引 ↗</a>
+    </section>`
+  main.querySelector('select').onchange=e=>{
+    const target=new URL(e.target.value)
+    const ink=document.querySelector('#mount > *')?.shadowRoot?.getElementById('ink')
+    if(ink?.getAttribute('aria-pressed')==='true')target.searchParams.set('mode','ink')
+    location.assign(target)
+  }
   if(w.source.workId!==w.workId || w.source.versionId!==w.versionId)throw Error('來源版本與目錄不符')
   const {mount}=await import('./reader.mjs')
-  await mount(document.querySelector('#mount'),w,params.get('from'),data(w,''))
+  await mount(document.querySelector('#mount'),w,params.get('from'),data(w,''),mode,params.get('to'))
+  if(location.hash==='#record')document.querySelector('#record').scrollIntoView()
 }
 
 async function start(){
   const catalog=await read(url('works/catalog.json'))
-  main.insertAdjacentHTML('beforebegin',`<header><a class="brand" href="${url('index.html')}"><i>漢</i>漢跡譜 <em>HanDuctus</em></a>
-    <nav><a href="${url('index.html')}">作品目錄</a><a href="${repo}">GitHub ↗</a></nav></header>`)
+  const home=id?url('index.html'):''
+  main.insertAdjacentHTML('beforebegin',`<header id="home"><a class="brand" href="${home}#home"><i>漢</i>漢跡譜 <em>HanDuctus</em></a>
+    <nav><a href="${home}#home">首頁</a><a href="${home}#collection">作品目錄</a><a href="${home}#study">字例對讀</a><a href="${home}#about">凡例</a><a href="${repo}">GitHub ↗</a></nav></header>`)
+  function markPage(){
+    const section=id?'#collection':location.hash||'#home'
+    for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.hash===section?'location':'false')
+  }
+  markPage()
+  window.addEventListener('hashchange',markPage)
   main.insertAdjacentHTML('afterend',`<footer><span>筆序與節奏依圖版推定，實際運筆力度與速度未詳。</span>
-    <a href="${url('works/catalog.json')}">資料目錄　v${catalog.version} ↗</a></footer>`)
+    <span><a href="${repo}">GitHub ↗</a>　<a href="${url('works/catalog.json')}">資料目錄　v${catalog.version} ↗</a></span></footer>`)
   const works=catalog.works
   const current=works.find(w=>w.workId===id&&(!params.has('version')||w.versionId===params.get('version')))
   await Promise.all((id?[current].filter(Boolean):works).map(async w=>w.source=await read(data(w,'source.json'))))
-  if(id)await viewer(current,works)
+  if(id)await viewer(current,works,catalog.version)
   else catalogue(works)
 }
 start().catch(error=>{
   const message=document.createElement('p')
   message.textContent=error.message+'。'
   const back=document.createElement('a')
-  back.href=url('index.html')
+  back.href=url('index.html#collection')
   back.textContent='返回作品目錄'
   main.replaceChildren(message,back)
 })

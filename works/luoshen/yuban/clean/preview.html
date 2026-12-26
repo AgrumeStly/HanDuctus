@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>洛神赋十三行 · 原轮廓纯黑校订</title>
+<style>body{margin:2rem auto;max-width:800px;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;background:#f5f3ef;color:#202020}canvas{max-width:100%;height:auto;border:1px solid #dedbd4;background:white}select,button,input{padding:.5rem}figure{margin:1rem 0}img{max-width:100%}small{color:#555}</style>
+<h1>洛神赋十三行 · 原轮廓纯黑校订</h1><p>原拓轮廓纯黑化，保留原笔路；交点独立重复写入。历史笔序仅为推定。</p>
+<label>字位 <select id="s"></select></label> <button id="play">逐笔播放</button> <button id="stop">暂停</button><br><input id="seek" type="range" min="0" max="1000" value="0"><span id="status"></span><figure><canvas id="c"></canvas></figure><p>单笔重播（不漏已黑的交点）：<select id="stroke"></select><button id="solo">显示该笔独立完成层</button></p><details><summary>全卷纯黑图</summary><img src="ink@2x.png"></details>
+<script type="module">
+import {renderClean,completedStroke} from './replay-clean.mjs'
+const $=x=>document.getElementById(x),select=$('s'),stroke=$('stroke'),slider=$('seek'),canvas=$('c'),ctx=canvas.getContext('2d')
+const r=await fetch('stroke-visits.json.gz'),g=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(),idx=await (await fetch('index.json')).json()
+for(const x of idx.glyphs)select.add(new Option(x.id+' '+x.char,x.id))
+let current,t=0,running=false,last=0
+function show(v){canvas.width=v.width;canvas.height=v.height;ctx.putImageData(new ImageData(v.data,v.width,v.height),0,0);canvas.style.width=Math.min(460,v.width*3)+'px'}
+function draw(){slider.value=Math.round(t/(current.duration||1)*1000);show(renderClean(current,t));$('status').textContent=t.toFixed(2)+'s / '+(current.duration||0).toFixed(2)+'s'}
+function pick(){running=false;t=0;current=g.glyphs[select.value];stroke.replaceChildren();current.strokes.forEach((v,i)=>stroke.add(new Option((i+1)+' '+v.name,i)));draw()}
+function loop(now){if(!running)return;t=Math.min(current.duration||0,t+Math.max(0,now-last)/1000);last=now;draw();if(t<(current.duration||0))requestAnimationFrame(loop);else running=false}
+$('play').onclick=()=>{if(running)return;if(t>=current.duration)t=0;running=true;last=performance.now();requestAnimationFrame(loop)}
+$('stop').onclick=()=>{running=false}
+slider.oninput=()=>{running=false;t=slider.value/1000*(current.duration||0);draw()}
+$('solo').onclick=()=>{running=false;if(current.strokes.length)show(completedStroke(current,Number(stroke.value)))}
+select.onchange=pick;select.value='L08G17';pick()
+</script>

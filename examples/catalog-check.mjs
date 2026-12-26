@@ -22,6 +22,12 @@ for(const w of catalog.works){
   }
   const index=await json(new URL('index.json',dir))
   assert(['scroll','rubbing'].includes(w.format))
+  if(w.clean){
+    const {directory,segments}=w.clean
+    const sim=await json(new URL(directory+'index.json',dir))
+    assert.deepEqual(sim.glyphs.map(g=>[g.id,g.char]),index.glyphs.map(g=>[g.id,g.char]))
+    assert.equal(sim.glyphs.reduce((n,g)=>n+g.paths.length,0),segments)
+  }
   const rows=w.format==='scroll'?index.lines.flatMap(l=>l.occurrences):index.glyphs
   const ids=new Map(rows.map(g=>[g.id,g]))
   assert.equal(ids.size,rows.length)

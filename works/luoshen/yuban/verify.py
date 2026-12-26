@@ -42,8 +42,12 @@ for a in g:
 files=['source.json',src['imageRef'],'index.json','plate.jpg','alpha.png','review.tsv','strokes/strokes.tsv']
 entry=dict(workId='luoshen',versionId='yuban',title=src['title'],edition='東京大學總合圖書館 A006078 拓本',author=src['author'],directory='luoshen/yuban/',lines=13,positions=250,occurrences=243,gaps=7,segments=sum(len(a['paths']) for a in g),durationMs=round(duration*1000),status='校訂中',files=[dict(path=p,bytes=(base/p).stat().st_size,sha256=digest(p)) for p in files])
 catalog=read('../../catalog.json')
+# Preserve the unified reader settings and separately verified contour and timing files.
+current=next(w for w in catalog['works'] if (w['workId'],w['versionId'])==('luoshen','yuban'))
+entry['files'].extend(f for f in current['files'] if f['path'] not in files)
+entry={**current,**entry}
 if '--catalog' in sys.argv:
-    catalog['works']=[e for e in catalog['works'] if e['workId']!='luoshen']+[entry]
+    current.update(entry)
     (base/'../../catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
 assert entry in read('../../catalog.json')['works']
 print(entry['segments'],entry['durationMs'],Counter(a['review'] for a in g))

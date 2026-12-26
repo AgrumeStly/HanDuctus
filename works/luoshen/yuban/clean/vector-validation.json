@@ -1,0 +1,1223 @@
+{
+ "renderer": "librsvg/cairo",
+ "count": 243,
+ "minIoU": 1.0,
+ "medianIoU": 1.0,
+ "results": [
+  {
+   "id": "L01G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4935064935064935
+  },
+  {
+   "id": "L01G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2817044130313624
+  },
+  {
+   "id": "L01G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3920555302224249
+  },
+  {
+   "id": "L01G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.33065025252525254
+  },
+  {
+   "id": "L01G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.17118863049095606
+  },
+  {
+   "id": "L01G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.32410274051140925
+  },
+  {
+   "id": "L01G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.47132815390307065
+  },
+  {
+   "id": "L01G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38296402571868854
+  },
+  {
+   "id": "L01G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45121216335233855
+  },
+  {
+   "id": "L01G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4233469202898551
+  },
+  {
+   "id": "L01G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38709023661144043
+  },
+  {
+   "id": "L01G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.39934593023255816
+  },
+  {
+   "id": "L01G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2557624113475177
+  },
+  {
+   "id": "L01G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3502909619930897
+  },
+  {
+   "id": "L01G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.32776887464387466
+  },
+  {
+   "id": "L01G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.21115112711751366
+  },
+  {
+   "id": "L01G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4035218253968254
+  },
+  {
+   "id": "L01G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3564946338383838
+  },
+  {
+   "id": "L01G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38091695011337867
+  },
+  {
+   "id": "L02G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3357712765957447
+  },
+  {
+   "id": "L02G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5156366092536305
+  },
+  {
+   "id": "L02G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4895989974937343
+  },
+  {
+   "id": "L02G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3962475633528265
+  },
+  {
+   "id": "L02G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43555555555555553
+  },
+  {
+   "id": "L02G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3954909761863576
+  },
+  {
+   "id": "L02G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.40826395312981806
+  },
+  {
+   "id": "L02G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4372609819121447
+  },
+  {
+   "id": "L02G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.21851493660004298
+  },
+  {
+   "id": "L02G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.21368628902875478
+  },
+  {
+   "id": "L02G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3278212422949265
+  },
+  {
+   "id": "L02G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5175194191151637
+  },
+  {
+   "id": "L02G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38519503546099293
+  },
+  {
+   "id": "L02G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.30739427370633043
+  },
+  {
+   "id": "L02G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.35650118203309694
+  },
+  {
+   "id": "L02G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45518552780347415
+  },
+  {
+   "id": "L02G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4490226470334969
+  },
+  {
+   "id": "L02G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45046206748334405
+  },
+  {
+   "id": "L02G20",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5099763593380615
+  },
+  {
+   "id": "L02G21",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.44129113633757594
+  },
+  {
+   "id": "L03G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6201058201058202
+  },
+  {
+   "id": "L03G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.28732178626134086
+  },
+  {
+   "id": "L03G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5364375166533439
+  },
+  {
+   "id": "L03G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4966548602912239
+  },
+  {
+   "id": "L03G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4336848833493129
+  },
+  {
+   "id": "L03G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.35509578544061304
+  },
+  {
+   "id": "L03G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4495699304819135
+  },
+  {
+   "id": "L03G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5619771415105456
+  },
+  {
+   "id": "L03G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.7603610475464022
+  },
+  {
+   "id": "L03G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6381147033320946
+  },
+  {
+   "id": "L03G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.459188808373591
+  },
+  {
+   "id": "L03G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.39966681811297894
+  },
+  {
+   "id": "L03G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3332784365393061
+  },
+  {
+   "id": "L03G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5063131313131313
+  },
+  {
+   "id": "L03G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.26387546967257114
+  },
+  {
+   "id": "L03G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5121779388083736
+  },
+  {
+   "id": "L03G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.18942565754159957
+  },
+  {
+   "id": "L03G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4628508530544854
+  },
+  {
+   "id": "L03G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4469642857142857
+  },
+  {
+   "id": "L03G20",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3187770150012713
+  },
+  {
+   "id": "L03G21",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.32183075933075933
+  },
+  {
+   "id": "L04G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4346938775510204
+  },
+  {
+   "id": "L04G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.344031007751938
+  },
+  {
+   "id": "L04G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.24151761517615175
+  },
+  {
+   "id": "L04G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.34598997493734335
+  },
+  {
+   "id": "L04G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.40503703703703703
+  },
+  {
+   "id": "L04G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45880758807588073
+  },
+  {
+   "id": "L04G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.34994949494949495
+  },
+  {
+   "id": "L04G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3623931623931624
+  },
+  {
+   "id": "L04G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3358201058201058
+  },
+  {
+   "id": "L04G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.44758169934640524
+  },
+  {
+   "id": "L04G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4254603174603175
+  },
+  {
+   "id": "L04G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.36417344173441735
+  },
+  {
+   "id": "L04G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4602067183462532
+  },
+  {
+   "id": "L04G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.36769647696476965
+  },
+  {
+   "id": "L04G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5529048446245899
+  },
+  {
+   "id": "L04G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5224358974358975
+  },
+  {
+   "id": "L04G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2805813234384663
+  },
+  {
+   "id": "L04G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45093182354328853
+  },
+  {
+   "id": "L04G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.31333333333333335
+  },
+  {
+   "id": "L04G20",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.23666666666666666
+  },
+  {
+   "id": "L05G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38155706727135297
+  },
+  {
+   "id": "L05G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4890400604686319
+  },
+  {
+   "id": "L05G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4185833063384084
+  },
+  {
+   "id": "L05G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41540487162606976
+  },
+  {
+   "id": "L05G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5878684807256236
+  },
+  {
+   "id": "L05G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.34360978433926764
+  },
+  {
+   "id": "L05G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.13124161229117498
+  },
+  {
+   "id": "L05G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41481969131738716
+  },
+  {
+   "id": "L05G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.10932944606413994
+  },
+  {
+   "id": "L05G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3164777021919879
+  },
+  {
+   "id": "L05G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5168408826945412
+  },
+  {
+   "id": "L05G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.46540955563511954
+  },
+  {
+   "id": "L05G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.1326530612244898
+  },
+  {
+   "id": "L05G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.20710218528778085
+  },
+  {
+   "id": "L05G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4012262799856785
+  },
+  {
+   "id": "L05G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6448926349588602
+  },
+  {
+   "id": "L05G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2752979338551583
+  },
+  {
+   "id": "L05G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.44794745484400655
+  },
+  {
+   "id": "L05G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45461945461945463
+  },
+  {
+   "id": "L06G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6239555555555556
+  },
+  {
+   "id": "L06G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5273080660835763
+  },
+  {
+   "id": "L06G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.33859410430839004
+  },
+  {
+   "id": "L06G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.32769875627018485
+  },
+  {
+   "id": "L06G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4996220710506425
+  },
+  {
+   "id": "L06G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2668178382464097
+  },
+  {
+   "id": "L06G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4987183279108745
+  },
+  {
+   "id": "L06G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4908140126799019
+  },
+  {
+   "id": "L06G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6378181818181818
+  },
+  {
+   "id": "L06G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.30142533203757693
+  },
+  {
+   "id": "L06G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4238215488215488
+  },
+  {
+   "id": "L06G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.549716892745122
+  },
+  {
+   "id": "L06G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43141795725382354
+  },
+  {
+   "id": "L06G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.39314688838498363
+  },
+  {
+   "id": "L06G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4884353741496599
+  },
+  {
+   "id": "L06G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4041401506839295
+  },
+  {
+   "id": "L06G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5941892775416803
+  },
+  {
+   "id": "L06G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43079922027290446
+  },
+  {
+   "id": "L06G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.28072072072072074
+  },
+  {
+   "id": "L07G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2424645390070922
+  },
+  {
+   "id": "L07G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5546197793538219
+  },
+  {
+   "id": "L07G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.22498697760147454
+  },
+  {
+   "id": "L07G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4493617021276596
+  },
+  {
+   "id": "L07G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.26863257434366056
+  },
+  {
+   "id": "L07G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4359438660027162
+  },
+  {
+   "id": "L07G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3593905962700289
+  },
+  {
+   "id": "L07G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41381218248579044
+  },
+  {
+   "id": "L07G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.46566850538481747
+  },
+  {
+   "id": "L07G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6427107959022853
+  },
+  {
+   "id": "L07G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6086395873629916
+  },
+  {
+   "id": "L07G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38254889318719104
+  },
+  {
+   "id": "L07G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4237339841366687
+  },
+  {
+   "id": "L07G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.39263199369582347
+  },
+  {
+   "id": "L07G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4370567375886525
+  },
+  {
+   "id": "L07G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45695669722654675
+  },
+  {
+   "id": "L07G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4397163120567376
+  },
+  {
+   "id": "L07G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41884333736954393
+  },
+  {
+   "id": "L07G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6382415850500957
+  },
+  {
+   "id": "L08G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41714441714441713
+  },
+  {
+   "id": "L08G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.23441734417344173
+  },
+  {
+   "id": "L08G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43298032225367866
+  },
+  {
+   "id": "L08G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2097926731078905
+  },
+  {
+   "id": "L08G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4519085411942555
+  },
+  {
+   "id": "L08G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5236111111111111
+  },
+  {
+   "id": "L08G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4177141055097536
+  },
+  {
+   "id": "L08G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4624905517762661
+  },
+  {
+   "id": "L08G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.14808006535947713
+  },
+  {
+   "id": "L08G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6057826694619147
+  },
+  {
+   "id": "L08G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3113143631436314
+  },
+  {
+   "id": "L08G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3940007716049383
+  },
+  {
+   "id": "L08G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41473765432098764
+  },
+  {
+   "id": "L08G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4777314814814815
+  },
+  {
+   "id": "L08G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5125786163522013
+  },
+  {
+   "id": "L08G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4912854030501089
+  },
+  {
+   "id": "L08G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.34059159830971913
+  },
+  {
+   "id": "L08G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.692495126705653
+  },
+  {
+   "id": "L08G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5194444444444445
+  },
+  {
+   "id": "L09G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4435286935286935
+  },
+  {
+   "id": "L09G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.44997546723761095
+  },
+  {
+   "id": "L09G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2829415954415954
+  },
+  {
+   "id": "L09G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41818613485280154
+  },
+  {
+   "id": "L09G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3408801600290962
+  },
+  {
+   "id": "L09G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.22376267143709005
+  },
+  {
+   "id": "L09G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2821722302854378
+  },
+  {
+   "id": "L09G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4864388566516226
+  },
+  {
+   "id": "L09G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4198717948717949
+  },
+  {
+   "id": "L09G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.42269340346263423
+  },
+  {
+   "id": "L09G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38206170523243693
+  },
+  {
+   "id": "L09G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.39836492010405056
+  },
+  {
+   "id": "L09G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4678362573099415
+  },
+  {
+   "id": "L09G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.413887506222001
+  },
+  {
+   "id": "L09G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3344870111787405
+  },
+  {
+   "id": "L09G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.33945868945868946
+  },
+  {
+   "id": "L09G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5260793337716415
+  },
+  {
+   "id": "L09G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4620029728725381
+  },
+  {
+   "id": "L09G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.22203641768859161
+  },
+  {
+   "id": "L10G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4796146953405018
+  },
+  {
+   "id": "L10G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.37772212543554007
+  },
+  {
+   "id": "L10G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5052437641723356
+  },
+  {
+   "id": "L10G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3589039621016365
+  },
+  {
+   "id": "L10G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6284968479117415
+  },
+  {
+   "id": "L10G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.389027869212201
+  },
+  {
+   "id": "L10G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43278133903133903
+  },
+  {
+   "id": "L10G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3628661341079642
+  },
+  {
+   "id": "L10G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.389366662844475
+  },
+  {
+   "id": "L10G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4814189189189189
+  },
+  {
+   "id": "L10G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4257782583231968
+  },
+  {
+   "id": "L10G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4026649473457984
+  },
+  {
+   "id": "L10G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.37343852728468113
+  },
+  {
+   "id": "L10G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.49572743207712533
+  },
+  {
+   "id": "L10G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.47909090909090907
+  },
+  {
+   "id": "L10G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.30224739799207884
+  },
+  {
+   "id": "L11G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6416765053128689
+  },
+  {
+   "id": "L11G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3922439724188995
+  },
+  {
+   "id": "L11G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4089191232048375
+  },
+  {
+   "id": "L11G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4707105064247921
+  },
+  {
+   "id": "L11G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5790816326530612
+  },
+  {
+   "id": "L11G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4122952884857647
+  },
+  {
+   "id": "L11G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4227336324600762
+  },
+  {
+   "id": "L11G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3801814058956916
+  },
+  {
+   "id": "L11G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.40141176470588236
+  },
+  {
+   "id": "L11G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.439522150323544
+  },
+  {
+   "id": "L11G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3782105220980086
+  },
+  {
+   "id": "L11G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.46523209064327486
+  },
+  {
+   "id": "L11G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.38238856589147285
+  },
+  {
+   "id": "L11G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4719120352543533
+  },
+  {
+   "id": "L11G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2982150125007268
+  },
+  {
+   "id": "L11G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.44909283922022775
+  },
+  {
+   "id": "L11G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4329093956423149
+  },
+  {
+   "id": "L11G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5374816593303988
+  },
+  {
+   "id": "L11G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.36689342403628117
+  },
+  {
+   "id": "L12G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.6229996760609006
+  },
+  {
+   "id": "L12G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2976929902395741
+  },
+  {
+   "id": "L12G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4754055468341183
+  },
+  {
+   "id": "L12G05",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45605997501041234
+  },
+  {
+   "id": "L12G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4567717996289425
+  },
+  {
+   "id": "L12G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3901643990929705
+  },
+  {
+   "id": "L12G08",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.46757369614512473
+  },
+  {
+   "id": "L12G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.41830065359477125
+  },
+  {
+   "id": "L12G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.58626443001443
+  },
+  {
+   "id": "L12G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4379509379509379
+  },
+  {
+   "id": "L12G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5508121711278884
+  },
+  {
+   "id": "L12G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3086674160109904
+  },
+  {
+   "id": "L12G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3181957467671753
+  },
+  {
+   "id": "L12G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.29487528344671204
+  },
+  {
+   "id": "L12G17",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5072983671449778
+  },
+  {
+   "id": "L12G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3911358482787054
+  },
+  {
+   "id": "L12G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.16669078979109375
+  },
+  {
+   "id": "L13G01",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2999643589058184
+  },
+  {
+   "id": "L13G02",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5335471798984229
+  },
+  {
+   "id": "L13G03",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.5264223234294803
+  },
+  {
+   "id": "L13G04",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.43832168882878825
+  },
+  {
+   "id": "L13G06",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3706896551724138
+  },
+  {
+   "id": "L13G07",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.250095785440613
+  },
+  {
+   "id": "L13G09",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.42472391255352715
+  },
+  {
+   "id": "L13G10",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.20981176078627353
+  },
+  {
+   "id": "L13G11",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.45236742424242427
+  },
+  {
+   "id": "L13G12",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3239942528735632
+  },
+  {
+   "id": "L13G13",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.2950191570881226
+  },
+  {
+   "id": "L13G14",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3074712643678161
+  },
+  {
+   "id": "L13G15",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3789819376026273
+  },
+  {
+   "id": "L13G16",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3007662835249042
+  },
+  {
+   "id": "L13G18",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.3623310810810811
+  },
+  {
+   "id": "L13G19",
+   "iou": 1.0,
+   "meanAbsAlphaError": 0.4903150276713495
+  }
+ ]
+}

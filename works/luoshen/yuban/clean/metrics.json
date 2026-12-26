@@ -1,0 +1,2432 @@
+[
+ {
+  "id": "L01G01",
+  "char": "嬉",
+  "iou": 0.97354,
+  "ref": 3135,
+  "clean": 3056,
+  "removed": 81,
+  "added": 2,
+  "strongLost": 2
+ },
+ {
+  "id": "L01G02",
+  "char": "左",
+  "iou": 0.94211,
+  "ref": 2470,
+  "clean": 2327,
+  "removed": 143,
+  "added": 0,
+  "strongLost": 9
+ },
+ {
+  "id": "L01G03",
+  "char": "倚",
+  "iou": 0.98089,
+  "ref": 2616,
+  "clean": 2566,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G04",
+  "char": "采",
+  "iou": 0.98203,
+  "ref": 2282,
+  "clean": 2241,
+  "removed": 41,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G05",
+  "char": "旄",
+  "iou": 0.97556,
+  "ref": 1555,
+  "clean": 1517,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G06",
+  "char": "右",
+  "iou": 0.98604,
+  "ref": 1862,
+  "clean": 1836,
+  "removed": 26,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G07",
+  "char": "陰",
+  "iou": 0.98328,
+  "ref": 2929,
+  "clean": 2882,
+  "removed": 48,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G08",
+  "char": "桂",
+  "iou": 0.98274,
+  "ref": 2317,
+  "clean": 2277,
+  "removed": 40,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G09",
+  "char": "旗",
+  "iou": 0.94285,
+  "ref": 3027,
+  "clean": 2854,
+  "removed": 173,
+  "added": 0,
+  "strongLost": 72
+ },
+ {
+  "id": "L01G10",
+  "char": "攘",
+  "iou": 0.98205,
+  "ref": 3120,
+  "clean": 3064,
+  "removed": 56,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G11",
+  "char": "皓",
+  "iou": 0.98492,
+  "ref": 2520,
+  "clean": 2482,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G12",
+  "char": "捥",
+  "iou": 0.98161,
+  "ref": 2828,
+  "clean": 2776,
+  "removed": 52,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G13",
+  "char": "於",
+  "iou": 0.98044,
+  "ref": 1943,
+  "clean": 1905,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G14",
+  "char": "神",
+  "iou": 0.98721,
+  "ref": 2268,
+  "clean": 2239,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G15",
+  "char": "滸",
+  "iou": 0.98548,
+  "ref": 1997,
+  "clean": 1968,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G16",
+  "char": "兮",
+  "iou": 0.96631,
+  "ref": 1573,
+  "clean": 1520,
+  "removed": 53,
+  "added": 0,
+  "strongLost": 9
+ },
+ {
+  "id": "L01G17",
+  "char": "採",
+  "iou": 0.97388,
+  "ref": 3139,
+  "clean": 3057,
+  "removed": 82,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G18",
+  "char": "湍",
+  "iou": 0.97125,
+  "ref": 2539,
+  "clean": 2466,
+  "removed": 73,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L01G19",
+  "char": "瀨",
+  "iou": 0.97844,
+  "ref": 3108,
+  "clean": 3041,
+  "removed": 67,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G01",
+  "char": "之",
+  "iou": 0.97267,
+  "ref": 1427,
+  "clean": 1388,
+  "removed": 39,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G02",
+  "char": "玄",
+  "iou": 0.98353,
+  "ref": 1881,
+  "clean": 1852,
+  "removed": 30,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G03",
+  "char": "芝",
+  "iou": 0.97511,
+  "ref": 2009,
+  "clean": 1959,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G04",
+  "char": "余",
+  "iou": 0.97631,
+  "ref": 2406,
+  "clean": 2349,
+  "removed": 57,
+  "added": 0,
+  "strongLost": 11
+ },
+ {
+  "id": "L02G06",
+  "char": "悅",
+  "iou": 0.97747,
+  "ref": 1953,
+  "clean": 1909,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G07",
+  "char": "其",
+  "iou": 0.94795,
+  "ref": 2363,
+  "clean": 2240,
+  "removed": 123,
+  "added": 0,
+  "strongLost": 63
+ },
+ {
+  "id": "L02G08",
+  "char": "淑",
+  "iou": 0.98099,
+  "ref": 2472,
+  "clean": 2425,
+  "removed": 47,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G09",
+  "char": "美",
+  "iou": 0.97346,
+  "ref": 2336,
+  "clean": 2274,
+  "removed": 62,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G10",
+  "char": "兮",
+  "iou": 0.98216,
+  "ref": 1399,
+  "clean": 1378,
+  "removed": 23,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G11",
+  "char": "心",
+  "iou": 0.96552,
+  "ref": 841,
+  "clean": 812,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 10
+ },
+ {
+  "id": "L02G12",
+  "char": "振",
+  "iou": 0.98503,
+  "ref": 1603,
+  "clean": 1579,
+  "removed": 24,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G13",
+  "char": "蕩",
+  "iou": 0.97699,
+  "ref": 2825,
+  "clean": 2760,
+  "removed": 65,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G14",
+  "char": "而",
+  "iou": 0.97727,
+  "ref": 1320,
+  "clean": 1290,
+  "removed": 30,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G15",
+  "char": "不",
+  "iou": 0.99055,
+  "ref": 1482,
+  "clean": 1468,
+  "removed": 14,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G16",
+  "char": "怡",
+  "iou": 0.99257,
+  "ref": 1884,
+  "clean": 1870,
+  "removed": 14,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G17",
+  "char": "無",
+  "iou": 0.96261,
+  "ref": 2486,
+  "clean": 2395,
+  "removed": 92,
+  "added": 1,
+  "strongLost": 19
+ },
+ {
+  "id": "L02G18",
+  "char": "良",
+  "iou": 0.96824,
+  "ref": 3275,
+  "clean": 3171,
+  "removed": 104,
+  "added": 0,
+  "strongLost": 26
+ },
+ {
+  "id": "L02G19",
+  "char": "媒",
+  "iou": 0.97527,
+  "ref": 2585,
+  "clean": 2527,
+  "removed": 61,
+  "added": 3,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G20",
+  "char": "以",
+  "iou": 0.98524,
+  "ref": 1491,
+  "clean": 1469,
+  "removed": 22,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L02G21",
+  "char": "接",
+  "iou": 0.9738,
+  "ref": 2137,
+  "clean": 2081,
+  "removed": 56,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G01",
+  "char": "歡",
+  "iou": 0.98029,
+  "ref": 2994,
+  "clean": 2935,
+  "removed": 59,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G02",
+  "char": "兮",
+  "iou": 0.98756,
+  "ref": 1769,
+  "clean": 1747,
+  "removed": 22,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G03",
+  "char": "託",
+  "iou": 0.97911,
+  "ref": 2394,
+  "clean": 2344,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G04",
+  "char": "微",
+  "iou": 0.98279,
+  "ref": 3022,
+  "clean": 2970,
+  "removed": 52,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G05",
+  "char": "波",
+  "iou": 0.98453,
+  "ref": 1939,
+  "clean": 1909,
+  "removed": 30,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G06",
+  "char": "以",
+  "iou": 0.9846,
+  "ref": 1234,
+  "clean": 1215,
+  "removed": 19,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G07",
+  "char": "通",
+  "iou": 0.98224,
+  "ref": 2646,
+  "clean": 2599,
+  "removed": 47,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G08",
+  "char": "辭",
+  "iou": 0.96746,
+  "ref": 2766,
+  "clean": 2676,
+  "removed": 90,
+  "added": 0,
+  "strongLost": 2
+ },
+ {
+  "id": "L03G09",
+  "char": "願",
+  "iou": 0.98035,
+  "ref": 3460,
+  "clean": 3392,
+  "removed": 68,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G10",
+  "char": "誠",
+  "iou": 0.97334,
+  "ref": 2326,
+  "clean": 2264,
+  "removed": 62,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G11",
+  "char": "素",
+  "iou": 0.97755,
+  "ref": 2450,
+  "clean": 2395,
+  "removed": 55,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G12",
+  "char": "之",
+  "iou": 0.99097,
+  "ref": 1772,
+  "clean": 1756,
+  "removed": 16,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G13",
+  "char": "先",
+  "iou": 0.99063,
+  "ref": 2027,
+  "clean": 2008,
+  "removed": 19,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G14",
+  "char": "達",
+  "iou": 0.98425,
+  "ref": 2794,
+  "clean": 2750,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G15",
+  "char": "兮",
+  "iou": 0.98353,
+  "ref": 1822,
+  "clean": 1792,
+  "removed": 30,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G16",
+  "char": "解",
+  "iou": 0.97853,
+  "ref": 3120,
+  "clean": 3053,
+  "removed": 67,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G17",
+  "char": "玉",
+  "iou": 0.98098,
+  "ref": 1525,
+  "clean": 1496,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G18",
+  "char": "珮",
+  "iou": 0.97331,
+  "ref": 3297,
+  "clean": 3209,
+  "removed": 88,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G19",
+  "char": "以",
+  "iou": 0.96224,
+  "ref": 1589,
+  "clean": 1529,
+  "removed": 60,
+  "added": 0,
+  "strongLost": 17
+ },
+ {
+  "id": "L03G20",
+  "char": "要",
+  "iou": 0.98757,
+  "ref": 1448,
+  "clean": 1430,
+  "removed": 18,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L03G21",
+  "char": "之",
+  "iou": 0.98732,
+  "ref": 1420,
+  "clean": 1402,
+  "removed": 18,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G01",
+  "char": "嗟",
+  "iou": 0.9756,
+  "ref": 3074,
+  "clean": 2999,
+  "removed": 75,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G02",
+  "char": "佳",
+  "iou": 0.98442,
+  "ref": 2247,
+  "clean": 2212,
+  "removed": 35,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G03",
+  "char": "人",
+  "iou": 0.99359,
+  "ref": 1561,
+  "clean": 1551,
+  "removed": 10,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G04",
+  "char": "之",
+  "iou": 0.96993,
+  "ref": 1829,
+  "clean": 1774,
+  "removed": 55,
+  "added": 0,
+  "strongLost": 27
+ },
+ {
+  "id": "L04G05",
+  "char": "信",
+  "iou": 0.97202,
+  "ref": 2573,
+  "clean": 2501,
+  "removed": 72,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G06",
+  "char": "脩",
+  "iou": 0.98215,
+  "ref": 3138,
+  "clean": 3082,
+  "removed": 56,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G07",
+  "char": "兮",
+  "iou": 0.98632,
+  "ref": 1754,
+  "clean": 1730,
+  "removed": 24,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G08",
+  "char": "羌",
+  "iou": 0.98097,
+  "ref": 1944,
+  "clean": 1907,
+  "removed": 37,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G09",
+  "char": "習",
+  "iou": 0.97386,
+  "ref": 1913,
+  "clean": 1863,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G10",
+  "char": "禮",
+  "iou": 0.9818,
+  "ref": 3132,
+  "clean": 3075,
+  "removed": 57,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G11",
+  "char": "而",
+  "iou": 0.98602,
+  "ref": 1788,
+  "clean": 1763,
+  "removed": 25,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G12",
+  "char": "明",
+  "iou": 0.98255,
+  "ref": 2350,
+  "clean": 2309,
+  "removed": 41,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G13",
+  "char": "詩",
+  "iou": 0.96837,
+  "ref": 2274,
+  "clean": 2206,
+  "removed": 70,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G14",
+  "char": "抗",
+  "iou": 0.97944,
+  "ref": 2335,
+  "clean": 2287,
+  "removed": 48,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G15",
+  "char": "瓊",
+  "iou": 0.97793,
+  "ref": 4213,
+  "clean": 4120,
+  "removed": 93,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G16",
+  "char": "珶",
+  "iou": 0.97008,
+  "ref": 3843,
+  "clean": 3730,
+  "removed": 114,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G17",
+  "char": "以",
+  "iou": 0.97726,
+  "ref": 1407,
+  "clean": 1375,
+  "removed": 32,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L04G18",
+  "char": "和",
+  "iou": 0.87301,
+  "ref": 2638,
+  "clean": 2303,
+  "removed": 335,
+  "added": 0,
+  "strongLost": 214
+ },
+ {
+  "id": "L04G19",
+  "char": "予",
+  "iou": 0.93975,
+  "ref": 2307,
+  "clean": 2168,
+  "removed": 139,
+  "added": 0,
+  "strongLost": 76
+ },
+ {
+  "id": "L04G20",
+  "char": "兮",
+  "iou": 0.98267,
+  "ref": 1212,
+  "clean": 1191,
+  "removed": 21,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G01",
+  "char": "指",
+  "iou": 0.98559,
+  "ref": 2775,
+  "clean": 2735,
+  "removed": 40,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G02",
+  "char": "潛",
+  "iou": 0.9762,
+  "ref": 3403,
+  "clean": 3322,
+  "removed": 81,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G03",
+  "char": "淵",
+  "iou": 0.97658,
+  "ref": 2305,
+  "clean": 2253,
+  "removed": 53,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G04",
+  "char": "而",
+  "iou": 0.9929,
+  "ref": 1971,
+  "clean": 1957,
+  "removed": 14,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G05",
+  "char": "為",
+  "iou": 0.97365,
+  "ref": 3453,
+  "clean": 3362,
+  "removed": 91,
+  "added": 0,
+  "strongLost": 5
+ },
+ {
+  "id": "L05G06",
+  "char": "期",
+  "iou": 0.98548,
+  "ref": 2893,
+  "clean": 2851,
+  "removed": 42,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G07",
+  "char": "執",
+  "iou": 0.99443,
+  "ref": 897,
+  "clean": 892,
+  "removed": 5,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G08",
+  "char": "拳",
+  "iou": 0.98377,
+  "ref": 2834,
+  "clean": 2790,
+  "removed": 45,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G09",
+  "char": "拳",
+  "iou": 0.9733,
+  "ref": 412,
+  "clean": 401,
+  "removed": 11,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G10",
+  "char": "之",
+  "iou": 0.98851,
+  "ref": 1480,
+  "clean": 1463,
+  "removed": 17,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G11",
+  "char": "款",
+  "iou": 0.97824,
+  "ref": 3630,
+  "clean": 3551,
+  "removed": 79,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G12",
+  "char": "實",
+  "iou": 0.97422,
+  "ref": 4151,
+  "clean": 4044,
+  "removed": 107,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G13",
+  "char": "兮",
+  "iou": 0.9851,
+  "ref": 671,
+  "clean": 661,
+  "removed": 10,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G14",
+  "char": "懼",
+  "iou": 0.97762,
+  "ref": 1743,
+  "clean": 1704,
+  "removed": 39,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G15",
+  "char": "斯",
+  "iou": 0.98645,
+  "ref": 3543,
+  "clean": 3495,
+  "removed": 48,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G16",
+  "char": "靈",
+  "iou": 0.9781,
+  "ref": 3471,
+  "clean": 3395,
+  "removed": 76,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G17",
+  "char": "之",
+  "iou": 0.98573,
+  "ref": 1331,
+  "clean": 1312,
+  "removed": 19,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G18",
+  "char": "我",
+  "iou": 0.98627,
+  "ref": 3204,
+  "clean": 3160,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L05G19",
+  "char": "欺",
+  "iou": 0.97157,
+  "ref": 2216,
+  "clean": 2153,
+  "removed": 63,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G01",
+  "char": "感",
+  "iou": 0.98381,
+  "ref": 3704,
+  "clean": 3646,
+  "removed": 59,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G02",
+  "char": "交",
+  "iou": 0.97275,
+  "ref": 2679,
+  "clean": 2606,
+  "removed": 73,
+  "added": 0,
+  "strongLost": 5
+ },
+ {
+  "id": "L06G03",
+  "char": "甫",
+  "iou": 0.9901,
+  "ref": 3232,
+  "clean": 3200,
+  "removed": 32,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G04",
+  "char": "之",
+  "iou": 0.99301,
+  "ref": 1717,
+  "clean": 1705,
+  "removed": 12,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G05",
+  "char": "棄",
+  "iou": 0.98005,
+  "ref": 3909,
+  "clean": 3831,
+  "removed": 78,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G06",
+  "char": "言",
+  "iou": 0.9896,
+  "ref": 1730,
+  "clean": 1712,
+  "removed": 18,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G07",
+  "char": "悵",
+  "iou": 0.98453,
+  "ref": 3102,
+  "clean": 3056,
+  "removed": 47,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G08",
+  "char": "猶",
+  "iou": 0.98607,
+  "ref": 3016,
+  "clean": 2974,
+  "removed": 42,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G09",
+  "char": "豫",
+  "iou": 0.97194,
+  "ref": 4169,
+  "clean": 4052,
+  "removed": 117,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G10",
+  "char": "而",
+  "iou": 0.98093,
+  "ref": 2097,
+  "clean": 2057,
+  "removed": 40,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G11",
+  "char": "狐",
+  "iou": 0.97729,
+  "ref": 2818,
+  "clean": 2754,
+  "removed": 64,
+  "added": 0,
+  "strongLost": 2
+ },
+ {
+  "id": "L06G12",
+  "char": "疑",
+  "iou": 0.97032,
+  "ref": 4110,
+  "clean": 3988,
+  "removed": 122,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G13",
+  "char": "收",
+  "iou": 0.98815,
+  "ref": 3123,
+  "clean": 3086,
+  "removed": 37,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G14",
+  "char": "和",
+  "iou": 0.98619,
+  "ref": 2751,
+  "clean": 2713,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G15",
+  "char": "顏",
+  "iou": 0.97457,
+  "ref": 3657,
+  "clean": 3564,
+  "removed": 93,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G16",
+  "char": "以",
+  "iou": 0.96188,
+  "ref": 1679,
+  "clean": 1615,
+  "removed": 64,
+  "added": 0,
+  "strongLost": 22
+ },
+ {
+  "id": "L06G17",
+  "char": "靜",
+  "iou": 0.97988,
+  "ref": 5069,
+  "clean": 4967,
+  "removed": 102,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G18",
+  "char": "志",
+  "iou": 0.98434,
+  "ref": 2555,
+  "clean": 2515,
+  "removed": 40,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L06G19",
+  "char": "兮",
+  "iou": 0.98176,
+  "ref": 1590,
+  "clean": 1561,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G01",
+  "char": "申",
+  "iou": 0.99049,
+  "ref": 1682,
+  "clean": 1666,
+  "removed": 16,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G02",
+  "char": "禮",
+  "iou": 0.98386,
+  "ref": 3159,
+  "clean": 3108,
+  "removed": 51,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G03",
+  "char": "防",
+  "iou": 0.9881,
+  "ref": 2184,
+  "clean": 2160,
+  "removed": 25,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G04",
+  "char": "以",
+  "iou": 0.97894,
+  "ref": 1185,
+  "clean": 1164,
+  "removed": 23,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G05",
+  "char": "自",
+  "iou": 0.99433,
+  "ref": 1763,
+  "clean": 1753,
+  "removed": 10,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G06",
+  "char": "持",
+  "iou": 0.97807,
+  "ref": 3192,
+  "clean": 3122,
+  "removed": 70,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G07",
+  "char": "於",
+  "iou": 0.9765,
+  "ref": 1872,
+  "clean": 1828,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G08",
+  "char": "是",
+  "iou": 0.97434,
+  "ref": 2455,
+  "clean": 2392,
+  "removed": 63,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G09",
+  "char": "洛",
+  "iou": 0.98729,
+  "ref": 2281,
+  "clean": 2252,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G10",
+  "char": "靈",
+  "iou": 0.96666,
+  "ref": 3089,
+  "clean": 2986,
+  "removed": 103,
+  "added": 0,
+  "strongLost": 1
+ },
+ {
+  "id": "L07G11",
+  "char": "感",
+  "iou": 0.98641,
+  "ref": 3164,
+  "clean": 3123,
+  "removed": 42,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G12",
+  "char": "焉",
+  "iou": 0.9753,
+  "ref": 2794,
+  "clean": 2725,
+  "removed": 69,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G13",
+  "char": "徙",
+  "iou": 0.97951,
+  "ref": 2196,
+  "clean": 2151,
+  "removed": 45,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G14",
+  "char": "倚",
+  "iou": 0.97635,
+  "ref": 2622,
+  "clean": 2560,
+  "removed": 62,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G15",
+  "char": "仿",
+  "iou": 0.97883,
+  "ref": 2173,
+  "clean": 2127,
+  "removed": 46,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G16",
+  "char": "偟",
+  "iou": 0.97117,
+  "ref": 2740,
+  "clean": 2661,
+  "removed": 79,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G17",
+  "char": "神",
+  "iou": 0.97361,
+  "ref": 3032,
+  "clean": 2952,
+  "removed": 80,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G18",
+  "char": "光",
+  "iou": 0.98318,
+  "ref": 2437,
+  "clean": 2396,
+  "removed": 41,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L07G19",
+  "char": "離",
+  "iou": 0.96462,
+  "ref": 3307,
+  "clean": 3190,
+  "removed": 117,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G01",
+  "char": "合",
+  "iou": 0.98825,
+  "ref": 2298,
+  "clean": 2271,
+  "removed": 27,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G02",
+  "char": "乍",
+  "iou": 0.9882,
+  "ref": 1526,
+  "clean": 1508,
+  "removed": 18,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G03",
+  "char": "陰",
+  "iou": 0.97087,
+  "ref": 3946,
+  "clean": 3835,
+  "removed": 113,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G04",
+  "char": "乍",
+  "iou": 0.98888,
+  "ref": 1618,
+  "clean": 1600,
+  "removed": 18,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G05",
+  "char": "陽",
+  "iou": 0.97792,
+  "ref": 3034,
+  "clean": 2967,
+  "removed": 67,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G06",
+  "char": "擢",
+  "iou": 0.97055,
+  "ref": 3599,
+  "clean": 3493,
+  "removed": 106,
+  "added": 0,
+  "strongLost": 1
+ },
+ {
+  "id": "L08G07",
+  "char": "輕",
+  "iou": 0.97917,
+  "ref": 3217,
+  "clean": 3150,
+  "removed": 67,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G08",
+  "char": "軀",
+  "iou": 0.986,
+  "ref": 3143,
+  "clean": 3099,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G09",
+  "char": "以",
+  "iou": 0.95811,
+  "ref": 549,
+  "clean": 526,
+  "removed": 23,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G10",
+  "char": "鸐",
+  "iou": 0.97075,
+  "ref": 3590,
+  "clean": 3485,
+  "removed": 105,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G11",
+  "char": "立",
+  "iou": 0.98612,
+  "ref": 1585,
+  "clean": 1563,
+  "removed": 22,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G12",
+  "char": "若",
+  "iou": 0.98496,
+  "ref": 2261,
+  "clean": 2227,
+  "removed": 34,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G13",
+  "char": "將",
+  "iou": 0.97662,
+  "ref": 2267,
+  "clean": 2214,
+  "removed": 53,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G14",
+  "char": "飛",
+  "iou": 0.96918,
+  "ref": 3115,
+  "clean": 3019,
+  "removed": 96,
+  "added": 0,
+  "strongLost": 1
+ },
+ {
+  "id": "L08G15",
+  "char": "飛",
+  "iou": 0.96201,
+  "ref": 3211,
+  "clean": 3089,
+  "removed": 122,
+  "added": 0,
+  "strongLost": 6
+ },
+ {
+  "id": "L08G16",
+  "char": "而",
+  "iou": 0.99104,
+  "ref": 2231,
+  "clean": 2211,
+  "removed": 20,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G17",
+  "char": "未",
+  "iou": 0.9919,
+  "ref": 2592,
+  "clean": 2571,
+  "removed": 21,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G18",
+  "char": "翔",
+  "iou": 0.96752,
+  "ref": 3510,
+  "clean": 3396,
+  "removed": 114,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L08G19",
+  "char": "踐",
+  "iou": 0.97215,
+  "ref": 2693,
+  "clean": 2618,
+  "removed": 75,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G01",
+  "char": "椒",
+  "iou": 0.98359,
+  "ref": 2682,
+  "clean": 2638,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G02",
+  "char": "塗",
+  "iou": 0.98121,
+  "ref": 3033,
+  "clean": 2976,
+  "removed": 57,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G03",
+  "char": "之",
+  "iou": 0.99331,
+  "ref": 1793,
+  "clean": 1781,
+  "removed": 12,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G04",
+  "char": "郁",
+  "iou": 0.98754,
+  "ref": 3050,
+  "clean": 3012,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G05",
+  "char": "烈",
+  "iou": 0.98511,
+  "ref": 2216,
+  "clean": 2183,
+  "removed": 33,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G06",
+  "char": "兮",
+  "iou": 0.98607,
+  "ref": 1651,
+  "clean": 1628,
+  "removed": 23,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G07",
+  "char": "步",
+  "iou": 0.96779,
+  "ref": 2049,
+  "clean": 1983,
+  "removed": 66,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G08",
+  "char": "衡",
+  "iou": 0.97778,
+  "ref": 3286,
+  "clean": 3213,
+  "removed": 73,
+  "added": 0,
+  "strongLost": 3
+ },
+ {
+  "id": "L09G09",
+  "char": "薄",
+  "iou": 0.95945,
+  "ref": 3403,
+  "clean": 3265,
+  "removed": 138,
+  "added": 0,
+  "strongLost": 19
+ },
+ {
+  "id": "L09G10",
+  "char": "而",
+  "iou": 0.96302,
+  "ref": 2460,
+  "clean": 2371,
+  "removed": 90,
+  "added": 1,
+  "strongLost": 9
+ },
+ {
+  "id": "L09G11",
+  "char": "流",
+  "iou": 0.97219,
+  "ref": 1942,
+  "clean": 1888,
+  "removed": 54,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G12",
+  "char": "芳",
+  "iou": 0.98407,
+  "ref": 2321,
+  "clean": 2286,
+  "removed": 36,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G13",
+  "char": "超",
+  "iou": 0.9831,
+  "ref": 2071,
+  "clean": 2036,
+  "removed": 35,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G14",
+  "char": "長",
+  "iou": 0.97703,
+  "ref": 2699,
+  "clean": 2637,
+  "removed": 62,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G15",
+  "char": "吟",
+  "iou": 0.97846,
+  "ref": 2275,
+  "clean": 2226,
+  "removed": 49,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G16",
+  "char": "以",
+  "iou": 0.97828,
+  "ref": 1197,
+  "clean": 1171,
+  "removed": 26,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G17",
+  "char": "慕",
+  "iou": 0.97809,
+  "ref": 4837,
+  "clean": 4731,
+  "removed": 106,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L09G18",
+  "char": "遠",
+  "iou": 0.97684,
+  "ref": 3152,
+  "clean": 3079,
+  "removed": 73,
+  "added": 0,
+  "strongLost": 8
+ },
+ {
+  "id": "L09G19",
+  "char": "兮",
+  "iou": 0.99166,
+  "ref": 1679,
+  "clean": 1665,
+  "removed": 14,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G01",
+  "char": "聲",
+  "iou": 0.9835,
+  "ref": 4424,
+  "clean": 4351,
+  "removed": 73,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G02",
+  "char": "哀",
+  "iou": 0.98702,
+  "ref": 3468,
+  "clean": 3423,
+  "removed": 45,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G03",
+  "char": "厲",
+  "iou": 0.98495,
+  "ref": 3322,
+  "clean": 3272,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G04",
+  "char": "而",
+  "iou": 0.99092,
+  "ref": 2202,
+  "clean": 2182,
+  "removed": 20,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G05",
+  "char": "彌",
+  "iou": 0.98003,
+  "ref": 4007,
+  "clean": 3927,
+  "removed": 80,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G06",
+  "char": "長",
+  "iou": 0.98921,
+  "ref": 2594,
+  "clean": 2566,
+  "removed": 28,
+  "added": 0,
+  "strongLost": 1
+ },
+ {
+  "id": "L10G07",
+  "char": "爾",
+  "iou": 0.97861,
+  "ref": 2992,
+  "clean": 2928,
+  "removed": 64,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G08",
+  "char": "迺",
+  "iou": 0.98626,
+  "ref": 2402,
+  "clean": 2369,
+  "removed": 33,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G09",
+  "char": "眾",
+  "iou": 0.98885,
+  "ref": 2600,
+  "clean": 2571,
+  "removed": 29,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G10",
+  "char": "靈",
+  "iou": 0.98496,
+  "ref": 3257,
+  "clean": 3208,
+  "removed": 49,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G11",
+  "char": "雜",
+  "iou": 0.97898,
+  "ref": 2950,
+  "clean": 2888,
+  "removed": 62,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G12",
+  "char": "遝",
+  "iou": 0.97435,
+  "ref": 2651,
+  "clean": 2583,
+  "removed": 68,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G13",
+  "char": "命",
+  "iou": 0.98698,
+  "ref": 2381,
+  "clean": 2350,
+  "removed": 31,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G14",
+  "char": "儔",
+  "iou": 0.98582,
+  "ref": 4160,
+  "clean": 4101,
+  "removed": 59,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G15",
+  "char": "嘯",
+  "iou": 0.97649,
+  "ref": 3914,
+  "clean": 3822,
+  "removed": 92,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L10G16",
+  "char": "侶",
+  "iou": 0.9936,
+  "ref": 2499,
+  "clean": 2483,
+  "removed": 16,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G01",
+  "char": "戲",
+  "iou": 0.98524,
+  "ref": 4064,
+  "clean": 4004,
+  "removed": 60,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G02",
+  "char": "清",
+  "iou": 0.985,
+  "ref": 3132,
+  "clean": 3087,
+  "removed": 46,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G03",
+  "char": "流",
+  "iou": 0.98141,
+  "ref": 2474,
+  "clean": 2428,
+  "removed": 46,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G04",
+  "char": "或",
+  "iou": 0.98381,
+  "ref": 2962,
+  "clean": 2918,
+  "removed": 46,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G05",
+  "char": "翔",
+  "iou": 0.98657,
+  "ref": 3724,
+  "clean": 3674,
+  "removed": 50,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G06",
+  "char": "神",
+  "iou": 0.9838,
+  "ref": 2839,
+  "clean": 2793,
+  "removed": 46,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G07",
+  "char": "渚",
+  "iou": 0.98211,
+  "ref": 3017,
+  "clean": 2965,
+  "removed": 53,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G08",
+  "char": "或",
+  "iou": 0.96477,
+  "ref": 2440,
+  "clean": 2356,
+  "removed": 85,
+  "added": 1,
+  "strongLost": 23
+ },
+ {
+  "id": "L11G09",
+  "char": "採",
+  "iou": 0.98468,
+  "ref": 3329,
+  "clean": 3278,
+  "removed": 51,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G10",
+  "char": "明",
+  "iou": 0.9863,
+  "ref": 2774,
+  "clean": 2736,
+  "removed": 38,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G11",
+  "char": "珠",
+  "iou": 0.98496,
+  "ref": 3258,
+  "clean": 3209,
+  "removed": 49,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G12",
+  "char": "或",
+  "iou": 0.98079,
+  "ref": 2551,
+  "clean": 2502,
+  "removed": 49,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G13",
+  "char": "拾",
+  "iou": 0.98741,
+  "ref": 3337,
+  "clean": 3295,
+  "removed": 42,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G14",
+  "char": "翠",
+  "iou": 0.97926,
+  "ref": 2941,
+  "clean": 2880,
+  "removed": 61,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G15",
+  "char": "羽",
+  "iou": 0.98825,
+  "ref": 2127,
+  "clean": 2102,
+  "removed": 25,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G16",
+  "char": "從",
+  "iou": 0.98321,
+  "ref": 2621,
+  "clean": 2577,
+  "removed": 44,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G17",
+  "char": "南",
+  "iou": 0.98435,
+  "ref": 3258,
+  "clean": 3207,
+  "removed": 51,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G18",
+  "char": "湘",
+  "iou": 0.97634,
+  "ref": 2832,
+  "clean": 2765,
+  "removed": 67,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L11G19",
+  "char": "之",
+  "iou": 0.95029,
+  "ref": 1227,
+  "clean": 1166,
+  "removed": 61,
+  "added": 0,
+  "strongLost": 27
+ },
+ {
+  "id": "L12G02",
+  "char": "姚",
+  "iou": 0.98307,
+  "ref": 2834,
+  "clean": 2788,
+  "removed": 47,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G03",
+  "char": "兮",
+  "iou": 0.98613,
+  "ref": 2019,
+  "clean": 1991,
+  "removed": 28,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G04",
+  "char": "攜",
+  "iou": 0.98224,
+  "ref": 3097,
+  "clean": 3042,
+  "removed": 55,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G05",
+  "char": "漢",
+  "iou": 0.98024,
+  "ref": 2885,
+  "clean": 2828,
+  "removed": 57,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G06",
+  "char": "濱",
+  "iou": 0.97692,
+  "ref": 3466,
+  "clean": 3386,
+  "removed": 80,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G07",
+  "char": "之",
+  "iou": 0.98298,
+  "ref": 2056,
+  "clean": 2021,
+  "removed": 35,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G08",
+  "char": "遊",
+  "iou": 0.96997,
+  "ref": 3597,
+  "clean": 3489,
+  "removed": 108,
+  "added": 0,
+  "strongLost": 11
+ },
+ {
+  "id": "L12G09",
+  "char": "女",
+  "iou": 0.99112,
+  "ref": 2140,
+  "clean": 2121,
+  "removed": 19,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G10",
+  "char": "歎",
+  "iou": 0.98175,
+  "ref": 4604,
+  "clean": 4520,
+  "removed": 84,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G11",
+  "char": "匏",
+  "iou": 0.98391,
+  "ref": 3293,
+  "clean": 3242,
+  "removed": 52,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G12",
+  "char": "瓜",
+  "iou": 0.99,
+  "ref": 4002,
+  "clean": 3962,
+  "removed": 40,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G13",
+  "char": "之",
+  "iou": 0.99154,
+  "ref": 1654,
+  "clean": 1640,
+  "removed": 14,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G15",
+  "char": "匹",
+  "iou": 0.99114,
+  "ref": 1919,
+  "clean": 1902,
+  "removed": 17,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G16",
+  "char": "兮",
+  "iou": 0.98646,
+  "ref": 2363,
+  "clean": 2331,
+  "removed": 32,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G17",
+  "char": "詠",
+  "iou": 0.98745,
+  "ref": 3585,
+  "clean": 3540,
+  "removed": 45,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L12G18",
+  "char": "牽",
+  "iou": 0.97841,
+  "ref": 3335,
+  "clean": 3263,
+  "removed": 72,
+  "added": 0,
+  "strongLost": 11
+ },
+ {
+  "id": "L12G19",
+  "char": "牛",
+  "iou": 0.99688,
+  "ref": 1922,
+  "clean": 1916,
+  "removed": 6,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G01",
+  "char": "之",
+  "iou": 0.97898,
+  "ref": 2140,
+  "clean": 2097,
+  "removed": 44,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G02",
+  "char": "獨",
+  "iou": 0.98455,
+  "ref": 2977,
+  "clean": 2931,
+  "removed": 46,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G03",
+  "char": "處",
+  "iou": 0.97912,
+  "ref": 3495,
+  "clean": 3424,
+  "removed": 72,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G04",
+  "char": "揚",
+  "iou": 0.98548,
+  "ref": 3099,
+  "clean": 3054,
+  "removed": 45,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G06",
+  "char": "袿",
+  "iou": 0.98002,
+  "ref": 2652,
+  "clean": 2599,
+  "removed": 53,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G07",
+  "char": "之",
+  "iou": 0.98864,
+  "ref": 1409,
+  "clean": 1393,
+  "removed": 16,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G09",
+  "char": "靡",
+  "iou": 0.98347,
+  "ref": 3326,
+  "clean": 3275,
+  "removed": 53,
+  "added": 2,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G10",
+  "char": "兮",
+  "iou": 0.98815,
+  "ref": 1603,
+  "clean": 1584,
+  "removed": 19,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G11",
+  "char": "翳",
+  "iou": 0.98331,
+  "ref": 4314,
+  "clean": 4242,
+  "removed": 72,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G12",
+  "char": "脩",
+  "iou": 0.9766,
+  "ref": 2735,
+  "clean": 2671,
+  "removed": 64,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G13",
+  "char": "袖",
+  "iou": 0.98097,
+  "ref": 2153,
+  "clean": 2114,
+  "removed": 40,
+  "added": 1,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G14",
+  "char": "以",
+  "iou": 0.98258,
+  "ref": 1435,
+  "clean": 1410,
+  "removed": 25,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G15",
+  "char": "延",
+  "iou": 0.98747,
+  "ref": 2394,
+  "clean": 2364,
+  "removed": 30,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G16",
+  "char": "佇",
+  "iou": 0.9895,
+  "ref": 2096,
+  "clean": 2074,
+  "removed": 22,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G18",
+  "char": "迅",
+  "iou": 0.9814,
+  "ref": 2581,
+  "clean": 2533,
+  "removed": 48,
+  "added": 0,
+  "strongLost": 0
+ },
+ {
+  "id": "L13G19",
+  "char": "飛",
+  "iou": 0.97289,
+  "ref": 2914,
+  "clean": 2835,
+  "removed": 79,
+  "added": 0,
+  "strongLost": 0
+ }
+]

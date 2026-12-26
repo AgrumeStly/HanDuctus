@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
   '.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png',
-  '.bin':'application/octet-stream','.svg':'image/svg+xml'}
+  '.bin':'application/octet-stream','.gz':'application/gzip','.svg':'image/svg+xml'}
 export function serve(port=8130, start='/'){
   const root=new URL('../',import.meta.url)
   port=Number(process.argv[2]??port)

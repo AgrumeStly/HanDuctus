@@ -1,0 +1,1718 @@
+{
+ "positions": 250,
+ "visible": 243,
+ "missing": 7,
+ "globalIoUToPriorEditorialMask": 0.9680732748702477,
+ "medianGlyphIoUToPriorEditorialMask": 0.9772727272727273,
+ "removedReviewedComponents": 50,
+ "reviewedComponentPixelsRemoved": 1115,
+ "recoveredSourcePixels": 7000,
+ "recoveredGlyphs": 76,
+ "sourceRecoveryPatches": 80,
+ "thresholdBase": 22,
+ "thresholdNew": 128,
+ "notes": "IoU to previously manually edited mask, not ground truth. Intentional source-supported tail recovery and speck removal can reduce it. Original geometry, not brush-generated.",
+ "byGlyph": [
+  {
+   "id": "L01G01",
+   "char": "嬉",
+   "iou": 0.9729040484539369,
+   "olderPixels": 3133,
+   "newPixels": 3056
+  },
+  {
+   "id": "L01G02",
+   "char": "左",
+   "iou": 0.9392712550607287,
+   "olderPixels": 2463,
+   "newPixels": 2327
+  },
+  {
+   "id": "L01G03",
+   "char": "倚",
+   "iou": 0.9808868501529052,
+   "olderPixels": 2616,
+   "newPixels": 2566
+  },
+  {
+   "id": "L01G04",
+   "char": "采",
+   "iou": 0.9772129710780018,
+   "olderPixels": 2271,
+   "newPixels": 2241
+  },
+  {
+   "id": "L01G05",
+   "char": "旄",
+   "iou": 0.9755627009646303,
+   "olderPixels": 1555,
+   "newPixels": 1517
+  },
+  {
+   "id": "L01G06",
+   "char": "右",
+   "iou": 0.9860365198711063,
+   "olderPixels": 1862,
+   "newPixels": 1836
+  },
+  {
+   "id": "L01G07",
+   "char": "陰",
+   "iou": 0.9832764505119453,
+   "olderPixels": 2929,
+   "newPixels": 2882
+  },
+  {
+   "id": "L01G08",
+   "char": "桂",
+   "iou": 0.9827362969356928,
+   "olderPixels": 2317,
+   "newPixels": 2277
+  },
+  {
+   "id": "L01G09",
+   "char": "旗",
+   "iou": 0.9428477039973571,
+   "olderPixels": 3027,
+   "newPixels": 2854
+  },
+  {
+   "id": "L01G10",
+   "char": "攘",
+   "iou": 0.982051282051282,
+   "olderPixels": 3120,
+   "newPixels": 3064
+  },
+  {
+   "id": "L01G11",
+   "char": "皓",
+   "iou": 0.984920634920635,
+   "olderPixels": 2520,
+   "newPixels": 2482
+  },
+  {
+   "id": "L01G12",
+   "char": "捥",
+   "iou": 0.9816124469589816,
+   "olderPixels": 2828,
+   "newPixels": 2776
+  },
+  {
+   "id": "L01G13",
+   "char": "於",
+   "iou": 0.9804426145136387,
+   "olderPixels": 1943,
+   "newPixels": 1905
+  },
+  {
+   "id": "L01G14",
+   "char": "神",
+   "iou": 0.9766313932980599,
+   "olderPixels": 2244,
+   "newPixels": 2239
+  },
+  {
+   "id": "L01G15",
+   "char": "滸",
+   "iou": 0.985478217325989,
+   "olderPixels": 1997,
+   "newPixels": 1968
+  },
+  {
+   "id": "L01G16",
+   "char": "兮",
+   "iou": 0.9663064208518753,
+   "olderPixels": 1573,
+   "newPixels": 1520
+  },
+  {
+   "id": "L01G17",
+   "char": "採",
+   "iou": 0.973877030901561,
+   "olderPixels": 3139,
+   "newPixels": 3057
+  },
+  {
+   "id": "L01G18",
+   "char": "湍",
+   "iou": 0.9712485230405672,
+   "olderPixels": 2539,
+   "newPixels": 2466
+  },
+  {
+   "id": "L01G19",
+   "char": "瀨",
+   "iou": 0.9784427284427284,
+   "olderPixels": 3108,
+   "newPixels": 3041
+  },
+  {
+   "id": "L02G01",
+   "char": "之",
+   "iou": 0.9726699369306236,
+   "olderPixels": 1427,
+   "newPixels": 1388
+  },
+  {
+   "id": "L02G02",
+   "char": "玄",
+   "iou": 0.9835281615302869,
+   "olderPixels": 1881,
+   "newPixels": 1852
+  },
+  {
+   "id": "L02G03",
+   "char": "芝",
+   "iou": 0.9452463912394226,
+   "olderPixels": 1949,
+   "newPixels": 1959
+  },
+  {
+   "id": "L02G04",
+   "char": "余",
+   "iou": 0.8732335827098919,
+   "olderPixels": 2158,
+   "newPixels": 2349
+  },
+  {
+   "id": "L02G06",
+   "char": "悅",
+   "iou": 0.9088581669226831,
+   "olderPixels": 1819,
+   "newPixels": 1909
+  },
+  {
+   "id": "L02G07",
+   "char": "其",
+   "iou": 0.9479475243334744,
+   "olderPixels": 2363,
+   "newPixels": 2240
+  },
+  {
+   "id": "L02G08",
+   "char": "淑",
+   "iou": 0.9809870550161812,
+   "olderPixels": 2472,
+   "newPixels": 2425
+  },
+  {
+   "id": "L02G09",
+   "char": "美",
+   "iou": 0.9563356164383562,
+   "olderPixels": 2296,
+   "newPixels": 2274
+  },
+  {
+   "id": "L02G10",
+   "char": "兮",
+   "iou": 0.9821556031406139,
+   "olderPixels": 1399,
+   "newPixels": 1378
+  },
+  {
+   "id": "L02G11",
+   "char": "心",
+   "iou": 0.9096313912009513,
+   "olderPixels": 794,
+   "newPixels": 812
+  },
+  {
+   "id": "L02G12",
+   "char": "振",
+   "iou": 0.9469744229569557,
+   "olderPixels": 1542,
+   "newPixels": 1579
+  },
+  {
+   "id": "L02G13",
+   "char": "蕩",
+   "iou": 0.9769911504424779,
+   "olderPixels": 2825,
+   "newPixels": 2760
+  },
+  {
+   "id": "L02G14",
+   "char": "而",
+   "iou": 0.9772727272727273,
+   "olderPixels": 1320,
+   "newPixels": 1290
+  },
+  {
+   "id": "L02G15",
+   "char": "不",
+   "iou": 0.99055330634278,
+   "olderPixels": 1482,
+   "newPixels": 1468
+  },
+  {
+   "id": "L02G16",
+   "char": "怡",
+   "iou": 0.9925690021231423,
+   "olderPixels": 1884,
+   "newPixels": 1870
+  },
+  {
+   "id": "L02G17",
+   "char": "無",
+   "iou": 0.962605548854041,
+   "olderPixels": 2486,
+   "newPixels": 2395
+  },
+  {
+   "id": "L02G18",
+   "char": "良",
+   "iou": 0.9312977099236641,
+   "olderPixels": 3154,
+   "newPixels": 3171
+  },
+  {
+   "id": "L02G19",
+   "char": "媒",
+   "iou": 0.9752704791344667,
+   "olderPixels": 2585,
+   "newPixels": 2527
+  },
+  {
+   "id": "L02G20",
+   "char": "以",
+   "iou": 0.9852448021462106,
+   "olderPixels": 1491,
+   "newPixels": 1469
+  },
+  {
+   "id": "L02G21",
+   "char": "接",
+   "iou": 0.9181094992980814,
+   "olderPixels": 2018,
+   "newPixels": 2081
+  },
+  {
+   "id": "L03G01",
+   "char": "歡",
+   "iou": 0.9766199064796259,
+   "olderPixels": 2983,
+   "newPixels": 2935
+  },
+  {
+   "id": "L03G02",
+   "char": "兮",
+   "iou": 0.9875635952515546,
+   "olderPixels": 1769,
+   "newPixels": 1747
+  },
+  {
+   "id": "L03G03",
+   "char": "託",
+   "iou": 0.9782790309106099,
+   "olderPixels": 2392,
+   "newPixels": 2344
+  },
+  {
+   "id": "L03G04",
+   "char": "微",
+   "iou": 0.9275314361350099,
+   "olderPixels": 2855,
+   "newPixels": 2970
+  },
+  {
+   "id": "L03G05",
+   "char": "波",
+   "iou": 0.9530685920577617,
+   "olderPixels": 1878,
+   "newPixels": 1909
+  },
+  {
+   "id": "L03G06",
+   "char": "以",
+   "iou": 0.8476499189627229,
+   "olderPixels": 1065,
+   "newPixels": 1215
+  },
+  {
+   "id": "L03G07",
+   "char": "通",
+   "iou": 0.9822373393801965,
+   "olderPixels": 2646,
+   "newPixels": 2599
+  },
+  {
+   "id": "L03G08",
+   "char": "辭",
+   "iou": 0.9674620390455532,
+   "olderPixels": 2766,
+   "newPixels": 2676
+  },
+  {
+   "id": "L03G09",
+   "char": "願",
+   "iou": 0.9803468208092485,
+   "olderPixels": 3460,
+   "newPixels": 3392
+  },
+  {
+   "id": "L03G10",
+   "char": "誠",
+   "iou": 0.9733447979363714,
+   "olderPixels": 2326,
+   "newPixels": 2264
+  },
+  {
+   "id": "L03G11",
+   "char": "素",
+   "iou": 0.9775510204081632,
+   "olderPixels": 2450,
+   "newPixels": 2395
+  },
+  {
+   "id": "L03G12",
+   "char": "之",
+   "iou": 0.9841986455981941,
+   "olderPixels": 1760,
+   "newPixels": 1756
+  },
+  {
+   "id": "L03G13",
+   "char": "先",
+   "iou": 0.9906265416872225,
+   "olderPixels": 2027,
+   "newPixels": 2008
+  },
+  {
+   "id": "L03G14",
+   "char": "達",
+   "iou": 0.984251968503937,
+   "olderPixels": 2794,
+   "newPixels": 2750
+  },
+  {
+   "id": "L03G15",
+   "char": "兮",
+   "iou": 0.9835345773874863,
+   "olderPixels": 1822,
+   "newPixels": 1792
+  },
+  {
+   "id": "L03G16",
+   "char": "解",
+   "iou": 0.978525641025641,
+   "olderPixels": 3120,
+   "newPixels": 3053
+  },
+  {
+   "id": "L03G17",
+   "char": "玉",
+   "iou": 0.980983606557377,
+   "olderPixels": 1525,
+   "newPixels": 1496
+  },
+  {
+   "id": "L03G18",
+   "char": "珮",
+   "iou": 0.8923263572945102,
+   "olderPixels": 3030,
+   "newPixels": 3209
+  },
+  {
+   "id": "L03G19",
+   "char": "以",
+   "iou": 0.947136563876652,
+   "olderPixels": 1565,
+   "newPixels": 1529
+  },
+  {
+   "id": "L03G20",
+   "char": "要",
+   "iou": 0.9875690607734806,
+   "olderPixels": 1448,
+   "newPixels": 1430
+  },
+  {
+   "id": "L03G21",
+   "char": "之",
+   "iou": 0.9492957746478873,
+   "olderPixels": 1366,
+   "newPixels": 1402
+  },
+  {
+   "id": "L04G01",
+   "char": "嗟",
+   "iou": 0.9756018217306441,
+   "olderPixels": 3074,
+   "newPixels": 2999
+  },
+  {
+   "id": "L04G02",
+   "char": "佳",
+   "iou": 0.9844236760124611,
+   "olderPixels": 2247,
+   "newPixels": 2212
+  },
+  {
+   "id": "L04G03",
+   "char": "人",
+   "iou": 0.9935938500960922,
+   "olderPixels": 1561,
+   "newPixels": 1551
+  },
+  {
+   "id": "L04G04",
+   "char": "之",
+   "iou": 0.967741935483871,
+   "olderPixels": 1825,
+   "newPixels": 1774
+  },
+  {
+   "id": "L04G05",
+   "char": "信",
+   "iou": 0.9720171006607073,
+   "olderPixels": 2573,
+   "newPixels": 2501
+  },
+  {
+   "id": "L04G06",
+   "char": "脩",
+   "iou": 0.9821542383683876,
+   "olderPixels": 3138,
+   "newPixels": 3082
+  },
+  {
+   "id": "L04G07",
+   "char": "兮",
+   "iou": 0.9863169897377423,
+   "olderPixels": 1754,
+   "newPixels": 1730
+  },
+  {
+   "id": "L04G08",
+   "char": "羌",
+   "iou": 0.9809670781893004,
+   "olderPixels": 1944,
+   "newPixels": 1907
+  },
+  {
+   "id": "L04G09",
+   "char": "習",
+   "iou": 0.9738630423418714,
+   "olderPixels": 1913,
+   "newPixels": 1863
+  },
+  {
+   "id": "L04G10",
+   "char": "禮",
+   "iou": 0.9818007662835249,
+   "olderPixels": 3132,
+   "newPixels": 3075
+  },
+  {
+   "id": "L04G11",
+   "char": "而",
+   "iou": 0.9860178970917226,
+   "olderPixels": 1788,
+   "newPixels": 1763
+  },
+  {
+   "id": "L04G12",
+   "char": "明",
+   "iou": 0.9825531914893617,
+   "olderPixels": 2350,
+   "newPixels": 2309
+  },
+  {
+   "id": "L04G13",
+   "char": "詩",
+   "iou": 0.968365553602812,
+   "olderPixels": 2274,
+   "newPixels": 2206
+  },
+  {
+   "id": "L04G14",
+   "char": "抗",
+   "iou": 0.9794432548179871,
+   "olderPixels": 2335,
+   "newPixels": 2287
+  },
+  {
+   "id": "L04G15",
+   "char": "瓊",
+   "iou": 0.9708046522667932,
+   "olderPixels": 4183,
+   "newPixels": 4120
+  },
+  {
+   "id": "L04G16",
+   "char": "珶",
+   "iou": 0.9505723204994797,
+   "olderPixels": 3768,
+   "newPixels": 3730
+  },
+  {
+   "id": "L04G17",
+   "char": "以",
+   "iou": 0.9552238805970149,
+   "olderPixels": 1376,
+   "newPixels": 1375
+  },
+  {
+   "id": "L04G18",
+   "char": "和",
+   "iou": 0.8430629264594389,
+   "olderPixels": 2559,
+   "newPixels": 2303
+  },
+  {
+   "id": "L04G19",
+   "char": "予",
+   "iou": 0.9384482011270048,
+   "olderPixels": 2304,
+   "newPixels": 2168
+  },
+  {
+   "id": "L04G20",
+   "char": "兮",
+   "iou": 0.9744224422442245,
+   "olderPixels": 1202,
+   "newPixels": 1191
+  },
+  {
+   "id": "L05G01",
+   "char": "指",
+   "iou": 0.9855855855855856,
+   "olderPixels": 2775,
+   "newPixels": 2735
+  },
+  {
+   "id": "L05G02",
+   "char": "潛",
+   "iou": 0.9761974728181017,
+   "olderPixels": 3403,
+   "newPixels": 3322
+  },
+  {
+   "id": "L05G03",
+   "char": "淵",
+   "iou": 0.9765828274067649,
+   "olderPixels": 2305,
+   "newPixels": 2253
+  },
+  {
+   "id": "L05G04",
+   "char": "而",
+   "iou": 0.9928970065956367,
+   "olderPixels": 1971,
+   "newPixels": 1957
+  },
+  {
+   "id": "L05G05",
+   "char": "為",
+   "iou": 0.9736461048363741,
+   "olderPixels": 3453,
+   "newPixels": 3362
+  },
+  {
+   "id": "L05G06",
+   "char": "期",
+   "iou": 0.9854821984099551,
+   "olderPixels": 2893,
+   "newPixels": 2851
+  },
+  {
+   "id": "L05G07",
+   "char": "執",
+   "iou": 0.9944258639910813,
+   "olderPixels": 897,
+   "newPixels": 892
+  },
+  {
+   "id": "L05G08",
+   "char": "拳",
+   "iou": 0.9837742504409172,
+   "olderPixels": 2834,
+   "newPixels": 2790
+  },
+  {
+   "id": "L05G09",
+   "char": "拳",
+   "iou": 0.9733009708737864,
+   "olderPixels": 412,
+   "newPixels": 401
+  },
+  {
+   "id": "L05G10",
+   "char": "之",
+   "iou": 0.9885135135135135,
+   "olderPixels": 1480,
+   "newPixels": 1463
+  },
+  {
+   "id": "L05G11",
+   "char": "款",
+   "iou": 0.9534435261707989,
+   "olderPixels": 3540,
+   "newPixels": 3551
+  },
+  {
+   "id": "L05G12",
+   "char": "實",
+   "iou": 0.9742230787761985,
+   "olderPixels": 4151,
+   "newPixels": 4044
+  },
+  {
+   "id": "L05G13",
+   "char": "兮",
+   "iou": 0.9850968703427719,
+   "olderPixels": 671,
+   "newPixels": 661
+  },
+  {
+   "id": "L05G14",
+   "char": "懼",
+   "iou": 0.9678714859437751,
+   "olderPixels": 1726,
+   "newPixels": 1704
+  },
+  {
+   "id": "L05G15",
+   "char": "斯",
+   "iou": 0.9816539655659046,
+   "olderPixels": 3526,
+   "newPixels": 3495
+  },
+  {
+   "id": "L05G16",
+   "char": "靈",
+   "iou": 0.9709017574186114,
+   "olderPixels": 3446,
+   "newPixels": 3395
+  },
+  {
+   "id": "L05G17",
+   "char": "之",
+   "iou": 0.918106686701728,
+   "olderPixels": 1241,
+   "newPixels": 1312
+  },
+  {
+   "id": "L05G18",
+   "char": "我",
+   "iou": 0.9794007490636704,
+   "olderPixels": 3182,
+   "newPixels": 3160
+  },
+  {
+   "id": "L05G19",
+   "char": "欺",
+   "iou": 0.9715703971119134,
+   "olderPixels": 2216,
+   "newPixels": 2153
+  },
+  {
+   "id": "L06G01",
+   "char": "感",
+   "iou": 0.9805668016194332,
+   "olderPixels": 3692,
+   "newPixels": 3646
+  },
+  {
+   "id": "L06G02",
+   "char": "交",
+   "iou": 0.9727510265024263,
+   "olderPixels": 2679,
+   "newPixels": 2606
+  },
+  {
+   "id": "L06G03",
+   "char": "甫",
+   "iou": 0.9900990099009901,
+   "olderPixels": 3232,
+   "newPixels": 3200
+  },
+  {
+   "id": "L06G04",
+   "char": "之",
+   "iou": 0.9930110658124636,
+   "olderPixels": 1717,
+   "newPixels": 1705
+  },
+  {
+   "id": "L06G05",
+   "char": "棄",
+   "iou": 0.9800460475825019,
+   "olderPixels": 3909,
+   "newPixels": 3831
+  },
+  {
+   "id": "L06G06",
+   "char": "言",
+   "iou": 0.9895953757225433,
+   "olderPixels": 1730,
+   "newPixels": 1712
+  },
+  {
+   "id": "L06G07",
+   "char": "悵",
+   "iou": 0.984531098936513,
+   "olderPixels": 3102,
+   "newPixels": 3056
+  },
+  {
+   "id": "L06G08",
+   "char": "猶",
+   "iou": 0.9860742705570292,
+   "olderPixels": 3016,
+   "newPixels": 2974
+  },
+  {
+   "id": "L06G09",
+   "char": "豫",
+   "iou": 0.9707363876229311,
+   "olderPixels": 4164,
+   "newPixels": 4052
+  },
+  {
+   "id": "L06G10",
+   "char": "而",
+   "iou": 0.9809251311397235,
+   "olderPixels": 2097,
+   "newPixels": 2057
+  },
+  {
+   "id": "L06G11",
+   "char": "狐",
+   "iou": 0.9513839602555003,
+   "olderPixels": 2745,
+   "newPixels": 2754
+  },
+  {
+   "id": "L06G12",
+   "char": "疑",
+   "iou": 0.9467153284671533,
+   "olderPixels": 4013,
+   "newPixels": 3988
+  },
+  {
+   "id": "L06G13",
+   "char": "收",
+   "iou": 0.9881524175472303,
+   "olderPixels": 3123,
+   "newPixels": 3086
+  },
+  {
+   "id": "L06G14",
+   "char": "和",
+   "iou": 0.9861868411486732,
+   "olderPixels": 2751,
+   "newPixels": 2713
+  },
+  {
+   "id": "L06G15",
+   "char": "顏",
+   "iou": 0.9723817336614712,
+   "olderPixels": 3649,
+   "newPixels": 3564
+  },
+  {
+   "id": "L06G16",
+   "char": "以",
+   "iou": 0.961882072662299,
+   "olderPixels": 1679,
+   "newPixels": 1615
+  },
+  {
+   "id": "L06G17",
+   "char": "靜",
+   "iou": 0.9459459459459459,
+   "olderPixels": 4897,
+   "newPixels": 4967
+  },
+  {
+   "id": "L06G18",
+   "char": "志",
+   "iou": 0.9702544031311154,
+   "olderPixels": 2519,
+   "newPixels": 2515
+  },
+  {
+   "id": "L06G19",
+   "char": "兮",
+   "iou": 0.9767295597484277,
+   "olderPixels": 1582,
+   "newPixels": 1561
+  },
+  {
+   "id": "L07G01",
+   "char": "申",
+   "iou": 0.990487514863258,
+   "olderPixels": 1682,
+   "newPixels": 1666
+  },
+  {
+   "id": "L07G02",
+   "char": "禮",
+   "iou": 0.9838556505223172,
+   "olderPixels": 3159,
+   "newPixels": 3108
+  },
+  {
+   "id": "L07G03",
+   "char": "防",
+   "iou": 0.9881006864988559,
+   "olderPixels": 2184,
+   "newPixels": 2160
+  },
+  {
+   "id": "L07G04",
+   "char": "以",
+   "iou": 0.97893850042123,
+   "olderPixels": 1185,
+   "newPixels": 1164
+  },
+  {
+   "id": "L07G05",
+   "char": "自",
+   "iou": 0.9943278502552467,
+   "olderPixels": 1763,
+   "newPixels": 1753
+  },
+  {
+   "id": "L07G06",
+   "char": "持",
+   "iou": 0.9780701754385965,
+   "olderPixels": 3192,
+   "newPixels": 3122
+  },
+  {
+   "id": "L07G07",
+   "char": "於",
+   "iou": 0.9764957264957265,
+   "olderPixels": 1872,
+   "newPixels": 1828
+  },
+  {
+   "id": "L07G08",
+   "char": "是",
+   "iou": 0.9743380855397149,
+   "olderPixels": 2455,
+   "newPixels": 2392
+  },
+  {
+   "id": "L07G09",
+   "char": "洛",
+   "iou": 0.9872862779482683,
+   "olderPixels": 2281,
+   "newPixels": 2252
+  },
+  {
+   "id": "L07G10",
+   "char": "靈",
+   "iou": 0.9666558756879249,
+   "olderPixels": 3089,
+   "newPixels": 2986
+  },
+  {
+   "id": "L07G11",
+   "char": "感",
+   "iou": 0.9864139020537125,
+   "olderPixels": 3164,
+   "newPixels": 3123
+  },
+  {
+   "id": "L07G12",
+   "char": "焉",
+   "iou": 0.9753042233357194,
+   "olderPixels": 2794,
+   "newPixels": 2725
+  },
+  {
+   "id": "L07G13",
+   "char": "徙",
+   "iou": 0.9676684881602914,
+   "olderPixels": 2170,
+   "newPixels": 2151
+  },
+  {
+   "id": "L07G14",
+   "char": "倚",
+   "iou": 0.9763539282990084,
+   "olderPixels": 2622,
+   "newPixels": 2560
+  },
+  {
+   "id": "L07G15",
+   "char": "仿",
+   "iou": 0.9788311090658076,
+   "olderPixels": 2173,
+   "newPixels": 2127
+  },
+  {
+   "id": "L07G16",
+   "char": "偟",
+   "iou": 0.9711678832116788,
+   "olderPixels": 2740,
+   "newPixels": 2661
+  },
+  {
+   "id": "L07G17",
+   "char": "神",
+   "iou": 0.9736147757255936,
+   "olderPixels": 3032,
+   "newPixels": 2952
+  },
+  {
+   "id": "L07G18",
+   "char": "光",
+   "iou": 0.9831760361099713,
+   "olderPixels": 2437,
+   "newPixels": 2396
+  },
+  {
+   "id": "L07G19",
+   "char": "離",
+   "iou": 0.9646205019655276,
+   "olderPixels": 3307,
+   "newPixels": 3190
+  },
+  {
+   "id": "L08G01",
+   "char": "合",
+   "iou": 0.9033942558746736,
+   "olderPixels": 2103,
+   "newPixels": 2271
+  },
+  {
+   "id": "L08G02",
+   "char": "乍",
+   "iou": 0.9882044560943644,
+   "olderPixels": 1526,
+   "newPixels": 1508
+  },
+  {
+   "id": "L08G03",
+   "char": "陰",
+   "iou": 0.8520770010131712,
+   "olderPixels": 3477,
+   "newPixels": 3835
+  },
+  {
+   "id": "L08G04",
+   "char": "乍",
+   "iou": 0.9888751545117429,
+   "olderPixels": 1618,
+   "newPixels": 1600
+  },
+  {
+   "id": "L08G05",
+   "char": "陽",
+   "iou": 0.9779169413315755,
+   "olderPixels": 3034,
+   "newPixels": 2967
+  },
+  {
+   "id": "L08G06",
+   "char": "擢",
+   "iou": 0.9705473742706308,
+   "olderPixels": 3599,
+   "newPixels": 3493
+  },
+  {
+   "id": "L08G07",
+   "char": "輕",
+   "iou": 0.9667391980105688,
+   "olderPixels": 3177,
+   "newPixels": 3150
+  },
+  {
+   "id": "L08G08",
+   "char": "軀",
+   "iou": 0.986000636334712,
+   "olderPixels": 3143,
+   "newPixels": 3099
+  },
+  {
+   "id": "L08G09",
+   "char": "以",
+   "iou": 0.9581056466302368,
+   "olderPixels": 549,
+   "newPixels": 526
+  },
+  {
+   "id": "L08G10",
+   "char": "鸐",
+   "iou": 0.9707520891364902,
+   "olderPixels": 3590,
+   "newPixels": 3485
+  },
+  {
+   "id": "L08G11",
+   "char": "立",
+   "iou": 0.9861198738170347,
+   "olderPixels": 1585,
+   "newPixels": 1563
+  },
+  {
+   "id": "L08G12",
+   "char": "若",
+   "iou": 0.9849624060150376,
+   "olderPixels": 2261,
+   "newPixels": 2227
+  },
+  {
+   "id": "L08G13",
+   "char": "將",
+   "iou": 0.976621085134539,
+   "olderPixels": 2267,
+   "newPixels": 2214
+  },
+  {
+   "id": "L08G14",
+   "char": "飛",
+   "iou": 0.9691813804173355,
+   "olderPixels": 3115,
+   "newPixels": 3019
+  },
+  {
+   "id": "L08G15",
+   "char": "飛",
+   "iou": 0.9620056057303021,
+   "olderPixels": 3211,
+   "newPixels": 3089
+  },
+  {
+   "id": "L08G16",
+   "char": "而",
+   "iou": 0.9910354101299865,
+   "olderPixels": 2231,
+   "newPixels": 2211
+  },
+  {
+   "id": "L08G17",
+   "char": "未",
+   "iou": 0.9868827160493827,
+   "olderPixels": 2579,
+   "newPixels": 2571
+  },
+  {
+   "id": "L08G18",
+   "char": "翔",
+   "iou": 0.9675213675213675,
+   "olderPixels": 3510,
+   "newPixels": 3396
+  },
+  {
+   "id": "L08G19",
+   "char": "踐",
+   "iou": 0.9721500185666543,
+   "olderPixels": 2693,
+   "newPixels": 2618
+  },
+  {
+   "id": "L09G01",
+   "char": "椒",
+   "iou": 0.9835943325876212,
+   "olderPixels": 2682,
+   "newPixels": 2638
+  },
+  {
+   "id": "L09G02",
+   "char": "塗",
+   "iou": 0.9785690735245631,
+   "olderPixels": 3025,
+   "newPixels": 2976
+  },
+  {
+   "id": "L09G03",
+   "char": "之",
+   "iou": 0.9933073061907418,
+   "olderPixels": 1793,
+   "newPixels": 1781
+  },
+  {
+   "id": "L09G04",
+   "char": "郁",
+   "iou": 0.9875409836065574,
+   "olderPixels": 3050,
+   "newPixels": 3012
+  },
+  {
+   "id": "L09G05",
+   "char": "烈",
+   "iou": 0.9851083032490975,
+   "olderPixels": 2216,
+   "newPixels": 2183
+  },
+  {
+   "id": "L09G06",
+   "char": "兮",
+   "iou": 0.9860690490611751,
+   "olderPixels": 1651,
+   "newPixels": 1628
+  },
+  {
+   "id": "L09G07",
+   "char": "步",
+   "iou": 0.9677891654465594,
+   "olderPixels": 2049,
+   "newPixels": 1983
+  },
+  {
+   "id": "L09G08",
+   "char": "衡",
+   "iou": 0.965611685940353,
+   "olderPixels": 3246,
+   "newPixels": 3213
+  },
+  {
+   "id": "L09G09",
+   "char": "薄",
+   "iou": 0.9594475462826917,
+   "olderPixels": 3403,
+   "newPixels": 3265
+  },
+  {
+   "id": "L09G10",
+   "char": "而",
+   "iou": 0.963023161316538,
+   "olderPixels": 2460,
+   "newPixels": 2371
+  },
+  {
+   "id": "L09G11",
+   "char": "流",
+   "iou": 0.972193614830072,
+   "olderPixels": 1942,
+   "newPixels": 1888
+  },
+  {
+   "id": "L09G12",
+   "char": "芳",
+   "iou": 0.9840654608096469,
+   "olderPixels": 2321,
+   "newPixels": 2286
+  },
+  {
+   "id": "L09G13",
+   "char": "超",
+   "iou": 0.9830999517141478,
+   "olderPixels": 2071,
+   "newPixels": 2036
+  },
+  {
+   "id": "L09G14",
+   "char": "長",
+   "iou": 0.9625787328640237,
+   "olderPixels": 2660,
+   "newPixels": 2637
+  },
+  {
+   "id": "L09G15",
+   "char": "吟",
+   "iou": 0.9432967032967033,
+   "olderPixels": 2195,
+   "newPixels": 2226
+  },
+  {
+   "id": "L09G16",
+   "char": "以",
+   "iou": 0.9782790309106099,
+   "olderPixels": 1197,
+   "newPixels": 1171
+  },
+  {
+   "id": "L09G17",
+   "char": "慕",
+   "iou": 0.9625801116394459,
+   "olderPixels": 4762,
+   "newPixels": 4731
+  },
+  {
+   "id": "L09G18",
+   "char": "遠",
+   "iou": 0.9768401015228426,
+   "olderPixels": 3152,
+   "newPixels": 3079
+  },
+  {
+   "id": "L09G19",
+   "char": "兮",
+   "iou": 0.9916617033948779,
+   "olderPixels": 1679,
+   "newPixels": 1665
+  },
+  {
+   "id": "L10G01",
+   "char": "聲",
+   "iou": 0.983499095840868,
+   "olderPixels": 4424,
+   "newPixels": 4351
+  },
+  {
+   "id": "L10G02",
+   "char": "哀",
+   "iou": 0.9515570934256056,
+   "olderPixels": 3345,
+   "newPixels": 3423
+  },
+  {
+   "id": "L10G03",
+   "char": "厲",
+   "iou": 0.9849488260084287,
+   "olderPixels": 3322,
+   "newPixels": 3272
+  },
+  {
+   "id": "L10G04",
+   "char": "而",
+   "iou": 0.9909173478655767,
+   "olderPixels": 2202,
+   "newPixels": 2182
+  },
+  {
+   "id": "L10G05",
+   "char": "彌",
+   "iou": 0.9800349388570002,
+   "olderPixels": 4007,
+   "newPixels": 3927
+  },
+  {
+   "id": "L10G06",
+   "char": "長",
+   "iou": 0.9680030840400925,
+   "olderPixels": 2539,
+   "newPixels": 2566
+  },
+  {
+   "id": "L10G07",
+   "char": "爾",
+   "iou": 0.9786096256684492,
+   "olderPixels": 2992,
+   "newPixels": 2928
+  },
+  {
+   "id": "L10G08",
+   "char": "迺",
+   "iou": 0.9725228975853455,
+   "olderPixels": 2369,
+   "newPixels": 2369
+  },
+  {
+   "id": "L10G09",
+   "char": "眾",
+   "iou": 0.8984615384615384,
+   "olderPixels": 2365,
+   "newPixels": 2571
+  },
+  {
+   "id": "L10G10",
+   "char": "靈",
+   "iou": 0.9732883021185139,
+   "olderPixels": 3219,
+   "newPixels": 3208
+  },
+  {
+   "id": "L10G11",
+   "char": "雜",
+   "iou": 0.9681355932203389,
+   "olderPixels": 2918,
+   "newPixels": 2888
+  },
+  {
+   "id": "L10G12",
+   "char": "遝",
+   "iou": 0.932478310071671,
+   "olderPixels": 2540,
+   "newPixels": 2583
+  },
+  {
+   "id": "L10G13",
+   "char": "命",
+   "iou": 0.9109617807643847,
+   "olderPixels": 2200,
+   "newPixels": 2350
+  },
+  {
+   "id": "L10G14",
+   "char": "儔",
+   "iou": 0.8793269230769231,
+   "olderPixels": 3717,
+   "newPixels": 4101
+  },
+  {
+   "id": "L10G15",
+   "char": "嘯",
+   "iou": 0.8906489524782831,
+   "olderPixels": 3578,
+   "newPixels": 3822
+  },
+  {
+   "id": "L10G16",
+   "char": "侶",
+   "iou": 0.9247699079631853,
+   "olderPixels": 2327,
+   "newPixels": 2483
+  },
+  {
+   "id": "L11G01",
+   "char": "戲",
+   "iou": 0.9702263779527559,
+   "olderPixels": 4003,
+   "newPixels": 4004
+  },
+  {
+   "id": "L11G02",
+   "char": "清",
+   "iou": 0.9849984040855411,
+   "olderPixels": 3132,
+   "newPixels": 3087
+  },
+  {
+   "id": "L11G03",
+   "char": "流",
+   "iou": 0.9814066289409863,
+   "olderPixels": 2474,
+   "newPixels": 2428
+  },
+  {
+   "id": "L11G04",
+   "char": "或",
+   "iou": 0.9838056680161943,
+   "olderPixels": 2962,
+   "newPixels": 2918
+  },
+  {
+   "id": "L11G05",
+   "char": "翔",
+   "iou": 0.9865735767991407,
+   "olderPixels": 3724,
+   "newPixels": 3674
+  },
+  {
+   "id": "L11G06",
+   "char": "神",
+   "iou": 0.9837971116590348,
+   "olderPixels": 2839,
+   "newPixels": 2793
+  },
+  {
+   "id": "L11G07",
+   "char": "渚",
+   "iou": 0.9821073558648111,
+   "olderPixels": 3017,
+   "newPixels": 2965
+  },
+  {
+   "id": "L11G08",
+   "char": "或",
+   "iou": 0.9647685374846374,
+   "olderPixels": 2440,
+   "newPixels": 2356
+  },
+  {
+   "id": "L11G09",
+   "char": "採",
+   "iou": 0.9321117452688495,
+   "olderPixels": 3154,
+   "newPixels": 3278
+  },
+  {
+   "id": "L11G10",
+   "char": "明",
+   "iou": 0.9863013698630136,
+   "olderPixels": 2774,
+   "newPixels": 2736
+  },
+  {
+   "id": "L11G11",
+   "char": "珠",
+   "iou": 0.9177409453652547,
+   "olderPixels": 3039,
+   "newPixels": 3209
+  },
+  {
+   "id": "L11G12",
+   "char": "或",
+   "iou": 0.9623676989415916,
+   "olderPixels": 2504,
+   "newPixels": 2502
+  },
+  {
+   "id": "L11G13",
+   "char": "拾",
+   "iou": 0.9337728498651483,
+   "olderPixels": 3158,
+   "newPixels": 3295
+  },
+  {
+   "id": "L11G14",
+   "char": "翠",
+   "iou": 0.9792587555253315,
+   "olderPixels": 2941,
+   "newPixels": 2880
+  },
+  {
+   "id": "L11G15",
+   "char": "羽",
+   "iou": 0.9882463563704749,
+   "olderPixels": 2127,
+   "newPixels": 2102
+  },
+  {
+   "id": "L11G16",
+   "char": "從",
+   "iou": 0.9648988935520794,
+   "olderPixels": 2573,
+   "newPixels": 2577
+  },
+  {
+   "id": "L11G17",
+   "char": "南",
+   "iou": 0.9843462246777164,
+   "olderPixels": 3258,
+   "newPixels": 3207
+  },
+  {
+   "id": "L11G18",
+   "char": "湘",
+   "iou": 0.9763418079096046,
+   "olderPixels": 2832,
+   "newPixels": 2765
+  },
+  {
+   "id": "L11G19",
+   "char": "之",
+   "iou": 0.9502852485737572,
+   "olderPixels": 1227,
+   "newPixels": 1166
+  },
+  {
+   "id": "L12G02",
+   "char": "姚",
+   "iou": 0.9830687830687831,
+   "olderPixels": 2834,
+   "newPixels": 2788
+  },
+  {
+   "id": "L12G03",
+   "char": "兮",
+   "iou": 0.9861317483902923,
+   "olderPixels": 2019,
+   "newPixels": 1991
+  },
+  {
+   "id": "L12G04",
+   "char": "攜",
+   "iou": 0.9822408782692928,
+   "olderPixels": 3097,
+   "newPixels": 3042
+  },
+  {
+   "id": "L12G05",
+   "char": "漢",
+   "iou": 0.9802426343154246,
+   "olderPixels": 2885,
+   "newPixels": 2828
+  },
+  {
+   "id": "L12G06",
+   "char": "濱",
+   "iou": 0.9769186381996537,
+   "olderPixels": 3466,
+   "newPixels": 3386
+  },
+  {
+   "id": "L12G07",
+   "char": "之",
+   "iou": 0.982976653696498,
+   "olderPixels": 2056,
+   "newPixels": 2021
+  },
+  {
+   "id": "L12G08",
+   "char": "遊",
+   "iou": 0.9699749791492911,
+   "olderPixels": 3597,
+   "newPixels": 3489
+  },
+  {
+   "id": "L12G09",
+   "char": "女",
+   "iou": 0.9911214953271028,
+   "olderPixels": 2140,
+   "newPixels": 2121
+  },
+  {
+   "id": "L12G10",
+   "char": "歎",
+   "iou": 0.9641615986099045,
+   "olderPixels": 4523,
+   "newPixels": 4520
+  },
+  {
+   "id": "L12G11",
+   "char": "匏",
+   "iou": 0.9550698239222829,
+   "olderPixels": 3198,
+   "newPixels": 3242
+  },
+  {
+   "id": "L12G12",
+   "char": "瓜",
+   "iou": 0.9510244877561219,
+   "olderPixels": 3846,
+   "newPixels": 3962
+  },
+  {
+   "id": "L12G13",
+   "char": "之",
+   "iou": 0.9649334945586457,
+   "olderPixels": 1610,
+   "newPixels": 1640
+  },
+  {
+   "id": "L12G15",
+   "char": "匹",
+   "iou": 0.9911412193850964,
+   "olderPixels": 1919,
+   "newPixels": 1902
+  },
+  {
+   "id": "L12G16",
+   "char": "兮",
+   "iou": 0.9864578925095218,
+   "olderPixels": 2363,
+   "newPixels": 2331
+  },
+  {
+   "id": "L12G17",
+   "char": "詠",
+   "iou": 0.8552301255230126,
+   "olderPixels": 3111,
+   "newPixels": 3540
+  },
+  {
+   "id": "L12G18",
+   "char": "牽",
+   "iou": 0.9784107946026986,
+   "olderPixels": 3335,
+   "newPixels": 3263
+  },
+  {
+   "id": "L12G19",
+   "char": "牛",
+   "iou": 0.9968782518210197,
+   "olderPixels": 1922,
+   "newPixels": 1916
+  },
+  {
+   "id": "L13G01",
+   "char": "之",
+   "iou": 0.9789817842129845,
+   "olderPixels": 2140,
+   "newPixels": 2097
+  },
+  {
+   "id": "L13G02",
+   "char": "獨",
+   "iou": 0.9845482028888143,
+   "olderPixels": 2977,
+   "newPixels": 2931
+  },
+  {
+   "id": "L13G03",
+   "char": "處",
+   "iou": 0.9791189931350115,
+   "olderPixels": 3495,
+   "newPixels": 3424
+  },
+  {
+   "id": "L13G04",
+   "char": "揚",
+   "iou": 0.9854791868344628,
+   "olderPixels": 3099,
+   "newPixels": 3054
+  },
+  {
+   "id": "L13G06",
+   "char": "袿",
+   "iou": 0.9800150829562594,
+   "olderPixels": 2652,
+   "newPixels": 2599
+  },
+  {
+   "id": "L13G07",
+   "char": "之",
+   "iou": 0.9886444286728177,
+   "olderPixels": 1409,
+   "newPixels": 1393
+  },
+  {
+   "id": "L13G09",
+   "char": "靡",
+   "iou": 0.9834735576923077,
+   "olderPixels": 3326,
+   "newPixels": 3275
+  },
+  {
+   "id": "L13G10",
+   "char": "兮",
+   "iou": 0.9881472239550843,
+   "olderPixels": 1603,
+   "newPixels": 1584
+  },
+  {
+   "id": "L13G11",
+   "char": "翳",
+   "iou": 0.9626796476587853,
+   "olderPixels": 4225,
+   "newPixels": 4242
+  },
+  {
+   "id": "L13G12",
+   "char": "脩",
+   "iou": 0.976599634369287,
+   "olderPixels": 2735,
+   "newPixels": 2671
+  },
+  {
+   "id": "L13G13",
+   "char": "袖",
+   "iou": 0.9809656453110492,
+   "olderPixels": 2153,
+   "newPixels": 2114
+  },
+  {
+   "id": "L13G14",
+   "char": "以",
+   "iou": 0.9825783972125436,
+   "olderPixels": 1435,
+   "newPixels": 1410
+  },
+  {
+   "id": "L13G15",
+   "char": "延",
+   "iou": 0.9874686716791979,
+   "olderPixels": 2394,
+   "newPixels": 2364
+  },
+  {
+   "id": "L13G16",
+   "char": "佇",
+   "iou": 0.9895038167938931,
+   "olderPixels": 2096,
+   "newPixels": 2074
+  },
+  {
+   "id": "L13G18",
+   "char": "迅",
+   "iou": 0.96474234792716,
+   "olderPixels": 2538,
+   "newPixels": 2533
+  },
+  {
+   "id": "L13G19",
+   "char": "飛",
+   "iou": 0.9728894989704873,
+   "olderPixels": 2914,
+   "newPixels": 2835
+  }
+ ]
+}

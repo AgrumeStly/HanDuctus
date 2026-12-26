@@ -1,0 +1,184 @@
+{
+  "reviewedLines": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "reviewedGlyphPositions": 74,
+  "visible": 68,
+  "method": "Compare inverted source rubbing, v1.2 editorial alpha and conservative candidate for every position. Only detached non-stroke texture fragments with visible source evidence. Seven global gaps untouched.",
+  "corrections": [
+    {
+      "id": "L11G08",
+      "op": "delete",
+      "polygon": [
+        [
+          425,
+          1059
+        ],
+        [
+          432,
+          1059
+        ],
+        [
+          432,
+          1064
+        ],
+        [
+          425,
+          1064
+        ]
+      ],
+      "componentBoundsInclusive": [
+        426,
+        1060,
+        431,
+        1063
+      ],
+      "seed": [
+        429,
+        1061
+      ],
+      "reason": "Detached central dot beneath the lower strokes is isolated diffuse stone texture in the original; not part of the 口 or the slant hook; source-confirmed."
+    },
+    {
+      "id": "L11G08",
+      "op": "delete",
+      "polygon": [
+        [
+          449,
+          1083
+        ],
+        [
+          465,
+          1083
+        ],
+        [
+          465,
+          1088
+        ],
+        [
+          449,
+          1088
+        ]
+      ],
+      "componentBoundsInclusive": [
+        450,
+        1084,
+        464,
+        1087
+      ],
+      "seed": [
+        457,
+        1085
+      ],
+      "reason": "Detached horizontal sliver under the slant hook is the upper edge of a large external stone-loss patch; remove only the previously segmented fragment, keep hook and top residual dot."
+    },
+    {
+      "id": "L12G08",
+      "op": "delete",
+      "polygon": [
+        [
+          217,
+          1032
+        ],
+        [
+          225,
+          1032
+        ],
+        [
+          225,
+          1037
+        ],
+        [
+          217,
+          1037
+        ]
+      ],
+      "componentBoundsInclusive": [
+        218,
+        1033,
+        224,
+        1036
+      ],
+      "seed": [
+        222,
+        1034
+      ],
+      "reason": "Tiny detached triangle below the walking-radical sweep is the tip of a large stone damage patch visibly continuing beneath the character; not an ink stroke."
+    },
+    {
+      "id": "L12G18",
+      "op": "delete",
+      "polygon": [
+        [
+          307,
+          2325
+        ],
+        [
+          315,
+          2325
+        ],
+        [
+          315,
+          2331
+        ],
+        [
+          307,
+          2331
+        ]
+      ],
+      "componentBoundsInclusive": [
+        308,
+        2326,
+        314,
+        2330
+      ],
+      "seed": [
+        310,
+        2328
+      ],
+      "reason": "Detached short thin fragment below far-right roof-tip is visibly a small cut from a much larger neighboring stone patch, disconnected from actual roof stroke; keep main tip."
+    },
+    {
+      "id": "L11G19",
+      "op": "delete",
+      "polygon": [
+        [
+          366,
+          2463
+        ],
+        [
+          375,
+          2463
+        ],
+        [
+          375,
+          2470
+        ],
+        [
+          366,
+          2470
+        ]
+      ],
+      "componentBoundsInclusive": [
+        367,
+        2464,
+        374,
+        2469
+      ],
+      "seed": [
+        370,
+        2467
+      ],
+      "reason": "Detached triangular left-side nib is part of an external stone smear visible continuing upward/left well outside the character. The genuine top residual dot is at x396–414, retain it."
+    }
+  ],
+  "retainedUncertainty": [
+    "L13G01 upper fragmented dot kept because source and earlier manual stroke review support it weakly; deleting based on generic shape alone risks removing genuine surviving ink.",
+    "L13G03 small right-side component retained because it coincides with prior reviewed hook endpoint.",
+    "L13G10 detached faint beginning of long horizontal kept; matches visible original low-contrast trace and prior route.",
+    "L10G10 tiny lower-left horizontal initiation retained."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "reviewedLines": [5,6],
+  "reviewedGlyphs": 38,
+  "coordinateSystem": "Original plate x,y in pixels; rect [left,top,rightExclusive,bottomExclusive], clear alpha only within rectangle before vectorization/re-render. Keep other contour and order untouched.",
+  "corrections": [
+    {"id":"L05G05","op":"delete","rect":[1306,598,1313,602],"reason":"為字第二折右側孤立灰斑，原拓局部斑駁且黑化後形成額外墨點；與任何已有筆路均不連續，距最近筆路5.5px，原遮罩孤立分量。"},
+    {"id":"L06G02","op":"delete","rect":[1179,193,1185,197],"reason":"交字頂橫右端下方獨立石花，不屬橫末，原拓中是斑駁小點且與本筆線條方向不合；保留頂橫本體與左下撇尖。"},
+    {"id":"L06G11","op":"delete","rect":[1156,1457,1164,1462],"reason":"狐字右部瓜形中空處獨立碎石斑，與已有豎、捺筆路均不相接；非內部提筆證據。保留左側路徑支持的上斷筆與各豎。"},
+    {"id":"L06G16","op":"delete","rect":[1135,2162,1143,2170],"reason":"以字左點下方額外孤立三角石斑，距近筆路13px，不在四筆的任何可辨輪廓上；原拓附近石花及斜裂明顯。"}
+  ],
+  "conservativeKeep": [
+    "L05G01 日上部微斷筆疑尖；L05G08 雙碎片與真橫筆同軸，保存。",
+    "L05G17 平捺起點斷片及上斜筆薄殘痕有原拓連續方向支持，不連接、不猜補。",
+    "L05G18 末點左上微痕可能原起鋒，不強刪；L05G19 欺右下剝蝕不補。",
+    "L06G07 長橫上方微點有像素弱連接，L06G12 點的上部細斷屑與原筆尖同軸，保守不刪。",
+    "L06G11 上方靠左的內豎孤片有舊筆路支持；不刪、不強連。",
+    "L05G07、L05G13、L05G14、L05G19 原拓殘損，沿用可辨部分，不添加推定字形。"
+  ],
+  "qa":"逐字對照反相拓片、既有透明蒙版、候選純黑與差值放大圖。38可見字位，原透明度≥120的像素僅L06G11少1個，未見實質筆形遺失。除以上四個孤立石斑不建議全面加強去噪。"
+}

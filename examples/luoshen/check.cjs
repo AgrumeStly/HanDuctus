@@ -25,7 +25,7 @@ async function test(){
       }))
       await page.route('**/yuban/index.json',route=>route.fulfill({json:{glyphs,image:png,alpha:png}}))
     }
-    await page.goto('http://127.0.0.1:8132/examples/luoshen/')
+    await page.goto((process.env.DEMO_URL||'http://127.0.0.1:8132/examples/luoshen/')+'?mode=rubbing')
     await page.waitForSelector('luoshen-player:not([hidden])')
     const report=await page.evaluate(async()=>{
       window.p=document.querySelector('luoshen-player')
@@ -71,11 +71,11 @@ async function test(){
       await page.click('#toggle')
       const t=await page.evaluate(()=>p.time)
       assert.ok(t>0)
-      await page.locator('#time').press('Home')
+      await page.locator('#seek').press('Home')
       assert.equal(await page.evaluate(()=>p.time),0)
     }
     await page.evaluate(()=>p.select(p.glyphs.find(g=>g.status==='可獨立提取'||g.status==='近似提取').id))
-    const [file]=await Promise.all([page.waitForEvent('download'),page.click('#save')])
+    const [file]=await Promise.all([page.waitForEvent('download'),page.click('#png')])
     assert.ok(file.suggestedFilename().endsWith('.png'))
     await page.setViewportSize({width:375,height:812})
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

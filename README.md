@@ -8,6 +8,8 @@ HanDuctus pairs historical Chinese calligraphy with animated readings of the sur
 
 **How does 之 change across a scroll?** Compare the [first](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L01G11) and [second](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L02G06) occurrences, or enter 之 in the transcript search to find all twenty forms above.
 
+**v1.3.0** · Both works share a viewer with source ink and black outlines. Compare the [rubbing](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=ink) and [clean contours](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=clean), or inspect the [114-stroke timing review](works/luoshen/yuban/timing-review/).
+
 ## Collection
 
 Two editions span 41 columns and 567 legible occurrences. Cancellations and gaps are counted separately.

@@ -1,0 +1,1497 @@
+[
+ {
+  "id": "L01G01",
+  "group": "AB",
+  "deleted": 8,
+  "reason": "Right of upper 口; separate tiny rubbing mark, no stroke.",
+  "proposal": {
+   "id": "L01G01",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    103,
+    62
+   ],
+   "seed_global": [
+    1891,
+    74
+   ],
+   "component_area": 8,
+   "bbox_local": [
+    103,
+    62,
+    107,
+    64
+   ],
+   "reason": "Right of upper 口; separate tiny rubbing mark, no stroke."
+  }
+ },
+ {
+  "id": "L01G02",
+  "group": "AB",
+  "deleted": 6,
+  "reason": "Detached debris outside left diagonal; original stroke edge clear.",
+  "proposal": {
+   "id": "L01G02",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    54,
+    70
+   ],
+   "seed_global": [
+    1842,
+    202
+   ],
+   "component_area": 6,
+   "bbox_local": [
+    52,
+    70,
+    56,
+    73
+   ],
+   "reason": "Detached debris outside left diagonal; original stroke edge clear."
+  }
+ },
+ {
+  "id": "L01G02",
+  "group": "AB",
+  "deleted": 13,
+  "reason": "Detached debris outside left diagonal.",
+  "proposal": {
+   "id": "L01G02",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    45,
+    82
+   ],
+   "seed_global": [
+    1833,
+    214
+   ],
+   "component_area": 12,
+   "bbox_local": [
+    43,
+    82,
+    47,
+    87
+   ],
+   "reason": "Detached debris outside left diagonal."
+  }
+ },
+ {
+  "id": "L01G02",
+  "group": "AB",
+  "deleted": 12,
+  "reason": "Detached debris outside left diagonal.",
+  "proposal": {
+   "id": "L01G02",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    40,
+    90
+   ],
+   "seed_global": [
+    1828,
+    222
+   ],
+   "component_area": 11,
+   "bbox_local": [
+    38,
+    90,
+    45,
+    94
+   ],
+   "reason": "Detached debris outside left diagonal."
+  }
+ },
+ {
+  "id": "L01G02",
+  "group": "AB",
+  "deleted": 19,
+  "reason": "Separated rubble below 工 horizontal; no corresponding stroke.",
+  "proposal": {
+   "id": "L01G02",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    92,
+    96
+   ],
+   "seed_global": [
+    1880,
+    228
+   ],
+   "component_area": 19,
+   "bbox_local": [
+    89,
+    96,
+    99,
+    100
+   ],
+   "reason": "Separated rubble below 工 horizontal; no corresponding stroke."
+  }
+ },
+ {
+  "id": "L01G09",
+  "group": "AB",
+  "deleted": 76,
+  "reason": "At top of crop, detached fragment of larger exterior stone visible above the red box, not part of 旗.",
+  "proposal": {
+   "id": "L01G09",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    71,
+    0
+   ],
+   "seed_global": [
+    1859,
+    1041
+   ],
+   "component_area": 76,
+   "bbox_local": [
+    71,
+    0,
+    92,
+    6
+   ],
+   "reason": "At top of crop, detached fragment of larger exterior stone visible above the red box, not part of 旗."
+  }
+ },
+ {
+  "id": "L01G09",
+  "group": "AB",
+  "deleted": 25,
+  "reason": "Detached small grain underneath lower true dots, matches large damaged stone area.",
+  "proposal": {
+   "id": "L01G09",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    99,
+    114
+   ],
+   "seed_global": [
+    1887,
+    1155
+   ],
+   "component_area": 25,
+   "bbox_local": [
+    98,
+    114,
+    105,
+    119
+   ],
+   "reason": "Detached small grain underneath lower true dots, matches large damaged stone area."
+  }
+ },
+ {
+  "id": "L01G16",
+  "group": "AB",
+  "deleted": 14,
+  "reason": "Tiny separate artifact below right end of long horizontal.",
+  "proposal": {
+   "id": "L01G16",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    145,
+    78
+   ],
+   "seed_global": [
+    1933,
+    2055
+   ],
+   "component_area": 14,
+   "bbox_local": [
+    144,
+    78,
+    148,
+    83
+   ],
+   "reason": "Tiny separate artifact below right end of long horizontal."
+  }
+ },
+ {
+  "id": "L01G16",
+  "group": "AB",
+  "deleted": 8,
+  "reason": "Tiny separate artifact below right end of long horizontal.",
+  "proposal": {
+   "id": "L01G16",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    145,
+    84
+   ],
+   "seed_global": [
+    1933,
+    2061
+   ],
+   "component_area": 8,
+   "bbox_local": [
+    143,
+    84,
+    146,
+    88
+   ],
+   "reason": "Tiny separate artifact below right end of long horizontal."
+  }
+ },
+ {
+  "id": "L02G04",
+  "group": "AB",
+  "deleted": 13,
+  "reason": "Isolated exterior speck above right diagonal, no joining contour.",
+  "proposal": {
+   "id": "L02G04",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    115,
+    31
+   ],
+   "seed_global": [
+    1762,
+    364
+   ],
+   "component_area": 13,
+   "bbox_local": [
+    115,
+    31,
+    119,
+    36
+   ],
+   "reason": "Isolated exterior speck above right diagonal, no joining contour."
+  }
+ },
+ {
+  "id": "L02G07",
+  "group": "AB",
+  "deleted": 51,
+  "reason": "Detached piece of white stone to left of 其, visible large damage on original.",
+  "proposal": {
+   "id": "L02G07",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    34,
+    75
+   ],
+   "seed_global": [
+    1681,
+    789
+   ],
+   "component_area": 51,
+   "bbox_local": [
+    34,
+    75,
+    43,
+    82
+   ],
+   "reason": "Detached piece of white stone to left of 其, visible large damage on original."
+  }
+ },
+ {
+  "id": "L02G07",
+  "group": "AB",
+  "deleted": 7,
+  "reason": "Detached stone grains inside left exterior, above long lower horizontal.",
+  "proposal": {
+   "id": "L02G07",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    57,
+    77
+   ],
+   "seed_global": [
+    1704,
+    791
+   ],
+   "component_area": 7,
+   "bbox_local": [
+    57,
+    77,
+    60,
+    80
+   ],
+   "reason": "Detached stone grains inside left exterior, above long lower horizontal."
+  }
+ },
+ {
+  "id": "L02G07",
+  "group": "AB",
+  "deleted": 4,
+  "reason": "Detached stone grains inside left exterior above lower horizontal.",
+  "proposal": {
+   "id": "L02G07",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    61,
+    78
+   ],
+   "seed_global": [
+    1708,
+    792
+   ],
+   "component_area": 3,
+   "bbox_local": [
+    61,
+    78,
+    63,
+    80
+   ],
+   "reason": "Detached stone grains inside left exterior above lower horizontal."
+  }
+ },
+ {
+  "id": "L02G07",
+  "group": "AB",
+  "deleted": 17,
+  "reason": "Black stone fragment far left of lower horizontal.",
+  "proposal": {
+   "id": "L02G07",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    7,
+    97
+   ],
+   "seed_global": [
+    1654,
+    811
+   ],
+   "component_area": 17,
+   "bbox_local": [
+    6,
+    97,
+    9,
+    105
+   ],
+   "reason": "Black stone fragment far left of lower horizontal."
+  }
+ },
+ {
+  "id": "L02G11",
+  "group": "AB",
+  "deleted": 15,
+  "reason": "Tiny separate mark below and to right of hook, outside four strokes.",
+  "proposal": {
+   "id": "L02G11",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    135,
+    83
+   ],
+   "seed_global": [
+    1782,
+    1319
+   ],
+   "component_area": 15,
+   "bbox_local": [
+    133,
+    83,
+    138,
+    88
+   ],
+   "reason": "Tiny separate mark below and to right of hook, outside four strokes."
+  }
+ },
+ {
+  "id": "L02G17",
+  "group": "AB",
+  "deleted": 14,
+  "reason": "Stone grain below true four dots.",
+  "proposal": {
+   "id": "L02G17",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    100,
+    115
+   ],
+   "seed_global": [
+    1747,
+    2065
+   ],
+   "component_area": 14,
+   "bbox_local": [
+    100,
+    115,
+    104,
+    119
+   ],
+   "reason": "Stone grain below true four dots."
+  }
+ },
+ {
+  "id": "L02G17",
+  "group": "AB",
+  "deleted": 14,
+  "reason": "Stone grain below true four dots.",
+  "proposal": {
+   "id": "L02G17",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    108,
+    116
+   ],
+   "seed_global": [
+    1755,
+    2066
+   ],
+   "component_area": 14,
+   "bbox_local": [
+    107,
+    116,
+    113,
+    119
+   ],
+   "reason": "Stone grain below true four dots."
+  }
+ },
+ {
+  "id": "L02G18",
+  "group": "AB",
+  "deleted": 14,
+  "reason": "Small detached residue outside 良 left vertical, stone debris visible on source.",
+  "proposal": {
+   "id": "L02G18",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    47,
+    46
+   ],
+   "seed_global": [
+    1694,
+    2134
+   ],
+   "component_area": 14,
+   "bbox_local": [
+    47,
+    46,
+    52,
+    50
+   ],
+   "reason": "Small detached residue outside 良 left vertical, stone debris visible on source."
+  }
+ },
+ {
+  "id": "L02G18",
+  "group": "AB",
+  "deleted": 26,
+  "reason": "Stone debris outside left vertical, not a fifth stroke.",
+  "proposal": {
+   "id": "L02G18",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    45,
+    51
+   ],
+   "seed_global": [
+    1692,
+    2139
+   ],
+   "component_area": 26,
+   "bbox_local": [
+    45,
+    51,
+    49,
+    61
+   ],
+   "reason": "Stone debris outside left vertical, not a fifth stroke."
+  }
+ },
+ {
+  "id": "L03G08",
+  "group": "AB",
+  "deleted": 5,
+  "reason": "Source rubbing speck lower right of 辭 right vertical.",
+  "proposal": {
+   "id": "L03G08",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    115,
+    76
+   ],
+   "seed_global": [
+    1624,
+    934
+   ],
+   "component_area": 5,
+   "bbox_local": [
+    114,
+    76,
+    116,
+    79
+   ],
+   "reason": "Source rubbing speck lower right of 辭 right vertical."
+  }
+ },
+ {
+  "id": "L03G19",
+  "group": "AB",
+  "deleted": 22,
+  "reason": "Isolated upper-left chip from visible stone-damaged area beyond crop; no corresponding stroke.",
+  "proposal": {
+   "id": "L03G19",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    40,
+    9
+   ],
+   "seed_global": [
+    1549,
+    2274
+   ],
+   "component_area": 22,
+   "bbox_local": [
+    35,
+    9,
+    42,
+    16
+   ],
+   "reason": "Isolated upper-left chip from visible stone-damaged area beyond crop; no corresponding stroke."
+  }
+ },
+ {
+  "id": "L03G19",
+  "group": "AB",
+  "deleted": 13,
+  "reason": "Isolated tiny mark below center dot, stone texture not part of continuous stroke.",
+  "proposal": {
+   "id": "L03G19",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    75,
+    49
+   ],
+   "seed_global": [
+    1584,
+    2314
+   ],
+   "component_area": 13,
+   "bbox_local": [
+    75,
+    49,
+    79,
+    54
+   ],
+   "reason": "Isolated tiny mark below center dot, stone texture not part of continuous stroke."
+  }
+ },
+ {
+  "id": "L04G04",
+  "group": "AB",
+  "deleted": 39,
+  "reason": "Separate strip underneath long horizontal; rubbing stone debris, clear contour gap.",
+  "proposal": {
+   "id": "L04G04",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    81,
+    84
+   ],
+   "seed_global": [
+    1440,
+    495
+   ],
+   "component_area": 39,
+   "bbox_local": [
+    81,
+    84,
+    95,
+    87
+   ],
+   "reason": "Separate strip underneath long horizontal; rubbing stone debris, clear contour gap."
+  }
+ },
+ {
+  "id": "L04G18",
+  "group": "AB",
+  "deleted": 20,
+  "reason": "Debris off left of 禾; separate from diagonal stroke.",
+  "proposal": {
+   "id": "L04G18",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    31,
+    60
+   ],
+   "seed_global": [
+    1390,
+    2256
+   ],
+   "component_area": 20,
+   "bbox_local": [
+    30,
+    60,
+    35,
+    65
+   ],
+   "reason": "Debris off left of 禾; separate from diagonal stroke."
+  }
+ },
+ {
+  "id": "L04G18",
+  "group": "AB",
+  "deleted": 8,
+  "reason": "Tiny debris between left stone patch and actual left diagonal.",
+  "proposal": {
+   "id": "L04G18",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    50,
+    63
+   ],
+   "seed_global": [
+    1409,
+    2259
+   ],
+   "component_area": 8,
+   "bbox_local": [
+    50,
+    63,
+    55,
+    66
+   ],
+   "reason": "Tiny debris between left stone patch and actual left diagonal."
+  }
+ },
+ {
+  "id": "L04G18",
+  "group": "AB",
+  "deleted": 238,
+  "reason": "Large obvious detached damage patch from original plate, disconnected from 禾.",
+  "proposal": {
+   "id": "L04G18",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    39,
+    65
+   ],
+   "seed_global": [
+    1398,
+    2261
+   ],
+   "component_area": 238,
+   "bbox_local": [
+    30,
+    65,
+    47,
+    85
+   ],
+   "reason": "Large obvious detached damage patch from original plate, disconnected from 禾."
+  }
+ },
+ {
+  "id": "L04G19",
+  "group": "AB",
+  "deleted": 12,
+  "reason": "Detached spot to left of first horizontal, within stone damage, separate from real tip.",
+  "proposal": {
+   "id": "L04G19",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    63,
+    23
+   ],
+   "seed_global": [
+    1422,
+    2327
+   ],
+   "component_area": 12,
+   "bbox_local": [
+    63,
+    23,
+    67,
+    27
+   ],
+   "reason": "Detached spot to left of first horizontal, within stone damage, separate from real tip."
+  }
+ },
+ {
+  "id": "L04G19",
+  "group": "AB",
+  "deleted": 49,
+  "reason": "Detached stone debris left of first horizontal; genuine horizontal begins later.",
+  "proposal": {
+   "id": "L04G19",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    61,
+    27
+   ],
+   "seed_global": [
+    1420,
+    2331
+   ],
+   "component_area": 49,
+   "bbox_local": [
+    54,
+    27,
+    64,
+    38
+   ],
+   "reason": "Detached stone debris left of first horizontal; genuine horizontal begins later."
+  }
+ },
+ {
+  "id": "L04G19",
+  "group": "AB",
+  "deleted": 33,
+  "reason": "Disconnected patch left of vertical hook, corresponding to severe stone damage, no semantic stroke.",
+  "proposal": {
+   "id": "L04G19",
+   "action": "delete_component",
+   "threshold": 128,
+   "connectivity": 8,
+   "seed_local": [
+    78,
+    90
+   ],
+   "seed_global": [
+    1437,
+    2394
+   ],
+   "component_area": 33,
+   "bbox_local": [
+    78,
+    90,
+    83,
+    99
+   ],
+   "reason": "Disconnected patch left of vertical hook, corresponding to severe stone damage, no semantic stroke."
+  }
+ },
+ {
+  "id": "L05G05",
+  "group": "C",
+  "deleted": 14,
+  "reason": "為字第二折右側孤立灰斑，原拓局部斑駁且黑化後形成額外墨點；與任何已有筆路均不連續，距最近筆路5.5px，原遮罩孤立分量。",
+  "proposal": {
+   "id": "L05G05",
+   "op": "delete",
+   "rect": [
+    1306,
+    598,
+    1313,
+    602
+   ],
+   "reason": "為字第二折右側孤立灰斑，原拓局部斑駁且黑化後形成額外墨點；與任何已有筆路均不連續，距最近筆路5.5px，原遮罩孤立分量。"
+  }
+ },
+ {
+  "id": "L06G02",
+  "group": "C",
+  "deleted": 13,
+  "reason": "交字頂橫右端下方獨立石花，不屬橫末，原拓中是斑駁小點且與本筆線條方向不合；保留頂橫本體與左下撇尖。",
+  "proposal": {
+   "id": "L06G02",
+   "op": "delete",
+   "rect": [
+    1179,
+    193,
+    1185,
+    197
+   ],
+   "reason": "交字頂橫右端下方獨立石花，不屬橫末，原拓中是斑駁小點且與本筆線條方向不合；保留頂橫本體與左下撇尖。"
+  }
+ },
+ {
+  "id": "L06G11",
+  "group": "C",
+  "deleted": 9,
+  "reason": "狐字右部瓜形中空處獨立碎石斑，與已有豎、捺筆路均不相接；非內部提筆證據。保留左側路徑支持的上斷筆與各豎。",
+  "proposal": {
+   "id": "L06G11",
+   "op": "delete",
+   "rect": [
+    1156,
+    1457,
+    1164,
+    1462
+   ],
+   "reason": "狐字右部瓜形中空處獨立碎石斑，與已有豎、捺筆路均不相接；非內部提筆證據。保留左側路徑支持的上斷筆與各豎。"
+  }
+ },
+ {
+  "id": "L06G16",
+  "group": "C",
+  "deleted": 31,
+  "reason": "以字左點下方額外孤立三角石斑，距近筆路13px，不在四筆的任何可辨輪廓上；原拓附近石花及斜裂明顯。",
+  "proposal": {
+   "id": "L06G16",
+   "op": "delete",
+   "rect": [
+    1135,
+    2162,
+    1143,
+    2170
+   ],
+   "reason": "以字左點下方額外孤立三角石斑，距近筆路13px，不在四筆的任何可辨輪廓上；原拓附近石花及斜裂明顯。"
+  }
+ },
+ {
+  "id": "L07G08",
+  "group": "D",
+  "deleted": 4,
+  "reason": "足部撇捺之间独立微点，原拓对应灰斑，距书写路径外缘约5px；无主体相连。",
+  "proposal": {
+   "id": "L07G08",
+   "op": "delete",
+   "rect": [
+    977,
+    1057,
+    982,
+    1060
+   ],
+   "polygon": [
+    [
+     977,
+     1057
+    ],
+    [
+     982,
+     1057
+    ],
+    [
+     982,
+     1060
+    ],
+    [
+     977,
+     1060
+    ]
+   ],
+   "reason": "足部撇捺之间独立微点，原拓对应灰斑，距书写路径外缘约5px；无主体相连。"
+  }
+ },
+ {
+  "id": "L07G19",
+  "group": "D",
+  "deleted": 7,
+  "reason": "離字左顶上方独立小颗粒，距现有点横路径很远，与主体之间有明确空白；字顶主形不动。",
+  "proposal": {
+   "id": "L07G19",
+   "op": "delete",
+   "rect": [
+    987,
+    2449,
+    990,
+    2451
+   ],
+   "polygon": [
+    [
+     987,
+     2449
+    ],
+    [
+     990,
+     2449
+    ],
+    [
+     990,
+     2451
+    ],
+    [
+     987,
+     2451
+    ]
+   ],
+   "reason": "離字左顶上方独立小颗粒，距现有点横路径很远，与主体之间有明确空白；字顶主形不动。"
+  }
+ },
+ {
+  "id": "L08G14",
+  "group": "D",
+  "deleted": 10,
+  "reason": "首飛上横与左竖撇之间孤散石花，原拓不构成两笔相连；保留竖撇锋端。",
+  "proposal": {
+   "id": "L08G14",
+   "op": "delete",
+   "rect": [
+    819,
+    1811,
+    823,
+    1817
+   ],
+   "polygon": [
+    [
+     819,
+     1811
+    ],
+    [
+     823,
+     1811
+    ],
+    [
+     823,
+     1817
+    ],
+    [
+     819,
+     1817
+    ]
+   ],
+   "reason": "首飛上横与左竖撇之间孤散石花，原拓不构成两笔相连；保留竖撇锋端。"
+  }
+ },
+ {
+  "id": "L08G15",
+  "group": "D",
+  "deleted": 13,
+  "reason": "次飛两竖之间下部独立石花，无字形或轨迹支持；两竖与左下磨蚀笔身保留。",
+  "proposal": {
+   "id": "L08G15",
+   "op": "delete",
+   "rect": [
+    827,
+    2024,
+    831,
+    2030
+   ],
+   "polygon": [
+    [
+     827,
+     2024
+    ],
+    [
+     831,
+     2024
+    ],
+    [
+     831,
+     2030
+    ],
+    [
+     827,
+     2030
+    ]
+   ],
+   "reason": "次飛两竖之间下部独立石花，无字形或轨迹支持；两竖与左下磨蚀笔身保留。"
+  }
+ },
+ {
+  "id": "L09G08",
+  "group": "D",
+  "deleted": 12,
+  "reason": "衡字中部撇尾下方独立纵向石花，与撇尾方向不连贯；原撇尾保留。",
+  "proposal": {
+   "id": "L09G08",
+   "op": "delete",
+   "rect": [
+    698,
+    1049,
+    702,
+    1056
+   ],
+   "polygon": [
+    [
+     698,
+     1049
+    ],
+    [
+     702,
+     1049
+    ],
+    [
+     702,
+     1056
+    ],
+    [
+     698,
+     1056
+    ]
+   ],
+   "reason": "衡字中部撇尾下方独立纵向石花，与撇尾方向不连贯；原撇尾保留。"
+  }
+ },
+ {
+  "id": "L09G09",
+  "group": "D",
+  "deleted": 10,
+  "reason": "薄字左上草头外独立颗粒，远离笔路，无合理字形依据。",
+  "proposal": {
+   "id": "L09G09",
+   "op": "delete",
+   "rect": [
+    657,
+    1110,
+    662,
+    1115
+   ],
+   "polygon": [
+    [
+     657,
+     1110
+    ],
+    [
+     662,
+     1110
+    ],
+    [
+     662,
+     1115
+    ],
+    [
+     657,
+     1115
+    ]
+   ],
+   "reason": "薄字左上草头外独立颗粒，远离笔路，无合理字形依据。"
+  }
+ },
+ {
+  "id": "L09G09",
+  "group": "D",
+  "deleted": 25,
+  "reason": "薄字水旁左侧独立小圆石花，非三点水路径，保留右侧真正水点。",
+  "proposal": {
+   "id": "L09G09",
+   "op": "delete",
+   "rect": [
+    653,
+    1165,
+    659,
+    1174
+   ],
+   "polygon": [
+    [
+     653,
+     1165
+    ],
+    [
+     659,
+     1165
+    ],
+    [
+     659,
+     1174
+    ],
+    [
+     653,
+     1174
+    ]
+   ],
+   "reason": "薄字水旁左侧独立小圆石花，非三点水路径，保留右侧真正水点。"
+  }
+ },
+ {
+  "id": "L09G09",
+  "group": "D",
+  "deleted": 9,
+  "reason": "薄字水旁下方独立斑点，主笔与此点间原拓呈明显空白。",
+  "proposal": {
+   "id": "L09G09",
+   "op": "delete",
+   "rect": [
+    663,
+    1186,
+    667,
+    1192
+   ],
+   "polygon": [
+    [
+     663,
+     1186
+    ],
+    [
+     667,
+     1186
+    ],
+    [
+     667,
+     1192
+    ],
+    [
+     663,
+     1192
+    ]
+   ],
+   "reason": "薄字水旁下方独立斑点，主笔与此点间原拓呈明显空白。"
+  }
+ },
+ {
+  "id": "L09G10",
+  "group": "D",
+  "deleted": 8,
+  "reason": "而字首横上方右侧孤立石点，距横枝约12px，不构成笔划。",
+  "proposal": {
+   "id": "L09G10",
+   "op": "delete",
+   "rect": [
+    714,
+    1263,
+    719,
+    1267
+   ],
+   "polygon": [
+    [
+     714,
+     1263
+    ],
+    [
+     719,
+     1263
+    ],
+    [
+     719,
+     1267
+    ],
+    [
+     714,
+     1267
+    ]
+   ],
+   "reason": "而字首横上方右侧孤立石点，距横枝约12px，不构成笔划。"
+  }
+ },
+ {
+  "id": "L09G10",
+  "group": "D",
+  "deleted": 23,
+  "reason": "而字首横左上方孤立石点；不与任何笔画相连。",
+  "proposal": {
+   "id": "L09G10",
+   "op": "delete",
+   "rect": [
+    694,
+    1268,
+    702,
+    1274
+   ],
+   "polygon": [
+    [
+     694,
+     1268
+    ],
+    [
+     702,
+     1268
+    ],
+    [
+     702,
+     1274
+    ],
+    [
+     694,
+     1274
+    ]
+   ],
+   "reason": "而字首横左上方孤立石点；不与任何笔画相连。"
+  }
+ },
+ {
+  "id": "L09G18",
+  "group": "D",
+  "deleted": 12,
+  "reason": "遠字两横间左侧脱离主笔灰点，原拓色淡且圆，去除不触横笔边。",
+  "proposal": {
+   "id": "L09G18",
+   "op": "delete",
+   "rect": [
+    677,
+    2329,
+    684,
+    2333
+   ],
+   "polygon": [
+    [
+     677,
+     2329
+    ],
+    [
+     684,
+     2329
+    ],
+    [
+     684,
+     2333
+    ],
+    [
+     677,
+     2333
+    ]
+   ],
+   "reason": "遠字两横间左侧脱离主笔灰点，原拓色淡且圆，去除不触横笔边。"
+  }
+ },
+ {
+  "id": "L09G18",
+  "group": "D",
+  "deleted": 15,
+  "reason": "遠字走之旁与中部主笔之间孤立斑点，方向与路径均无关系。",
+  "proposal": {
+   "id": "L09G18",
+   "op": "delete",
+   "rect": [
+    671,
+    2368,
+    678,
+    2373
+   ],
+   "polygon": [
+    [
+     671,
+     2368
+    ],
+    [
+     678,
+     2368
+    ],
+    [
+     678,
+     2373
+    ],
+    [
+     671,
+     2373
+    ]
+   ],
+   "reason": "遠字走之旁与中部主笔之间孤立斑点，方向与路径均无关系。"
+  }
+ },
+ {
+  "id": "L11G08",
+  "group": "EF",
+  "deleted": 17,
+  "reason": "Detached central dot beneath the lower strokes is isolated diffuse stone texture in the original; not part of the 口 or the slant hook; source-confirmed.",
+  "proposal": {
+   "id": "L11G08",
+   "op": "delete",
+   "polygon": [
+    [
+     425,
+     1059
+    ],
+    [
+     432,
+     1059
+    ],
+    [
+     432,
+     1064
+    ],
+    [
+     425,
+     1064
+    ]
+   ],
+   "componentBoundsInclusive": [
+    426,
+    1060,
+    431,
+    1063
+   ],
+   "seed": [
+    429,
+    1061
+   ],
+   "reason": "Detached central dot beneath the lower strokes is isolated diffuse stone texture in the original; not part of the 口 or the slant hook; source-confirmed."
+  }
+ },
+ {
+  "id": "L11G08",
+  "group": "EF",
+  "deleted": 24,
+  "reason": "Detached horizontal sliver under the slant hook is the upper edge of a large external stone-loss patch; remove only the previously segmented fragment, keep hook and top residual dot.",
+  "proposal": {
+   "id": "L11G08",
+   "op": "delete",
+   "polygon": [
+    [
+     449,
+     1083
+    ],
+    [
+     465,
+     1083
+    ],
+    [
+     465,
+     1088
+    ],
+    [
+     449,
+     1088
+    ]
+   ],
+   "componentBoundsInclusive": [
+    450,
+    1084,
+    464,
+    1087
+   ],
+   "seed": [
+    457,
+    1085
+   ],
+   "reason": "Detached horizontal sliver under the slant hook is the upper edge of a large external stone-loss patch; remove only the previously segmented fragment, keep hook and top residual dot."
+  }
+ },
+ {
+  "id": "L11G19",
+  "group": "EF",
+  "deleted": 32,
+  "reason": "Detached triangular left-side nib is part of an external stone smear visible continuing upward/left well outside the character. The genuine top residual dot is at x396–414, retain it.",
+  "proposal": {
+   "id": "L11G19",
+   "op": "delete",
+   "polygon": [
+    [
+     366,
+     2463
+    ],
+    [
+     375,
+     2463
+    ],
+    [
+     375,
+     2470
+    ],
+    [
+     366,
+     2470
+    ]
+   ],
+   "componentBoundsInclusive": [
+    367,
+    2464,
+    374,
+    2469
+   ],
+   "seed": [
+    370,
+    2467
+   ],
+   "reason": "Detached triangular left-side nib is part of an external stone smear visible continuing upward/left well outside the character. The genuine top residual dot is at x396–414, retain it."
+  }
+ },
+ {
+  "id": "L12G08",
+  "group": "EF",
+  "deleted": 18,
+  "reason": "Tiny detached triangle below the walking-radical sweep is the tip of a large stone damage patch visibly continuing beneath the character; not an ink stroke.",
+  "proposal": {
+   "id": "L12G08",
+   "op": "delete",
+   "polygon": [
+    [
+     217,
+     1032
+    ],
+    [
+     225,
+     1032
+    ],
+    [
+     225,
+     1037
+    ],
+    [
+     217,
+     1037
+    ]
+   ],
+   "componentBoundsInclusive": [
+    218,
+    1033,
+    224,
+    1036
+   ],
+   "seed": [
+    222,
+    1034
+   ],
+   "reason": "Tiny detached triangle below the walking-radical sweep is the tip of a large stone damage patch visibly continuing beneath the character; not an ink stroke."
+  }
+ },
+ {
+  "id": "L12G18",
+  "group": "EF",
+  "deleted": 14,
+  "reason": "Detached short thin fragment below far-right roof-tip is visibly a small cut from a much larger neighboring stone patch, disconnected from actual roof stroke; keep main tip.",
+  "proposal": {
+   "id": "L12G18",
+   "op": "delete",
+   "polygon": [
+    [
+     307,
+     2325
+    ],
+    [
+     315,
+     2325
+    ],
+    [
+     315,
+     2331
+    ],
+    [
+     307,
+     2331
+    ]
+   ],
+   "componentBoundsInclusive": [
+    308,
+    2326,
+    314,
+    2330
+   ],
+   "seed": [
+    310,
+    2328
+   ],
+   "reason": "Detached short thin fragment below far-right roof-tip is visibly a small cut from a much larger neighboring stone patch, disconnected from actual roof stroke; keep main tip."
+  }
+ }
+]

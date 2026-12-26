@@ -1,0 +1,13 @@
+{
+  "baselineCommit": "f2cf67077cca02bf0403b20f3b7c958d944c9f2a",
+  "files": {
+    "source/A006078.jpg": "1e772bafe42544636f29bd5116e466870120f19aaef14a2151b60ab7d5b2a1b8",
+    "source/README.md": "a942f4ac0c2fef0a1bfdafc8b3fed3c70e399afe9eab93c6e8ff12c98997dc42",
+    "source/alpha.png": "c69afd31f8e292d436fa1ea87079524260c33ef90c9808df054397f09adfd21a",
+    "source/index.json": "388952648b14b5c1605870ae154a8fe87f8da39bf61a23290cde8006f059b88b",
+    "source/plate.jpg": "1b5fecda4deddc639c659001d6b68e40a3c0012b5a29a71b23f70d30389cb4ce",
+    "source/review.tsv": "51826d2cf28430c9591197ae222e3c82697f70469cc5a3b807645145e820dcd5",
+    "source/source-notes.md": "57ca930f1cae2c67df890ea1a4b41e017421492751815871ed6439846e087258",
+    "source/source.json": "391a902d961caa4a38d22385ae7630c90b1c7d26e8ffcbba59f99d236d73c6d9"
+  }
+}

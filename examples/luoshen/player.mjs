@@ -1,6 +1,24 @@
+import {loadBlack,blackPlan,drawBlack} from './black.mjs'
 import {measure,schedule,render} from './strokes.mjs'
 import {studyStrip} from './study.mjs'
 const defaultBase = new URL('../../works/luoshen/yuban/', import.meta.url)
+const studyStyle=`<style id="studyStyle">
+#study[hidden]{display:none}
+#study{padding:10px 0;border-bottom:var(--line);font:14px/1.6 system-ui}
+#study header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#study strong{font-weight:600;color:var(--red)}
+#strip{display:flex;overflow-x:auto;gap:6px;padding:9px 0 5px;scrollbar-width:thin}
+#strip button{flex:none;min-width:82px;background:#fffefa;color:#42382e;padding:5px 6px;font-size:13px}
+#strip button:hover,#strip button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px var(--red);color:var(--red)}
+#strip canvas{width:74px;height:74px;margin:auto}
+#current{font-variant-numeric:tabular-nums}
+</style>`
+const studyPanel=`<div id="study" hidden>
+<header><strong id="studyTitle"></strong><span>點下方筆畫，從起筆重播至收筆。朱色標出當筆。</span></header>
+<div id="strip" role="group" aria-label="逐筆重播"></div></div>
+<div id="text"></div>`
+const lookupControls=`<input type="search" id="query" placeholder="查字或字碼" aria-label="查字或字碼">
+<label><input id="range" type="checkbox">選段</label>`
 const template=`
 <style>
 :host{display:block;--line:1px solid #c6c3b9;--red:#913823}
@@ -24,16 +42,8 @@ output{font-variant-numeric:tabular-nums}
 #text div{display:flex;flex-wrap:wrap;align-items:center}
 #state{color:var(--red)}
 @media(max-width:630px){.row{gap:5px;font-size:13px}button,select{padding:5px}#clock{width:100%}figcaption{font-size:12px}}
-#study[hidden]{display:none}
-#study{padding:10px 0;border-bottom:var(--line);font:14px/1.6 system-ui}
-#study header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#study strong{font-weight:600;color:var(--red)}
-#strip{display:flex;overflow-x:auto;gap:6px;padding:9px 0 5px;scrollbar-width:thin}
-#strip button{flex:none;min-width:82px;background:#fffefa;color:#42382e;padding:5px 6px;font-size:13px}
-#strip button:hover,#strip button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px var(--red);color:var(--red)}
-#strip canvas{width:74px;height:74px;margin:auto}
-#current{font-variant-numeric:tabular-nums}
 </style>
+${studyStyle}
 <section>
 <figure><figcaption>校正拓片 <span>點字定位</span></figcaption><canvas id="source"></canvas></figure>
 <figure><figcaption>推定筆路 <span id="current"></span></figcaption><canvas id="ink"></canvas></figure>
@@ -46,14 +56,10 @@ output{font-variant-numeric:tabular-nums}
 <input id="time" aria-label="時間" type="range" min="0" step="any"><output id="clock"></output>
 </div>
 <div class="row">
-<button id="all">全篇</button><input type="search" id="query" placeholder="查字或字碼" aria-label="查字或字碼">
-<label><input id="range" type="checkbox">選段</label>
+<button id="all">全篇</button>${lookupControls}
 <button id="save">單字 PNG</button><span id="state"></span>
 </div>
-<div id="study" hidden>
-<header><strong id="studyTitle"></strong><span>點下方筆畫，從起筆重播至收筆。朱色標出當筆。</span></header>
-<div id="strip" role="group" aria-label="逐筆重播"></div></div>
-<div id="text"></div>`
+${studyPanel}`
 
 class LuoshenPlayer extends HTMLElement{
   constructor(){
@@ -65,35 +71,48 @@ class LuoshenPlayer extends HTMLElement{
     this.ready??=this.init().catch(e=>{this.shadowRoot.textContent='載入失敗 · '+e.message;throw e})
   }
   disconnectedCallback(){this.pause()}
-  async init(){
-    const base=this.dataset.source || defaultBase
+  async loadEdition(base){
     this.repeatMark=this.edition ? this.edition.repeatMark : 'L05G09'
     const res=await fetch(new URL('index.json',base))
     if(!res.ok) throw Error('index.json '+res.status)
     const data=await res.json()
-    ;[this.image,this.alpha]=await Promise.all([data.image,data.alpha].map(async file=>{
+    const clean=new URL('.',base).pathname.endsWith('/clean/')
+    if(clean)await loadBlack(data,base)
+    const [image,alpha]=await Promise.all([data.image,data.alpha].map(async file=>{
       const img=new Image()
       img.crossOrigin='anonymous'
       img.src=new URL(file,base)
       await img.decode()
       return img
     }))
-    this.toOriginal=data.toOriginal
+    const toOriginal=data.toOriginal
     this.markLabel='重文號（'+(data.glyphs.find(g=>g.id===this.repeatMark)?.char??'')+'）'
     const counts=new Map()
-    this.glyphs=data.glyphs.map((g,i)=>{
+    const glyphs=data.glyphs.map((g,i)=>{
       counts.set(g.char,(counts.get(g.char)||0)+1)
       return {...measure(g),i,occurrence:counts.get(g.char)}
     })
-    this.shadowRoot.innerHTML=template
+    return {clean,image,alpha,toOriginal,glyphs}
+  }
+  async init(){
+    const base=this.dataset.source || new URL('clean/',defaultBase)
+    Object.assign(this,await this.loadEdition(base))
+    if(this.bindView)this.bindView(studyStyle+studyPanel+lookupControls)
+    else this.shadowRoot.innerHTML=template
     const $=this.$
-    const source=this.edition?.source
-    if(source)$('original').textContent='館藏原圖 '+source.accession+' ↗'
-    $('original').href=new URL(source?.imageRef || 'source/A006078.jpg',base)
+    if(!this.bindView){
+      if(this.clean){
+        $('current').parentNode.firstChild.textContent='原拓輪廓純黑 · 推定筆路 '
+        $('save').textContent='純黑字 PNG'
+      }
+      const source=this.edition?.source
+      if(source)$('original').textContent='館藏原圖 '+source.accession+' ↗'
+      $('original').href=new URL(this.clean?'source/A006078.jpg':source?.imageRef || 'source/A006078.jpg',base)
+      $('start').onclick=()=>{this.pause();this.seek(0)}
+    }
     this.ctx=$('ink').getContext('2d',{willReadFrequently:true})
     $('toggle').onclick=()=>this.frame?this.pause():this.play()
     $('time').oninput=()=>{this.pause();this.seek(+$('time').value)}
-    $('start').onclick=()=>{this.pause();this.seek(0)}
     $('end').onclick=()=>{this.pause();this.seek(this.duration)}
     $('save').onclick=()=>this.download()
     $('all').onclick=()=>{$('query').value='';this.list();this.select()}
@@ -155,7 +174,7 @@ class LuoshenPlayer extends HTMLElement{
     if(!this.anchor&&a===b&&a.review)state.textContent+=' · '+a.review+('　'+(a.strokeNote||a.note||''))
     if(this.selected.some(g=>g.char==='□'))state.textContent+=' · □ 缺位不可單獨提取'
     if(this.selected.some(g=>g.id===this.repeatMark))state.textContent+=' · 〻 '+this.markLabel
-    if(this.selected.some(g=>!g.edges.length&&g.char!=='□'))state.textContent+=' · 部分字僅顯示輪廓，筆路待核'
+    if(this.selected.some(g=>!g.strokes.length&&g.char!=='□'))state.textContent+=' · 部分字僅顯示輪廓，筆路待核'
     for(const button of this.$('text').querySelectorAll('button')){
       const i=+button.dataset.i
       button.setAttribute('aria-pressed',this.anchor?i===this.anchor.i:!this.whole&&i>=a.i&&i<=b.i)
@@ -197,9 +216,14 @@ class LuoshenPlayer extends HTMLElement{
     this.active=-1
     this.describe()
     this.seek(this.duration)
+    this.dispatchEvent(new Event('selectionchange'))
   }
   draw(g){
     const [x,y,w,h]=g.box
+    if(g.layers){
+      this.ctx.putImageData(drawBlack(g,blackPlan(g),g.duration,-1,this.ctx.getImageData(x-this.x,y-this.y,w,h)),x-this.x,y-this.y)
+      return
+    }
     this.ctx.drawImage(this.alpha,x,y,w,h,x-this.x,y-this.y,w,h)
   }
   seek(seconds,study=false){
@@ -214,16 +238,25 @@ class LuoshenPlayer extends HTMLElement{
         this.active=0
       }
       c.globalCompositeOperation='source-over'
+      if(this.under && this.active<n && this.active>0){
+        const [x,y]=this.selected[this.active].box
+        c.putImageData(this.under,x-this.x,y-this.y)
+      }
       for(let k=this.active;k<n;k++){
         const g=this.selected[k], [x,y,w,h]=g.box
-        c.clearRect(x-this.x,y-this.y,w,h)
+        if(!g.layers)c.clearRect(x-this.x,y-this.y,w,h)
         this.draw(g)
       }
       this.active=n
       this.plan=null
+      const next=this.selected[n]
+      this.under=next?.layers?c.getImageData(next.box[0]-this.x,next.box[1]-this.y,...next.box.slice(2)):null
     }
     const g=this.selected[n]
-    if(g && t>g.start && g.edges.length){
+    if(g?.layers){
+      this.plan??=this.studyPlan||blackPlan(g)
+      c.putImageData(drawBlack(g,this.plan,t-g.start,this.focusStroke,this.under),g.box[0]-this.x,g.box[1]-this.y)
+    }else if(g && t>g.start && g.edges.length){
       const [x,y,w,h]=g.box
       if(!this.plan){
         this.draw(g)
@@ -257,7 +290,8 @@ class LuoshenPlayer extends HTMLElement{
       }
     }
     this.$('time').value=t
-    this.$('clock').textContent=t.toFixed(2)+' / '+this.duration.toFixed(2)+' 秒'
+    const stamp=seconds=>new Date(seconds*1000).toISOString().slice(14,22)
+    this.$('clock').textContent=stamp(t)+' / '+stamp(this.duration)
     if(t===this.duration)this.pause()
   }
   playStroke(number){
@@ -295,10 +329,11 @@ class LuoshenPlayer extends HTMLElement{
     const g=this.selected[0], [x,y,w,h]=g.box
     const canvas=document.createElement('canvas')
     canvas.width=w;canvas.height=h
-    canvas.getContext('2d').drawImage(this.alpha,-x,-y)
+    if(g.layers)canvas.getContext('2d').putImageData(drawBlack(g,blackPlan(g),g.duration),0,0)
+    else canvas.getContext('2d').drawImage(this.alpha,-x,-y)
     const a=document.createElement('a')
     a.href=canvas.toDataURL()
-    a.download=[this.edition?.author??'王獻之',this.edition?.title??'洛神賦十三行',this.edition?[this.edition.source.collection,this.edition.source.identifier??this.edition.source.accession,'改変'].join('-'):'東京大学総合図書館所蔵-A006078-改変',g.id,g.char,g.status].join('-')+'.png'
+    a.download=[this.edition?.author??'王獻之',this.edition?.title??'洛神賦十三行',this.edition?[this.edition.source.collection,this.edition.source.identifier??this.edition.source.accession,'改変'].join('-'):'東京大学総合図書館所蔵-A006078-改変',g.id,g.char,this.clean?'原拓輪廓純黑':g.status].join('-')+'.png'
     a.click()
   }
 }

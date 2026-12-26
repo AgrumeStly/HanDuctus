@@ -1,3 +1,4 @@
+import {blackPlan,drawBlack} from './black.mjs'
 import {schedule} from './strokes.mjs'
 
 // A thumbnail is a view of the same event map used by the live canvas.
@@ -11,14 +12,24 @@ export function studyStrip(player,g){
   const source=document.createElement('canvas')
   source.width=w;source.height=h
   const ctx=source.getContext('2d')
-  ctx.drawImage(player.alpha,-x,-y)
-  const plan=schedule(g,ctx.getImageData(0,0,w,h))
+  if(g.layers)ctx.putImageData(drawBlack(g,blackPlan(g),g.duration),0,0)
+  else ctx.drawImage(player.alpha,-x,-y)
+  const composite=ctx.getImageData(0,0,w,h)
+  const plan=g.layers?blackPlan(g):schedule(g,composite)
   for(const [index,s] of g.strokes.entries()){
     const button=document.createElement('button')
     const c=document.createElement('canvas')
     c.width=w;c.height=h
     const tile=c.getContext('2d'),ink=tile.createImageData(w,h)
-    for(const e of plan.events){
+    if(g.layers){
+      for(let i=3;i<ink.data.length;i+=4)ink.data[i]=composite.data[i]*.116
+      const e=g.layers[index].events
+      const mask=new Uint8Array(w*h)
+      for(let k=0;k<e.length;k+=3){
+        mask[e[k]]=Math.max(mask[e[k]],e[k+2])
+        ink.data.set([153,43,21,mask[e[k]]],4*e[k])
+      }
+    }else for(const e of plan.events){
       const i=e.offset,active=e.owners.includes(index)
       ink.data[i-3]=active?153:30
       ink.data[i-2]=active?43:24
@@ -35,4 +46,3 @@ export function studyStrip(player,g){
   }
   return plan
 }
-

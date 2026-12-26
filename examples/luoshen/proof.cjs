@@ -1,13 +1,15 @@
 const {chromium}=require('playwright')
 const fs=require('node:fs')
+const prefix=process.argv.includes('--black')?'black-':''
+const url=process.env.DEMO_URL||'http://127.0.0.1:8132/examples/luoshen/'
 async function run(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
     const page=await browser.newPage({viewport:{width:1300,height:960}})
-    await page.goto('http://127.0.0.1:8132/examples/luoshen/')
+    await page.goto(url+(prefix?'':'?mode=rubbing'))
     await page.waitForSelector('luoshen-player:not([hidden])')
     await page.evaluate(async()=>{window.p=document.querySelector('luoshen-player');await p.ready})
-    await page.screenshot({path:__dirname+'/comparison.png',fullPage:true})
+    await page.screenshot({path:__dirname+'/'+prefix+'comparison.png',fullPage:true})
     for(const [id,rate] of [['L02G01',1],['L08G17',.25]]){
       const report=await page.evaluate(async({id,rate})=>{
         p.select(id)
@@ -38,7 +40,7 @@ async function run(){
       },{id,rate})
       const {image,...metrics}=report
       console.log(id,rate,metrics)
-      fs.writeFileSync(__dirname+'/'+id+'.png',Buffer.from(image.split(',')[1],'base64'))
+      fs.writeFileSync(__dirname+'/'+prefix+id+'.png',Buffer.from(image.split(',')[1],'base64'))
     }
   }finally{await browser.close()}
 }
