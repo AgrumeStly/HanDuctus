@@ -46,6 +46,58 @@
           "sha256": "bbc3d0fa080ec6eaa4435d51aecf897b4683dc741d49507f2467f556fa71ef2a"
         }
       ]
+    },
+    {
+      "workId": "luoshen",
+      "versionId": "yuban",
+      "title": "洛神賦十三行",
+      "edition": "東京大學總合圖書館 A006078 拓本",
+      "author": "王獻之",
+      "directory": "luoshen/yuban/",
+      "lines": 13,
+      "positions": 250,
+      "occurrences": 243,
+      "gaps": 7,
+      "segments": 2286,
+      "durationMs": 629182,
+      "status": "校訂中",
+      "files": [
+        {
+          "path": "source.json",
+          "bytes": 1779,
+          "sha256": "391a902d961caa4a38d22385ae7630c90b1c7d26e8ffcbba59f99d236d73c6d9"
+        },
+        {
+          "path": "source/A006078.jpg",
+          "bytes": 4618595,
+          "sha256": "1e772bafe42544636f29bd5116e466870120f19aaef14a2151b60ab7d5b2a1b8"
+        },
+        {
+          "path": "index.json",
+          "bytes": 1344256,
+          "sha256": "388952648b14b5c1605870ae154a8fe87f8da39bf61a23290cde8006f059b88b"
+        },
+        {
+          "path": "plate.jpg",
+          "bytes": 2355489,
+          "sha256": "1b5fecda4deddc639c659001d6b68e40a3c0012b5a29a71b23f70d30389cb4ce"
+        },
+        {
+          "path": "alpha.png",
+          "bytes": 1077821,
+          "sha256": "c69afd31f8e292d436fa1ea87079524260c33ef90c9808df054397f09adfd21a"
+        },
+        {
+          "path": "review.tsv",
+          "bytes": 39168,
+          "sha256": "51826d2cf28430c9591197ae222e3c82697f70469cc5a3b807645145e820dcd5"
+        },
+        {
+          "path": "strokes/strokes.tsv",
+          "bytes": 124211,
+          "sha256": "6dfa544ddaff6271a73ca8885cd1130c8ccfe06b6f2fcf00169a43d45f88232c"
+        }
+      ]
     }
   ]
 }

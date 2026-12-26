@@ -1,0 +1,33 @@
+{
+  "fictional": false,
+  "workId": "luoshen",
+  "versionId": "yuban",
+  "title": "洛神賦十三行",
+  "accession": "A00-6078",
+  "identifier": "A006078",
+  "register": "B7874",
+  "author": "王獻之",
+  "attribution": "依東京大學著錄列原書者。渡辺信舊藏，青洲文庫折帖裝一冊。館方未定刻拓年代，亦未指明玉版石系，yuban 僅為專案代號。",
+  "type": "石刻拓本",
+  "collection": "東京大学総合図書館",
+  "url": "https://da.dl.itc.u-tokyo.ac.jp/portal/assets/7307a4e9-674b-75ff-a2be-e4f991ce3a3f",
+  "imagePage": "https://da.dl.itc.u-tokyo.ac.jp/portal/assets/7307a4e9-674b-75ff-a2be-e4f991ce3a3f",
+  "manifest": "https://da.dl.itc.u-tokyo.ac.jp/portal/repo/iiif/7307a4e9-674b-75ff-a2be-e4f991ce3a3f/manifest",
+  "imageUrl": "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/asia2021/A006078/tiff/AA006078-00-0004_2.tif/full/max/0/default.jpg",
+  "imageRef": "source/A006078.jpg",
+  "imageSize": [
+    6060,
+    5618
+  ],
+  "imageSha256": "1e772bafe42544636f29bd5116e466870120f19aaef14a2151b60ab7d5b2a1b8",
+  "imageCredit": "『洛神賦十三行』（東京大学総合図書館所蔵）",
+  "imageRights": "館方條件相當於 CC BY 4.0。可免費複製、修改及商業利用，須明示所藏大學與圖書館。修改時須標明改動，不得使人誤認為館方製作或發布。",
+  "imageRightsUrl": "https://www.lib.u-tokyo.ac.jp/ja/library/contents/archives-top/reuse",
+  "derivativeCredit": "『洛神賦十三行』（東京大学総合図書館所蔵）を改変。漢跡譜據圖裁切、提取字形並推定顯現次序。",
+  "scope": "body",
+  "linesPerSheet": [
+    13
+  ],
+  "timing": "inferred",
+  "annotationRights": "標註與衍生資料未另行授權，未套用程式碼的 MIT 授權。"
+}
