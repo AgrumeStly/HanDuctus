@@ -1,6 +1,6 @@
 import {createServer} from 'node:http'
 import {createReadStream} from 'node:fs'
-import {stat} from 'node:fs/promises'
+import {stat,readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
@@ -18,6 +18,18 @@ export function serve(port=8130, start='/'){
     if(!type || !/^\/(index\.html|(?:assets|examples|works|player)\/(?:[\w-]+\/)*[\w.-]+)$/.test(path))return res.writeHead(404).end()
     const file=new URL(path.slice(1),root)
     try{
+      if(path==='/works/catalog.json'){
+        const local=new URL('works/local25/catalog.json',root)
+        const extra=await readFile(local,'utf8').catch(error=>{
+          if(error.code!=='ENOENT')throw error
+        })
+        if(extra){
+          const catalog=JSON.parse(await readFile(file,'utf8'))
+          catalog.works.push(...JSON.parse(extra).works)
+          const body=Buffer.from(JSON.stringify(catalog))
+          return res.writeHead(200,{'Content-Type':type,'Content-Length':body.length,'Cache-Control':'no-store'}).end(req.method==='HEAD'?undefined:body)
+        }
+      }
       const info=await stat(file)
       if(!info.isFile())return res.writeHead(404).end()
       res.writeHead(200,{'Content-Type':type,'Content-Length':info.size,'Cache-Control':'no-store'})

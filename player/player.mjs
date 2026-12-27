@@ -245,9 +245,10 @@ export class HanDuctus extends HTMLElement {
       this.offset = offset
       this.roll = this.engine.mount(this.canvas, manifest, load, (t, playing) => {
         const ms = offset+t
-        u.toggle.textContent = playing ? '暫停' : '播放'
+        u.toggle.textContent = (this.playback?.playing ?? playing) ? '暫停' : '播放'
         u.seek.value = ms
-        u.clock.textContent = stamp(ms) + ' / ' + stamp(Number(u.seek.max))
+        if(this.playback)this.playback.update()
+        else u.clock.textContent = stamp(ms) + ' / ' + stamp(Number(u.seek.max))
         // Keep the last active column highlighted during pauses and at completion.
         const active = steps.findLast(s => s.points[0][2] <= ms)
         for (const [i, row] of this.rows.entries())
@@ -300,7 +301,7 @@ export class HanDuctus extends HTMLElement {
   async setMode(mode) {
     if (mode !== 'ink' && !(mode === 'clean' && this.prepareClean)) throw Error('Display mode unavailable')
     if (mode === this.mode) return
-    const playing = this.roll.playing
+    const playing = this.playback?.playing ?? this.roll.playing
     const progress = this.roll.timeMs / this.roll.durationMs
     const split = this.ui.stage.classList.contains('split')
     this.mode = mode
@@ -354,9 +355,10 @@ export class HanDuctus extends HTMLElement {
     this.roll?.setRate(rate)
   }
   get timeMs() { return this.roll ? this.offset + this.roll.timeMs : null }
-  pause() { this.roll?.pause() }
+  pause() { this.playback?.pause(); this.roll?.pause() }
   async play() {
     if (!this.roll) throw Error('No timed ink for this selection')
+    if(this.playback)return this.playback.play()
     await this.roll.play()
   }
   async seek(ms) {

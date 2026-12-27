@@ -59,3 +59,14 @@
 @media(max-width:680px){
   .reader #stage.fit canvas{max-height:32vh}
 }
+.reader{min-width:0}
+.reader #stage.split figure{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.reader #stage.split figcaption{align-self:stretch}
+.reader #stage.split{row-gap:0}
+#text button.gap{color:#856f64;border:1px dotted #a38e79}
+#text button.gap[aria-pressed=true]{color:white}
+#note,#id{overflow-wrap:anywhere}
+#lines.album-lines{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+#lines.album-lines button{font:13px system-ui}
+#study #strip button{white-space:nowrap}
+@media(max-width:680px){.reader .tools{flex-direction:column;align-items:flex-start}}

@@ -8,7 +8,7 @@ HanDuctus pairs historical Chinese calligraphy with animated readings of the sur
 
 **How does 之 change across a scroll?** Compare the [first](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L01G11) and [second](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L02G06) occurrences, or enter 之 in the transcript search to find all twenty forms above.
 
-**v1.3.0** · Both works share a viewer with source ink and black outlines. Compare the [rubbing](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=ink) and [clean contours](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=clean), or inspect the [114-stroke timing review](works/luoshen/yuban/timing-review/).
+**v1.4.0** · A single reader and playback controller now supports 27 editions. The 25 additional refined editions (20,846 visible occurrences) are available in the [release data archive](https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.0). The online catalogue retains the two bundled editions; the complete collection runs locally after extracting the archive. The original two works share a viewer with source ink and black outlines. Compare the [rubbing](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=ink) and [clean contours](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=clean), or inspect the [114-stroke timing review](works/luoshen/yuban/timing-review/).
 
 ## Collection
 
@@ -36,6 +36,8 @@ node examples/serve.mjs
 ```
 
 The [developer guide](examples/README.md) covers embedding, edition links and adding data to the shared viewer.
+
+The local server reads the optional 25-edition data archive. [Download v1.4.0](https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.0), extract the archive at the repository root, and follow the [installation and rights guide](docs/release-1.4.md). The playback data is available separately, not committed to the source repository or covered by the MIT software licence.
 
 ## Citation and rights
 

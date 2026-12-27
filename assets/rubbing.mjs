@@ -1,7 +1,7 @@
 import {view} from '../player/view.mjs'
 
 // Bind the rubbing renderer to the same view as the manuscript renderer.
-export function bindRubbing(p,w,source,extras){
+export function bindPlate(p,extras){
   const root=p.shadowRoot
   root.innerHTML=view+extras
   const u=Object.fromEntries([...root.querySelectorAll('[id]')].map(el=>[el.id,el]))
@@ -15,7 +15,8 @@ export function bindRubbing(p,w,source,extras){
   const current=document.createElement('span')
   current.id='current'
   u.animation.querySelector('figcaption').append(current)
-  const aliases={ink,current,time:u.seek,save:u.png,state:u.note}
+  Object.assign(u,{inkCanvas:ink,source:plate,current})
+  const aliases={ink,current,get time(){return u.seek},save:u.png,state:u.note}
   p.$=id=>aliases[id]??root.getElementById(id)
   u.blank.hidden=true
   u.animation.hidden=false
@@ -23,19 +24,19 @@ export function bindRubbing(p,w,source,extras){
   u.seek.step='any'
   u.seek.setAttribute('aria-label','播放時間，秒')
   u.rate.replaceChildren(...[.25,.5,1,2,4].map(r=>new Option(r+'×',r,false,r===1)))
-  u.replay.onclick=()=>{p.pause();p.seek(0);p.play()}
   u.first.onchange=()=>p.select(u.first.value||undefined)
   u.last.onchange=()=>p.select(u.first.value,u.last.value||u.first.value)
   const lines=new Map()
   for(const g of p.glyphs){
-    const line=g.id.slice(0,3)
+    const line=g.id.replace(/G\d+$/,'')
     if(!lines.has(line))lines.set(line,[])
     lines.get(line).push(g.id)
     for(const el of [u.first,u.last])el.add(new Option(g.id+'　'+(g.id===p.repeatMark?'〻':g.char),g.id))
   }
   for(const [line,ids] of lines){
     const b=document.createElement('button')
-    b.textContent=line.slice(1)
+    b.textContent=line.replace(/^L/,'')
+    b.dataset.line=line
     b.onclick=()=>p.select(ids[0],ids.at(-1))
     u.lines.append(b)
   }
@@ -58,6 +59,11 @@ export function bindRubbing(p,w,source,extras){
     u.stage.classList.toggle('fit',u.zoom.value==='1')
     for(const pane of panes)pane.firstElementChild.style.width=Number(u.zoom.value)*100+'%'
   }
+  return {u,panes,current}
+}
+
+export function bindRubbing(p,w,source,extras){
+  const {u,panes,current}=bindPlate(p,extras)
   function sync(){
     const first=p.gap??p.selected[0],last=p.gap??p.selected.at(-1)
     u.first.value=p.whole?'':first.id
@@ -86,19 +92,7 @@ export function bindRubbing(p,w,source,extras){
     try{
       atlas??=await fetch(new URL(w.clean.directory+'glyphs.json',source)).then(r=>r.json())
       const {box,d}=atlas.glyphs[id]
-      if(!d)throw Error('無單字輪廓')
-      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
-      svg.setAttribute('xmlns',svg.namespaceURI)
-      svg.setAttribute('viewBox',box.join(' '))
-      const path=document.createElementNS(svg.namespaceURI,'path')
-      path.setAttribute('d',d)
-      path.setAttribute('fill-rule','evenodd')
-      svg.append(path)
-      const a=document.createElement('a')
-      a.download=[w.author,w.title,w.source.collection,w.source.accession,'改変',id].join('-')+'.svg'
-      a.href=URL.createObjectURL(new Blob([svg.outerHTML],{type:'image/svg+xml'}))
-      a.click()
-      setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+      saveOutline(w,id,box,d)
     }catch(e){u.error.textContent=e.message}
   }
   const cache=new Map([[p.clean,{clean:p.clean,image:p.image,alpha:p.alpha,glyphs:p.glyphs,toOriginal:p.toOriginal}]])
@@ -109,7 +103,7 @@ export function bindRubbing(p,w,source,extras){
     u.availability.textContent='載入中…'
     try{
       if(!cache.has(clean))cache.set(clean,await p.loadEdition(clean?new URL(w.clean.directory,source):source))
-      const playing=!!p.frame,progress=p.time/p.duration,focus=p.focusStroke
+      const playing=p.playback?.playing??!!p.frame,progress=p.time/p.duration,focus=p.focusStroke
       const ids=p.whole?[]:p.gap?[p.gap.id]:[p.selected[0].id,p.selected.at(-1).id]
       const zoom=u.zoom.value
       const {scrollLeft,scrollTop}=panes[1]
@@ -127,4 +121,20 @@ export function bindRubbing(p,w,source,extras){
       u.clean.disabled=u.ink.disabled=false
     }
   }
+}
+
+export function saveOutline(w,id,box,d){
+  if(!d)throw Error('無單字輪廓')
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('xmlns',svg.namespaceURI)
+  svg.setAttribute('viewBox',box.join(' '))
+  const path=document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',d)
+  path.setAttribute('fill-rule','evenodd')
+  svg.append(path)
+  const a=document.createElement('a')
+  a.download=[w.author,w.title,w.source.collection,w.source.accession,'改変',id].join('-')+'.svg'
+  a.href=URL.createObjectURL(new Blob([svg.outerHTML],{type:'image/svg+xml'}))
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }

@@ -46,7 +46,7 @@ function catalogue(works){
     <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜尋作品、書家或館藏" aria-label="搜尋作品、書家或館藏"></label></div>
     <div class="grid">${works.map((w,i)=>`
       <article>
-        <a href="${href(w)}"><div class="cover"><img src="${data(w,w.cover)}" style="object-position:${w.focus}" alt="${w.title}局部"></div>
+        <a href="${href(w)}"><div class="cover"><img loading="lazy" src="${data(w,w.cover)}" style="object-position:${w.focus}" alt="${w.title}局部"></div>
         <div class="caption"><small>圖版 ${number(i)}　／　${w.script}　·　${w.source.type}</small><span>${w.status}</span></div>
         <h3>${w.title}<b>↗</b></h3>
         <p>${w.author}　·　${w.edition}</p></a>
@@ -63,11 +63,11 @@ function catalogue(works){
     </section>`:''}
     <section id="about">
       <div><small>關於漢跡譜</small><h2>編纂凡例</h2>
-      <p>漢跡譜是中國歷代書法數位化開源計畫，現收錄 ${works.length} 個版本，共 ${works.reduce((n,w)=>n+w.lines,0)} 行、${total} 個可辨字次。塗墨、缺位另計。</p>
+      <p>漢跡譜是中國歷代書法數位化開源計畫，現收錄 ${works.length} 個版本，共 ${works.reduce((n,w)=>n+w.lines,0)} 行、${total} 個可見字位。缺位另計。${works.some(w=>w.format==='album')?'本機精修版含殘字與原作勾銷，圖版及衍生資料各依版本著錄。':''}</p>
       <a href="${repo}/blob/main/examples/README.md">開發者指南 ↗</a>　<a href="${repo}/blob/main/CITATION.cff">引用資料 ↗</a></div>
       <dl>
         <dt>底本</dt><dd>依收藏機構著錄，分記書家、版本、館藏號及圖版來源。摹者歸屬或刻拓年代有疑義時，於作品頁附記。</dd>
-        <dt>字次</dt><dd>同字重出，分別編號。字碼 L01G11 指第一行第十一個位置。於「釋文索引」查字，或勾選「選段」後依次點選首尾兩字。</dd>
+        <dt>字次</dt><dd>同字重出，分別編號。字碼 L01G11 指第一行第十一個位置。各冊依版本保留頁碼、欄位及字碼。於「釋文索引」查字，或勾選「選段」後依次點選首尾兩字。</dd>
         <dt>筆序</dt><dd>依圖版所見的筆畫、牽絲及交疊推定顯墨次序。播放節奏供對讀參考，書寫時的速度與力度無從確知。</dd>
       </dl>
     </section>`
@@ -101,11 +101,11 @@ function credit(w){
   return s.derivativeCredit || s.imageCredit
 }
 
-async function viewer(w,works,version){
+async function viewer(w,works,version,params){
   if(!w)throw Error('找不到此作品版本')
   const mode=['ink','rubbing'].includes(params.get('mode'))?'ink':'clean'
-  document.title=w.title+' · 漢跡譜'
-  main.innerHTML=`
+  const layout=document.createElement('div')
+  layout.innerHTML=`
     <div class="intro reader"><div><small><a href="${url('index.html#collection')}">作品目錄</a>　／　圖版 ${number(works.indexOf(w))}　·　${w.script}　·　${w.source.type}</small>
     <h1>${w.title}</h1><p>${w.author}　·　${w.edition}　<span>${w.lines} 行　${w.occurrences} 字次　·　${w.status}</span></p></div>
     <select aria-label="切換作品">${works.map(v=>`<option value="${href(v)}" ${v===w?'selected':''}>${v.author} · ${v.title}${works.some(other=>other!==v&&other.title===v.title)?' · '+v.edition:''}</option>`).join('')}</select></div>
@@ -123,15 +123,18 @@ async function viewer(w,works,version){
       <details><summary>圖版與衍生資料使用條件</summary><p>${w.source.imageRights} ${w.source.annotationRights}</p></details>
       <a href="${data(w,'source.json')}">來源記錄 ↗</a>　<a href="${data(w,'index.json')}">字次索引 ↗</a>
     </section>`
-  main.querySelector('select').onchange=e=>{
-    const target=new URL(e.target.value)
-    const ink=document.querySelector('#mount > *')?.shadowRoot?.getElementById('ink')
-    if(ink?.getAttribute('aria-pressed')==='true')target.searchParams.set('mode','ink')
-    location.assign(target)
-  }
+  const first=!main.querySelector('#mount')
+  if(first)main.replaceChildren(...layout.children)
   if(w.source.workId!==w.workId || w.source.versionId!==w.versionId)throw Error('來源版本與目錄不符')
   const {mount}=await import('./reader.mjs')
   await mount(document.querySelector('#mount'),w,params.get('from'),data(w,''),mode,params.get('to'))
+  if(!first){
+    for(const selector of ['.intro > div','.edition','#record']){
+      main.querySelector(selector).replaceWith(layout.querySelector(selector))
+    }
+    main.querySelector('.intro select').value=href(w)
+  }
+  document.title=w.title+' · 漢跡譜'
   if(location.hash==='#record')document.querySelector('#record').scrollIntoView()
 }
 
@@ -151,8 +154,42 @@ async function start(){
   const works=catalog.works
   const current=works.find(w=>w.workId===id&&(!params.has('version')||w.versionId===params.get('version')))
   await Promise.all((id?[current].filter(Boolean):works).map(async w=>w.source=await read(data(w,'source.json'))))
-  if(id)await viewer(current,works,catalog.version)
-  else catalogue(works)
+  if(!id)return catalogue(works)
+  await viewer(current,works,catalog.version,params)
+  const select=main.querySelector('.intro select')
+  let active=current
+  let queue=Promise.resolve()
+  function switchTo(target,push){
+    select.disabled=true
+    queue=queue.then(async()=>{
+      const q=target.searchParams
+      const next=works.find(w=>w.workId===q.get('work')&&(!q.has('version')||w.versionId===q.get('version')))
+      if(!next)throw Error('找不到此作品版本')
+      next.source??=await read(data(next,'source.json'))
+      await viewer(next,works,catalog.version,q)
+      active=next
+      if(push)history.pushState(null,'',target)
+    }).catch(error=>{
+      select.value=href(active)
+      main.querySelector('#mount').playback.player.ui.error.textContent=error.message
+    }).finally(()=>{select.disabled=false})
+  }
+  select.onchange=()=>{
+    const target=new URL(select.value)
+    if(main.querySelector('#mount').playback.player.ui.ink.getAttribute('aria-pressed')==='true'||
+      (active.format==='album'&&new URL(location.href).searchParams.get('mode')==='ink')){
+      target.searchParams.set('mode','ink')
+    }
+    switchTo(target,true)
+  }
+  window.addEventListener('popstate',()=>{
+    const target=new URL(location.href)
+    if((target.searchParams.get('work')||route)!==active.workId||
+       (target.searchParams.has('version')&&target.searchParams.get('version')!==active.versionId)){
+      if(!target.searchParams.has('work'))target.searchParams.set('work',route)
+      switchTo(target,false)
+    }
+  })
 }
 start().catch(error=>{
   const message=document.createElement('p')

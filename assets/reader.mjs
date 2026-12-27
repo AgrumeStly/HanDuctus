@@ -1,4 +1,7 @@
+import {Playback} from './playback.mjs'
+
 const formats={
+  album:['han-album',()=>import('./album.mjs')],
   scroll:['han-ductus',()=>import('../player/player.mjs')],
   rubbing:['luoshen-player',()=>import('../examples/luoshen/player.mjs')]
 }
@@ -61,7 +64,11 @@ function scrollIndex(p,root){
 
 export async function mount(container,w,from,source,mode="clean",to){
   const [tag,load]=formats[w.format]
-  container.textContent='正在載入圖版與筆路…'
+  const playback=container.playback??=new Playback()
+  const previous=playback.player
+  const split=previous?.ui.compare.getAttribute('aria-pressed')!=='false'
+  previous?.pause()
+  if(!previous)container.textContent='正在載入圖版與筆路…'
   await load()
   const p=document.createElement(tag)
   p.setAttribute('artist',w.author)
@@ -72,16 +79,26 @@ export async function mount(container,w,from,source,mode="clean",to){
   p.dataset.source=w.clean&&mode==='clean'?new URL(w.clean.directory,source).href:source
   if(from)p.setAttribute('from',from)
   const scroll=w.format==='scroll'
-  if(!scroll){
+  if(w.format==='rubbing'){
     const {bindRubbing}=await import('./rubbing.mjs')
     p.bindView=extras=>bindRubbing(p,w,source,extras)
   }
   p.hidden=true
   container.append(p)
-  await p.ready
+  try{await p.ready}catch(error){p.remove();throw error}
   const root=p.shadowRoot
   const get=id=>root.getElementById(id)
-  const panel=document.createElement('div')
+  const panel=container.panel??=document.createElement('div')
+  await new Promise(resolve=>{
+    const style=document.createElement('link')
+    style.rel='stylesheet'
+    style.href=new URL('./reader.css',import.meta.url)
+    style.onload=style.onerror=resolve
+    root.append(style)
+  })
+  previous?.observer?.disconnect()
+  previous?.remove()
+  playback.attach(p,scroll?1000:1)
   panel.className='reader'
   panel.innerHTML=`
     <div class="tools"><div class="samples"></div><div class="options"></div></div>
@@ -93,22 +110,19 @@ export async function mount(container,w,from,source,mode="clean",to){
     <div class="transcript"></div>`
   const slot=name=>panel.querySelector('.'+name)
   const move=(name,...nodes)=>slot(name).append(...nodes)
-  const style=document.createElement('link')
-  style.rel='stylesheet'
-  style.href=new URL('./reader.css',import.meta.url)
-  const styled=new Promise(resolve=>{style.onload=style.onerror=resolve})
-  root.append(style,panel)
-  // Keep native control bindings and canvas references for both data formats.
+  root.append(panel)
   move('samples',get('all'))
   for(const [id,char,stroke] of w.samples){
     const b=document.createElement('button')
     b.textContent=[char,stroke].filter(Boolean).join(' · ')
     b.title=id
-    b.onclick=()=>{
-      p.select(id)
-      const pass=stroke && p.lookup(id).strokes.find(s=>s.name===stroke)
-      if(pass)p.playStroke(pass.number)
-      else p.play()
+    b.onclick=async()=>{
+      try{
+        await p.select(id)
+        const pass=stroke && p.lookup(id).strokes.find(s=>s.name===stroke)
+        if(pass)await p.playStroke(pass.number)
+        else await p.play()
+      }catch(error){get('error').textContent=error.message}
     }
     move('samples',b)
   }
@@ -120,6 +134,7 @@ export async function mount(container,w,from,source,mode="clean",to){
   move('options',get('clean'),get('ink'),get('compare'),get('zoom'))
   move('plates',get('stage'))
   move('playback',get('transport'))
+  if(get('id'))move('info',get('id'))
   move('info',get('note'),get('error'),get('availability'),get('exports'))
   if(scroll){
     slot('lookup').insertAdjacentHTML('beforeend','<input type="search" id="query" placeholder="查字或字碼" aria-label="查字或字碼"><label><input type="checkbox" id="range">選段</label>')
@@ -131,6 +146,7 @@ export async function mount(container,w,from,source,mode="clean",to){
     move('transcript',get('text'))
   }
   move('lookup',get('first'),get('last'))
+  if(get('page'))move('lookup',get('page'),get('focus'))
   move('transcript',get('lines'),get('gaps'))
   const zoom=get('zoom')
   zoom.add(new Option('16×','16'))
@@ -151,12 +167,13 @@ export async function mount(container,w,from,source,mode="clean",to){
       p.focusArea()
     }
     p.addEventListener('selectionchange',focus)
-    new ResizeObserver(focus).observe(p)
+    p.observer=new ResizeObserver(focus)
+    p.observer.observe(p)
   }
   for(const el of root.children)if(!['STYLE','LINK'].includes(el.tagName)&&el!==panel)el.hidden=true
-  await styled
-  container.firstChild.remove()
+  if(!previous)container.firstChild.remove()
   p.hidden=false
+  if(!split&&!get('original').hidden)get('compare').click()
   if(scroll){
     p.focusArea()
     if(p.roll)await p.seek(+get('seek').max)

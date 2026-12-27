@@ -2,23 +2,7 @@ import {loadBlack,blackPlan,drawBlack} from './black.mjs'
 import {measure,schedule,render} from './strokes.mjs'
 import {studyStrip} from './study.mjs'
 const defaultBase = new URL('../../works/luoshen/yuban/', import.meta.url)
-const studyStyle=`<style id="studyStyle">
-#study[hidden]{display:none}
-#study{padding:10px 0;border-bottom:var(--line);font:14px/1.6 system-ui}
-#study header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#study strong{font-weight:600;color:var(--red)}
-#strip{display:flex;overflow-x:auto;gap:6px;padding:9px 0 5px;scrollbar-width:thin}
-#strip button{flex:none;min-width:82px;background:#fffefa;color:#42382e;padding:5px 6px;font-size:13px}
-#strip button:hover,#strip button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px var(--red);color:var(--red)}
-#strip canvas{width:74px;height:74px;margin:auto}
-#current{font-variant-numeric:tabular-nums}
-</style>`
-const studyPanel=`<div id="study" hidden>
-<header><strong id="studyTitle"></strong><span>點下方筆畫，從起筆重播至收筆。朱色標出當筆。</span></header>
-<div id="strip" role="group" aria-label="逐筆重播"></div></div>
-<div id="text"></div>`
-const lookupControls=`<input type="search" id="query" placeholder="查字或字碼" aria-label="查字或字碼">
-<label><input id="range" type="checkbox">選段</label>`
+import {studyStyle,studyPanel,lookupControls} from '../../player/study-view.mjs'
 const template=`
 <style>
 :host{display:block;--line:1px solid #c6c3b9;--red:#913823}
@@ -306,6 +290,7 @@ class LuoshenPlayer extends HTMLElement{
   }
   play(study=false){
     if(!study){this.stopAt=null;this.focusStroke=-1}
+    if(this.playback)return this.playback.play({study,stopAt:this.stopAt})
     if(this.frame)return
     if(this.time===this.duration)this.seek(0)
     let prev=performance.now()
@@ -320,6 +305,7 @@ class LuoshenPlayer extends HTMLElement{
     this.$('toggle').textContent='暫停'
   }
   pause(){
+    this.playback?.pause()
     cancelAnimationFrame(this.frame)
     this.frame=null
     if(this.$('toggle'))this.$('toggle').textContent='播放'

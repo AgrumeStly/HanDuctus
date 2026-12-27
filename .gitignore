@@ -3,4 +3,5 @@ __pycache__/
 *.py[cod]
 node_modules/
 .roll-check/
+/works/local25/
 *-check.png

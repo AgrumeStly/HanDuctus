@@ -5,6 +5,12 @@ import {createHash} from 'node:crypto'
 const root=new URL('../works/',import.meta.url)
 const json=async url=>JSON.parse(await readFile(url,'utf8'))
 const catalog=await json(new URL('catalog.json',root))
+if(process.argv.includes('--local25')){
+  const local=await json(new URL('local25/catalog.json',root))
+  assert.equal(local.works.length,25)
+  assert.equal(local.works.reduce((n,w)=>n+w.occurrences,0),20846)
+  catalog.works.push(...local.works)
+}
 const versions=new Set()
 for(const w of catalog.works){
   const key=w.workId+'/'+w.versionId
@@ -21,6 +27,24 @@ for(const w of catalog.works){
     assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,file.path)
   }
   const index=await json(new URL('index.json',dir))
+  if(w.format==='album'){
+    const rows=new Map(index.glyphs.map(g=>[g.id,g]))
+    const pages=new Set(index.pages.map(p=>p.id))
+    assert.equal(rows.size,index.glyphs.length)
+    assert.equal(index.glyphs.filter(g=>g.gap).length,w.gaps)
+    assert.equal(rows.size,w.gaps+w.occurrences)
+    const order=new Set(index.readingOrder)
+    assert.equal(order.size,index.readingOrder.length)
+    for(const id of order)assert(rows.has(id),key+' '+id)
+    for(const g of rows.values()){
+      assert(pages.has(g.page),key+' '+g.id)
+      if(!g.gap)assert(g.strokes>0 && g.duration>0,key+' '+g.id)
+    }
+    for(const [id,label] of w.samples)assert.equal(rows.get(id)?.char,label)
+    assert(index.revision.sourceEvidencePreserved)
+    console.log(key,w.occurrences,'visible,',w.gaps,'gaps,',w.files.length,'files OK')
+    continue
+  }
   assert(['scroll','rubbing'].includes(w.format))
   if(w.clean){
     const {directory,segments}=w.clean
