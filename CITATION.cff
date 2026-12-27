@@ -4,10 +4,10 @@ type: dataset
 title: "HanDuctus · 漢跡譜"
 authors:
   - name: "AgrumeStly"
-version: "1.4.0"
+version: "1.4.1"
 date-released: 2026-12-27
 repository-code: "https://github.com/AgrumeStly/HanDuctus"
-url: "https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.0"
+url: "https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.1"
 keywords:
   - Chinese calligraphy
   - digital humanities

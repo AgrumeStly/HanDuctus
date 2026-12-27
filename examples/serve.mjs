@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
   '.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png',
-  '.bin':'application/octet-stream','.gz':'application/gzip','.svg':'image/svg+xml'}
+  '.webp':'image/webp','.bin':'application/octet-stream','.gz':'application/gzip','.svg':'image/svg+xml'}
 export function serve(port=8130, start='/'){
   const root=new URL('../',import.meta.url)
   port=Number(process.argv[2]??port)
@@ -18,14 +18,18 @@ export function serve(port=8130, start='/'){
     if(!type || !/^\/(index\.html|(?:assets|examples|works|player)\/(?:[\w-]+\/)*[\w.-]+)$/.test(path))return res.writeHead(404).end()
     const file=new URL(path.slice(1),root)
     try{
-      if(path==='/works/catalog.json'){
+      if(path==='/works/catalog.json'&&!process.argv.includes('--web')){
         const local=new URL('works/local25/catalog.json',root)
         const extra=await readFile(local,'utf8').catch(error=>{
           if(error.code!=='ENOENT')throw error
         })
         if(extra){
           const catalog=JSON.parse(await readFile(file,'utf8'))
-          catalog.works.push(...JSON.parse(extra).works)
+          for(const w of JSON.parse(extra).works){
+            const i=catalog.works.findIndex(x=>x.workId===w.workId&&x.versionId===w.versionId)
+            if(i<0)catalog.works.push(w)
+            else catalog.works[i]=w
+          }
           const body=Buffer.from(JSON.stringify(catalog))
           return res.writeHead(200,{'Content-Type':type,'Content-Length':body.length,'Cache-Control':'no-store'}).end(req.method==='HEAD'?undefined:body)
         }

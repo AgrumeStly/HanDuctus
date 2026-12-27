@@ -63,7 +63,7 @@ function catalogue(works){
     </section>`:''}
     <section id="about">
       <div><small>關於漢跡譜</small><h2>編纂凡例</h2>
-      <p>漢跡譜是中國歷代書法數位化開源計畫，現收錄 ${works.length} 個版本，共 ${works.reduce((n,w)=>n+w.lines,0)} 行、${total} 個可見字位。缺位另計。${works.some(w=>w.format==='album')?'本機精修版含殘字與原作勾銷，圖版及衍生資料各依版本著錄。':''}</p>
+      <p>漢跡譜是中國歷代書法數位化開源計畫，現收錄 ${works.length} 個版本，共 ${works.reduce((n,w)=>n+w.lines,0)} 行、${total} 個可見字位。缺位另計。${works.some(w=>w.format==='album')?'精修版含殘字與原作勾銷，圖版及衍生資料各依版本著錄。':''}</p>
       <a href="${repo}/blob/main/examples/README.md">開發者指南 ↗</a>　<a href="${repo}/blob/main/CITATION.cff">引用資料 ↗</a></div>
       <dl>
         <dt>底本</dt><dd>依收藏機構著錄，分記書家、版本、館藏號及圖版來源。摹者歸屬或刻拓年代有疑義時，於作品頁附記。</dd>

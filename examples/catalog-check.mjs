@@ -9,7 +9,11 @@ if(process.argv.includes('--local25')){
   const local=await json(new URL('local25/catalog.json',root))
   assert.equal(local.works.length,25)
   assert.equal(local.works.reduce((n,w)=>n+w.occurrences,0),20846)
-  catalog.works.push(...local.works)
+  for(const w of local.works){
+            const i=catalog.works.findIndex(x=>x.workId===w.workId&&x.versionId===w.versionId)
+            if(i<0)catalog.works.push(w)
+            else catalog.works[i]=w
+          }
 }
 const versions=new Set()
 for(const w of catalog.works){

@@ -1,6 +1,6 @@
 # 漢跡譜 · HanDuctus
 
-**v1.4.0** · 27 部作品統一閱讀介面與播放控制器。新增 25 部精修版（20,846 個可見字位）可於 [GitHub Release](https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.0) 下載，解壓至專案根目錄後即可本機閱覽。[安裝及使用條件](docs/release-1.4.md)。線上目錄仍提供原有兩部；完整資料獨立發佈，不納入 Git 或 MIT 軟體授權。
+**v1.4.1** · [全部 27 部作品](https://agrumestly.github.io/HanDuctus/#collection)均可直接線上播放。可試讀[多寶塔碑](https://agrumestly.github.io/HanDuctus/?work=duobao&from=P01R1G01)及[道因法師碑](https://agrumestly.github.io/HanDuctus/?work=daoyin-fashi-bei&from=P00R1G01)。[網頁資料及使用條件](docs/release-1.4.md)
 
 [開啟作品目錄](https://agrumestly.github.io/HanDuctus/)　·　[English](README.md)　·　[資料清單](works/catalog.json)　·　[開發指南](examples/README.md)　·　[引用](CITATION.cff)
 
@@ -14,7 +14,7 @@
 
 ## 作品目錄
 
-兩個版本共 41 行、567 個可辨字次。塗墨與缺位另計。
+27 個版本共 21,413 個可見字位。下表列出最早收錄的兩部。
 
 | 作品與書家 | 所據版本 | 正文 | 筆路與校訂 |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@
 node examples/serve.mjs
 ```
 
-[開發指南](examples/README.md)說明如何指定版本、嵌入頁面與新增資料。兩個版本共用目錄和對讀介面，各自保留墨層與筆路格式。
+[開發指南](examples/README.md)說明如何指定版本、嵌入頁面與新增資料。各版本共用目錄和對讀介面，各自保留墨層與筆路格式。
 
 ## 來源與使用條件
 

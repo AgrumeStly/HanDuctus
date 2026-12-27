@@ -1,3 +1,4 @@
+import {unpack,decode} from './packed.mjs'
 import {bindPlate,saveOutline} from './rubbing.mjs'
 import {studyStyle,studyPanel,lookupControls} from '../player/study-view.mjs'
 
@@ -38,9 +39,10 @@ async function initialize(p,work,base){
   async function load(page){
     const image=new Image()
     image.src=base+page.source
-    const r=await fetch(base+page.id+'.gz')
+    const r=await fetch(base+page.id+(work.packed?'.bin':'.gz'))
     if(!r.ok)throw Error(page.id)
-    const events=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()
+    const data=await unpack(r)
+    const events=work.packed?decode(await data.arrayBuffer()):await data.json()
     await image.decode()
     return {page,image,events}
   }
@@ -227,16 +229,23 @@ async function initialize(p,work,base){
   }
   u.png.onclick=()=>{
     const g=active.g,a=document.createElement('a')
-    a.href=base+g.id+'.png'
+    if(work.packed){
+      const e=loaded.events[g.id],tile=document.createElement('canvas')
+      const result=renderer.renderGlyph(e,e.duration)
+      tile.width=result.width;tile.height=result.height
+      tile.getContext('2d').putImageData(new ImageData(result.data,tile.width,tile.height),0,0)
+      a.href=tile.toDataURL()
+    }else a.href=base+g.id+'.png'
     a.download=[work.author,work.title,work.edition,'改作',g.id].join('-')+'.png'
     a.click()
   }
   u.svg.onclick=async()=>{
     try{
       const g=active.g
-      const response=await fetch(base+g.page+'.vectors.json')
+      const response=await fetch(base+g.page+(work.packed?'.svg.bin':'.vectors.json'))
       if(!response.ok)throw Error('此版本未安裝字例輪廓')
-      const {cropBox,d}=(await response.json())[g.id]
+      const data=work.packed?await unpack(response):response
+      const {cropBox,d}=(await data.json())[g.id]
       saveOutline(work,g.id,cropBox,d)
     }catch(e){u.error.textContent=e.message}
   }

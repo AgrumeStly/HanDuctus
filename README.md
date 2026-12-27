@@ -8,11 +8,11 @@ HanDuctus pairs historical Chinese calligraphy with animated readings of the sur
 
 **How does 之 change across a scroll?** Compare the [first](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L01G11) and [second](https://agrumestly.github.io/HanDuctus/?work=lanting&from=L02G06) occurrences, or enter 之 in the transcript search to find all twenty forms above.
 
-**v1.4.0** · A single reader and playback controller now supports 27 editions. The 25 additional refined editions (20,846 visible occurrences) are available in the [release data archive](https://github.com/AgrumeStly/HanDuctus/releases/tag/v1.4.0). The online catalogue retains the two bundled editions; the complete collection runs locally after extracting the archive. The original two works share a viewer with source ink and black outlines. Compare the [rubbing](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=ink) and [clean contours](https://agrumestly.github.io/HanDuctus/?work=luoshen&mode=clean), or inspect the [114-stroke timing review](works/luoshen/yuban/timing-review/).
+**v1.4.1** · [All 27 editions](https://agrumestly.github.io/HanDuctus/#collection) now play directly in the browser. Try [多寶塔碑](https://agrumestly.github.io/HanDuctus/?work=duobao&from=P01R1G01) or [道因法師碑](https://agrumestly.github.io/HanDuctus/?work=daoyin-fashi-bei&from=P00R1G01). [Web data and credits](docs/release-1.4.md)
 
 ## Collection
 
-Two editions span 41 columns and 567 legible occurrences. Cancellations and gaps are counted separately.
+The catalogue lists 21,413 visible positions across 27 editions. The two original editions are shown below.
 
 | Open viewer | Edition | Coverage | Editorial record |
 | --- | --- | --- | --- |
